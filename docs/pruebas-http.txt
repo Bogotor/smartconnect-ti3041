@@ -1,0 +1,58 @@
+01 · Login soporte: HTTP 200 OK
+02 · Sin JWT: HTTP 401 OK
+03 · JWT inválido: HTTP 401 OK
+04 · Renovar access: HTTP 200 OK
+05 · personas: crear: HTTP 201 OK
+06 · personas: listar: HTTP 200 OK
+07 · personas: detalle: HTTP 200 OK
+08 · personas: PUT: HTTP 200 OK
+09 · personas: persistencia PUT: HTTP 200 OK
+10 · personas: PATCH: HTTP 200 OK
+11 · personas: persistencia PATCH: HTTP 200 OK
+12 · personas: borrar: HTTP 204 OK
+13 · personas: ya no existe: HTTP 404 OK
+14 · terrenos: crear: HTTP 201 OK
+15 · terrenos: listar: HTTP 200 OK
+16 · terrenos: detalle: HTTP 200 OK
+17 · terrenos: PUT: HTTP 200 OK
+18 · terrenos: persistencia PUT: HTTP 200 OK
+19 · terrenos: PATCH: HTTP 200 OK
+20 · terrenos: persistencia PATCH: HTTP 200 OK
+21 · terrenos: borrar: HTTP 204 OK
+22 · terrenos: ya no existe: HTTP 404 OK
+23 · viviendas: crear: HTTP 201 OK
+24 · viviendas: listar: HTTP 200 OK
+25 · viviendas: detalle: HTTP 200 OK
+26 · viviendas: PUT: HTTP 200 OK
+27 · viviendas: persistencia PUT: HTTP 200 OK
+28 · viviendas: PATCH: HTTP 200 OK
+29 · viviendas: persistencia PATCH: HTTP 200 OK
+30 · viviendas: borrar: HTTP 204 OK
+31 · viviendas: ya no existe: HTTP 404 OK
+32 · accesos: crear: HTTP 201 OK
+33 · accesos: listar: HTTP 200 OK
+34 · accesos: detalle: HTTP 200 OK
+35 · accesos: PUT: HTTP 200 OK
+36 · accesos: persistencia PUT: HTTP 200 OK
+37 · accesos: PATCH: HTTP 200 OK
+38 · accesos: persistencia PATCH: HTTP 200 OK
+39 · accesos: borrar: HTTP 204 OK
+40 · accesos: ya no existe: HTTP 404 OK
+41 · Borrado con relaciones protegido: HTTP 409 OK
+42 · Punto y vivienda de terrenos distintos: HTTP 400 OK
+43 · Crear vivienda de demostración del negocio: HTTP 201 OK
+44 · Soporte concede administración a Carla: HTTP 201 OK
+45 · Login carla: HTTP 200 OK
+46 · Listado filtrado de viviendas: HTTP 200 OK
+47 · Asignar arrendatario: HTTP 201 OK
+48 · Persistencia antes de rechazos: HTTP 200 OK
+49 · Duplicado sin sobrescritura: HTTP 409 OK
+50 · No puede conceder administrador: HTTP 403 OK
+51 · Vivienda fuera de ámbito: HTTP 403 OK
+52 · Estado conservado tras rechazo: HTTP 200 OK
+53 · Login elena: HTTP 200 OK
+54 · Arrendatario no asigna en su vivienda: HTTP 403 OK
+55 · Login ana: HTTP 200 OK
+56 · Administra Norte: HTTP 200 OK
+57 · Arrendar en Externo no da administración: HTTP 403 OK
+TOTAL: 57 peticiones y sus aserciones correctas. Ejecución HTTP, no interfaz Apidog.

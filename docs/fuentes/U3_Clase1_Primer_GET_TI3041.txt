@@ -1,0 +1,252 @@
+
+PÁGINA 1
+U NIDAD 3  ·  CLA SE 1
+CLASE 1
+¿Qué es una API RESTful?
+Del primer GET al CRUD de equipos en Apidog
+Django REST 
+Framework · 
+API de 
+préstamos
+Programación Back End
+
+PÁGINA 2
+UN IDA D 3 · API RE ST FUL 02
+¿Qué debemos lograr hoy?
+OBJETIVO DE APRENDIZAJE
+Construir y probar un CRUD 
+RESTful de equipos con Django 
+REST Framework, desde el 
+proyecto inicial hasta su 
+verificación en Apidog.
+Al finalizar podrás…
+01  Identificar método HTTP , ruta, 
+código de estado y respuesta JSON.
+02  Explicar qué hacen el serializer, el 
+ViewSet y el router.
+03  Probar creación, listado, detalle, 
+actualización y eliminación en 
+Apidog.
+2
+
+PÁGINA 3
+UN IDA D 3 · API RE ST FUL 03
+Problemática
+El encargado quiere consultar 
+el inventario desde una 
+aplicación y desde un cliente 
+de pruebas.
+El contrato del 
+endpoint define 
+cómo pedir los 
+datos y qué 
+respuesta 
+esperar.
+• ¿Qué datos necesita cada 
+cliente?
+• ¿Cómo saben ambos dónde 
+pedirlos?
+3
+
+
+PÁGINA 4
+UN IDA D 3 · API RE ST FUL 04
+De la solicitud HTTP al JSON
+4
+ORM (Object-Relational Mapping). Permite 
+consultar y modificar la base de datos 
+usando modelos de Python. En la clase, lo 
+usamos para buscar los equipos del 
+laboratorio.
+DRF (Django REST Framework). Es una 
+biblioteca de Django para construir APIs. En la 
+clase, lo usamos para responder a GET 
+/api/equipos/ con 200 OK y JSON.
+Serializer. Define qué campos se muestran y 
+valida los datos que recibe la API. En el GET, toma 
+cada equipo y lo convierte en datos que DRF 
+puede enviar como JSON, como su código, 
+nombre y disponibilidad
+
+PÁGINA 5
+UN IDA D 3 · API RE ST FUL 05
+Crear el proyecto y la app
+mkdir prestamos_api
+cd prestamos_api
+python -m venv .venv
+# PowerShell
+.venv\Scripts\Activate.ps1
+# Bash, como alternativa a PowerShell
+# source .venv/bin/activate
+python -m pip install Django djangorestframework
+python -m django startproject config .
+python manage.py startapp inventory
+python -m pip freeze > requirements.txt
+Observa
+• Agregar rest_framework e 
+inventory a INSTALLED_APPS.
+• Excluir .venv/, db.sqlite3 y 
+__pycache__/ en .gitignore.
+5
+
+PÁGINA 6
+UN IDA D 3 · API RE ST FUL 06
+Archivo inventory/models.py
+from django.db import models
+class Equipment(models.Model):
+code = models.CharField(max_length=20, unique=True)
+name = models.CharField(max_length=100)
+is_available = models.BooleanField(default=True)
+Observa
+• El código de inventario 
+distingue a cada equipo.
+• Ejecutar python manage.py 
+makemigrations y python 
+manage.py migrate.
+6
+
+PÁGINA 7
+UN IDA D 3 · API RE ST FUL 07
+Archivo inventory/serializers.py
+from rest_framework import serializers
+from .models import Equipment
+class EquipmentSerializer(serializers.ModelSerializer):
+class Meta:
+model = Equipment
+fields = ("id", "code", "name", "is_available")
+Observa
+• fields define los atributos 
+expuestos.
+• Para GET convierte los 
+objetos en datos de 
+respuesta.
+• Para POST, PUT y PATCH 
+valida los datos recibidos.
+7
+
+PÁGINA 8
+UN IDA D 3 · API RE ST FUL 08
+Archivo inventory/views.py
+from rest_framework.viewsets import ModelViewSet
+from .models import Equipment
+from .serializers import EquipmentSerializer
+class EquipmentViewSet(ModelViewSet):
+queryset = Equipment.objects.order_by("id")
+serializer_class = EquipmentSerializer
+Observa
+• ModelViewSet aporta las 
+acciones de listar, consultar, 
+crear, actualizar y eliminar.
+• queryset selecciona los equipos 
+y serializer_class indica cómo 
+leer y validar sus datos.
+8
+
+PÁGINA 9
+UN IDA D 3 · API RE ST FUL 09
+Archivo config/urls.py
+from django.contrib import admin
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
+from inventory.views import EquipmentViewSet
+router = DefaultRouter()
+router.register("equipos", EquipmentViewSet, 
+basename="equipment")
+urlpatterns = [
+path("admin/", admin.site.urls),
+path("api/", include(router.urls)),
+]
+Observa
+• El router genera las rutas de 
+colección y detalle.
+• Ejecutar python manage.py 
+runserver.
+9
+
+PÁGINA 10
+UN IDA D 3 · API RE ST FUL 10
+Una URL en el navegador y en Apidog
+01
+Abrir 
+http://127.0.0.1:8000/api/
+equipos/ en el navegador .
+02
+Enviar GET a la misma 
+URL en Apidog con 
+Accept application/json.
+03
+Comparar el estado HTTP 
+y los campos del listado.
+El mismo listado de equipos aparece en ambos clientes.
+10
+
+PÁGINA 11
+UN IDA D 3 · API RE ST FUL 11
+Rutas y resultados del CRUD
+01
+GET /api/equipos/ lista equipos y 
+devuelve 200.
+02
+POST /api/equipos/ crea un 
+equipo y devuelve 201.
+03
+GET /api/equipos/{id}/ devuelve el 
+detalle con 200.
+04
+PUT /api/equipos/{id}/ envía la 
+representación completa. PATCH 
+cambia solo los campos 
+enviados. Ambos devuelven 200.
+05
+DELETE /api/equipos/{id}/ 
+devuelve 204 sin cuerpo. Un GET 
+posterior devuelve 404.
+11
+
+
+PÁGINA 12
+UN IDA D 3 · API RE ST FUL  · L AB OR AT OR IO 12
+Laboratorio · Prueben el CRUD en Apidog
+SITUACIÓN
+En parejas, construyan el catálogo local y prueben todas las operaciones con un 
+equipo nuevo.
+01
+Levantar Django y DRF . Crear 
+Equipment, migrar y cargar dos 
+registros.
+02
+Conectar serializer, ViewSet y router. 
+Comprobar el listado con GET.
+03
+Crear un equipo con POST y guardar 
+el id devuelto.
+04
+Consultar su detalle, actualizarlo 
+con PUT y modificar solo su nombre 
+con PATCH.
+05
+Eliminar el equipo de práctica y 
+comprobar con GET que ya no existe.
+Colección de Apidog con las peticiones guardadas. Cada integrante explica una operación y 
+verifica su resultado.
+12
+
+PÁGINA 13
+UN IDA D 3 · API RE ST FUL  · C IER RE 13
+La API expone datos que otro programa puede usar
+HOY CONSOLIDAMOS
+• El serializer representa y valida datos.
+• El ViewSet ejecuta las acciones y el router define cómo se 
+accede a ellas.
+PREGUNTA FINAL
+¿Qué piezas permiten 
+que una misma API 
+responda a GET y POST?
+Respuesta esperada: El router dirige 
+cada método a su acción en el ViewSet, 
+que usa el serializer para representar o 
+validar los datos.
+PRÓXIMA CLASE
+Relacionar préstamos con equipos y probar validaciones y errores en Apidog.
+Cada método HTTP indica una operación sobre el recurso.
+13

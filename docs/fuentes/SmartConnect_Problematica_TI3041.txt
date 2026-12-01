@@ -1,0 +1,79 @@
+
+PÁGINA 1
+INACAP  |  Programación Back End TI3041  |  Unidad 3 
+SmartConnect  |  Contexto del proyecto  |  Unidad 3 
+Problemática del proyecto SmartConnect  
+Control de acceso a terrenos y viviendas  
+Docente Javier Ahumada 
+Este documento presenta el caso que cada equipo analizará para diseñar y desarrollar una API 
+RESTful con Django REST Framework. El equipo debe representar las relaciones del problema y 
+construir una solución que permita administrar personas, propiedades y accesos, conservando 
+información útil para futuras consultas. 
+Contexto y necesidad 
+SmartConnect necesita centralizar la administración del acceso a varios terrenos o conjuntos 
+residenciales. Cada terreno contiene casas o departamentos y dispone de distintos puntos de acceso, 
+como puertas y portones. Una misma persona puede estar vinculada con varios terrenos y con varias 
+viviendas. 
+La empresa necesita conocer las relaciones entre personas y propiedades, distinguir sus 
+responsabilidades y determinar por cuáles accesos puede ingresar cada persona. También requiere 
+registrar los intentos de acceso para consultar posteriormente quién intentó ingresar, por dónde, 
+cuándo y con qué resultado. 
+Personas y viviendas 
+Cada vivienda pertenece a un terreno y se identifica como casa o departamento. Una persona puede 
+tener asociadas una o varias viviendas. Una misma vivienda puede estar vinculada con varias 
+personas. 
+La relación con la vivienda debe identificar si la persona es propietario administrador, propietario o 
+arrendatario. El propietario administrador puede incorporar o asignar a otras personas a las 
+viviendas que administra, incluyendo quienes viven con él y quienes arriendan. 
+El tipo de participación depende de la vivienda. Por ejemplo, una persona puede ser propietaria de 
+una casa y arrendataria de un departamento en otro terreno. El equipo debe documentar cómo 
+representará a quienes conviven en una vivienda sin ser propietarios ni arrendatarios. 
+Administración y trabajadores del terreno 
+Cada terreno tiene un administrador responsable. Una misma persona puede administrar uno o 
+varios terrenos. La responsabilidad de administrar un terreno y la de administrar las personas 
+vinculadas a una vivienda tienen alcances distintos y deben distinguirse en el diseño. 
+Los terrenos también tienen trabajadores que necesitan acceso para realizar sus funciones. Su 
+vínculo con el terreno permite gestionar sus accesos aunque no tengan una casa o departamento 
+asociado. 
+  
+
+PÁGINA 2
+INACAP  |  Programación Back End TI3041  |  Unidad 3 
+SmartConnect  |  Contexto del proyecto  |  Unidad 3 
+Credenciales y puntos de acceso 
+Las personas pueden ingresar utilizando una credencial RFID, como una tarjeta o llavero, o solicitar 
+una apertura mediante una aplicación. Las credenciales deben identificarse y vincularse con sus 
+titulares para determinar a quién corresponde cada solicitud. 
+Cada punto de acceso pertenece a un terreno. El sistema debe permitir identificar cuáles accesos 
+tiene autorizados cada persona. Tener una vivienda asociada o trabajar en el terreno requiere reglas 
+de autorización que el equipo debe representar y justificar. 
+La solicitud desde la aplicación considera la cercanía a la propiedad como parte del contexto. La 
+forma de comprobar esa proximidad se definirá en una etapa posterior del proyecto. Durante las 
+prácticas podrá utilizarse una simulación documentada. 
+Respuesta de la API y trazabilidad 
+Al recibir una solicitud, la API debe identificar el medio utilizado y el punto de acceso, comprobar las 
+condiciones aplicables y registrar el resultado permitido o denegado. El historial debe conservar la 
+fecha y hora, el acceso involucrado y la persona identificada cuando sea posible. 
+El registro también debe contemplar intentos con una credencial desconocida. El equipo deberá 
+decidir cómo conservar el identificador recibido y el motivo del rechazo. La autorización de una 
+apertura y la confirmación de que el dispositivo abrió son eventos distintos que deberán 
+diferenciarse al incorporar la integración. 
+Situaciones que el diseño debe representar 
+ Una persona está asociada con viviendas ubicadas en dos terrenos diferentes. 
+ Un propietario administrador incorpora a un arrendatario y lo vincula con una de sus viviendas. 
+ Una persona administra varios terrenos. 
+ Un trabajador tiene autorizaciones de acceso sin una vivienda asociada. 
+ Una persona puede ingresar por un acceso determinado y recibe una denegación al intentar 
+utilizar otro. 
+ El historial permite consultar los intentos de acceso por persona, terreno, punto de acceso y 
+fecha. 
+Trabajo inicial y desarrollo progresivo 
+El trabajo se realiza en equipos de máximo dos integrantes y avanza mediante entregas 
+acumulativas. Para el primer avance, cada equipo presenta el diagrama entidad–relación versión 1 
+del contexto previsto, una base de datos inicial y un CRUD por integrante probado en Apidog, con 
+datos ficticios suficientes para demostrar su funcionamiento. 
+En las siguientes clases se incorporarán autenticación, roles, permisos, reglas de acceso, semillas e 
+integración. El equipo actualizará el diagrama entidad–relación y el modelo físico de acuerdo con la 
+implementación. Cada entrega aportará evidencia a los criterios definidos en la pauta de evaluación. 
+El equipo debe registrar los supuestos necesarios y justificar sus cardinalidades. Las decisiones 
+pendientes se revisarán con el docente antes de incorporarlas como reglas definitivas del sistema. 

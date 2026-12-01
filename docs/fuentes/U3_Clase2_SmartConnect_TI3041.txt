@@ -1,0 +1,258 @@
+
+PÁGINA 1
+U NIDAD 3  ·  CLA SE 2
+CLASE 2
+SmartConnect · Diseño e inicio 
+del proyecto
+API REST, modelo de datos y primera entrega 
+acumulativa
+Equipo de 
+máximo 2 · 
+Diagrama ER v1 · 
+BD inicial · Un 
+CRUD por 
+integrante
+Programación Back End
+
+PÁGINA 2
+UN IDA D 3 · API RE ST FUL 02
+¿Qué debemos lograr hoy?
+OBJETI VO DE A PRENDIZAJ E
+Diseñar e iniciar una API de 
+acceso residencial con un 
+modelo de datos coherente y 
+módulos demostrables en 
+Apidog.
+Al finalizar podrás…
+01  Reconocer API, REST y códigos de 
+respuesta HTTP .
+02  Proponer un diagrama entidad–
+relación con cardinalidades.
+03  Implementar un CRUD por 
+integrante y comprobar su 
+persistencia.
+04  Registrar evidencia del primer 
+avance acumulativo.
+2
+
+PÁGINA 3
+UN IDA D 3 · API RE ST FUL  · C O NE XIÓN 03
+Y a construimos un CRUD de equipos
+DE LA  CLASE A NTERI OR
+• Django y DRF expusieron el recurso Equipment.
+• El serializer definió los campos y validó la 
+entrada.
+• El ViewSet y el router habilitaron las 
+operaciones.
+• Apidog permitió enviar solicitudes al servidor 
+local.
+Aplicaremos ese 
+patrón en un 
+repositorio nuevo 
+para SmartConnect.
+3
+
+PÁGINA 4
+UN IDA D 3 · API RE ST FUL 04
+API y REST 
+Entrada
+El código solicita una 
+operación
+Responsabilidad
+El objeto valida sus reglas
+Resultado
+El estado permanece 
+válido
+Una URL de colección y una URL de detalle permiten operar sobre el recurso.
+4
+Una API es un puente que 
+permite que dos programas 
+se comuniquen entre sí, y 
+una API REST es un tipo de 
+API web que usa URLs y 
+métodos HTTP (GET, POST, 
+PUT, DELETE) para 
+intercambiar datos, 
+usualmente en formato JSON
+
+PÁGINA 5
+UN IDA D 3 · API RE ST FUL 05
+Arquitectura de una API con Django REST Framework
+01
+Arquitectura DRF (Django 
+REST Framework )
+02
+Cliente · Apidog o aplicación 
+envía la petición.
+03 Router y ViewSet · Resuelven 
+la ruta y coordinan la 
+operación.
+04
+Serializer · Valida la entrada y 
+representa la salida.
+05
+Modelo y ORM · Consultan y 
+modifican la base de datos.
+5
+
+
+PÁGINA 6
+UN IDA D 3 · API RE ST FUL 06
+¿Qué nos dice la respuesta HTTP?
+Entrada
+El código solicita una 
+operación
+Responsabilidad
+El objeto valida sus 
+reglas
+Resultado
+El estado permanece 
+válido
+El código y el cuerpo de respuesta se interpretan juntos.
+6
+
+
+PÁGINA 7
+UN IDA D 3 · API RE ST FUL 07
+SmartConnect · Acceso a viviendas
+SmartConnect administra el acceso a 
+viviendas de un conjunto residencial. 
+Una persona puede ser propietaria de 
+una o varias viviendas y disponer de 
+credenciales RFID. Desde una app 
+también podrá solicitar abrir un punto de 
+acceso cuando cumpla las condiciones 
+definidas. La API debe recibir la solicitud, 
+comprobar la autorización y registrar el 
+resultado.
+El equipo declara sus 
+supuestos y los 
+representa en el modelo 
+inicial.
+• ¿Una vivienda puede tener 
+varios propietarios?
+• ¿Qué relación tiene una 
+credencial con una persona?
+• ¿Qué punto de acceso 
+pertenece a una vivienda y cuál 
+es compartido?
+7
+
+PÁGINA 8
+UN IDA D 3 · API RE ST FUL 08
+Cuatro recursos para desarrollar durante el proyecto
+01
+Personas · Datos 
+ficticios de 
+quienes participan 
+en el sistema.
+02
+Viviendas · 
+Identificación y 
+vinculación con 
+sus propietarios.
+03
+Credenciales · 
+UID único, titular 
+y estado.
+04
+Puntos de acceso · 
+Puertas, portones o 
+barreras y su 
+vinculación con 
+viviendas o espacios 
+comunes.
+8
+
+PÁGINA 9
+UN IDA D 3 · API RE ST FUL 09
+Del problema al diagrama y a la base de datos
+01
+Identificar entidades y sus 
+atributos principales.
+02
+Definir relaciones, cardinalidades 
+y opcionalidad.
+03
+Resolver asociaciones de muchos 
+a muchos cuando corresponda.
+04
+Implementar y migrar las tablas 
+de los módulos iniciados.
+05
+Contrastar las relaciones 
+implementadas con el diagrama 
+ER.
+9
+
+PÁGINA 10
+UN IDA D 3 · API RE ST FUL 10
+Organizar el proyecto y repartir responsabilidades
+Entrada
+El código solicita una 
+operación
+Responsabilidad
+El objeto valida sus 
+reglas
+Resultado
+El estado permanece 
+válido
+Máximo dos integrantes. Cada uno implementa y demuestra un 
+módulo.
+10
+
+PÁGINA 11
+UN IDA D 3 · API RE ST FUL  · L AB OR AT OR IO 11
+Laboratorio · Primera entrega acumulativa
+SITUACIÓN
+Cada pareja inicia SmartConnect y distribuye los módulos según su modelo.
+01
+Crear un repositorio nuevo 
+y acordar el reparto.
+02
+Preparar el diagrama 
+entidad–relación v1.
+03
+Crear la BD inicial 
+mediante migraciones.
+04 Implementar un CRUD por 
+integrante. Una pareja 
+demuestra dos CRUD.
+05 Cargar datos ficticios 
+suficientes para verificar 
+operaciones y relaciones.
+06 Guardar peticiones 
+reproducibles en Apidog y 
+revisar el pull request de la 
+pareja.
+Diagrama ER v1, BD inicial, un CRUD por integrante y colección de Apidog.
+11
+
+PÁGINA 12
+UN IDA D 3 · API RE ST FUL  · E VAL UA CIÓ N FO RM AT IVA 12
+Entrega 1 · Diseño y funcionamiento inicial
+EVI DENCIA A ENTR EGAR
+Diagrama ER v1 con cardinalidades del proyecto previsto.
+Migraciones aplicadas y datos relacionados en los módulos iniciados.
+Un CRUD por integrante probado en Apidog.
+Ambos explican una decisión de diseño y su implementación.
+Repositorio, hash del commit y evidencia del trabajo mediante ramas y PR.
+La siguiente entrega agrega requisitos y resuelve las observaciones de esta revisión.
+12
+
+PÁGINA 13
+UN IDA D 3 · API RE ST FUL  · C IER RE 14
+Preparar el siguiente avance
+HOY CONSOLIDAMOS
+• Cada entidad y relación debe responder al problema.
+• La primera entrega demuestra la base del proyecto.
+PREGUNTA FINAL
+¿Cómo relacionaron una 
+persona con sus 
+viviendas?
+Respuesta esperada: La pareja explica la 
+cardinalidad elegida, sus supuestos y 
+cómo la implementó.
+PRÓXIMA CLASE Login, token JWT , usuarios y permisos en SmartConnect.
+Cada clase amplía el mismo proyecto y deja evidencia revisable.
+14

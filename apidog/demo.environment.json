@@ -1,0 +1,61 @@
+{
+  "name": "SmartConnect local ficticio",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "enabled": true
+    },
+    {
+      "key": "demo_password",
+      "value": "SmartConnect-demo-2026!",
+      "enabled": true
+    },
+    {
+      "key": "vivienda_n1",
+      "value": "1",
+      "enabled": true
+    },
+    {
+      "key": "vivienda_n2",
+      "value": "2",
+      "enabled": true
+    },
+    {
+      "key": "vivienda_externa",
+      "value": "4",
+      "enabled": true
+    },
+    {
+      "key": "persona_carla",
+      "value": "4",
+      "enabled": true
+    },
+    {
+      "key": "persona_diego",
+      "value": "5",
+      "enabled": true
+    },
+    {
+      "key": "persona_elena",
+      "value": "6",
+      "enabled": true
+    },
+    {
+      "key": "persona_ana",
+      "value": "2",
+      "enabled": true
+    },
+    {
+      "key": "terreno_norte",
+      "value": "1",
+      "enabled": true
+    },
+    {
+      "key": "terreno_externo",
+      "value": "3",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
