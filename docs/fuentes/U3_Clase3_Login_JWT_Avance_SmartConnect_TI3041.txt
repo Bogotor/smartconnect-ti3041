@@ -1,0 +1,349 @@
+
+PÁGINA 1
+U NIDAD 3  ·  CLA SE 3
+CLASE 3
+SmartConnect
+Login JWT y segundo avance
+Unidad 3 · Clase 3
+Trabajo semanal y revisión en la segunda
+sesión
+Segundo 
+avance
+acumulativo
+30 puntos
+Programación Back End
+
+PÁGINA 2
+UN IDA D 3 · SM ART CO N NE CT 02
+Objetivo de la semana
+01
+Integrar cuatro 
+CRUD maestros y 
+una operación del 
+negocio.
+02
+Obtener y utilizar 
+un token JWT en 
+Apidog.
+03
+Demostrar 
+relaciones y 
+validaciones con 
+datos persistidos.
+04
+Entrega 
+acumulativa de 30 
+puntos por 
+equipo.
+2
+
+PÁGINA 3
+UN IDA D 3 · SM ART CO N NE CT 04
+Alcance de la entrega
+01
+Cuatro CRUD maestros por 
+equipo.
+02
+Una operación del negocio con 
+una regla comprobable.
+03
+Login JWT, token de acceso y 
+renovación.
+04
+Diagrama ER actualizado y datos 
+ficticios suficientes.
+05
+Revisión local desde Apidog, con 
+máximo dos integrantes.
+3
+
+PÁGINA 4
+UN IDA D 3 · SM ART CO N NE CT 05
+Maestros y operación del negocio
+01
+Maestros sugeridos
+02
+Personas, terrenos, viviendas y 
+puntos de acceso.
+03
+Cada recurso permite listar , 
+consultar detalle, crear , 
+actualizar y eliminar cuando las 
+relaciones lo permitan.
+04
+Operación propuesta
+05
+Asignar una persona a una 
+vivienda con su tipo de 
+participación.
+06
+Verificar la autoridad del 
+solicitante y evitar asignaciones 
+duplicadas.
+4
+
+PÁGINA 5
+UN IDA D 3 · SM ART CO N NE CT 06
+Identidad y alcance de los permisos
+01
+Login identifica la cuenta que 
+hace la solicitud.
+02
+JWT permite presentar esa 
+identidad en cada petición.
+03
+Los permisos comprueban la 
+acción y el recurso concreto.
+04
+Una persona puede administrar 
+un terreno y arrendar en otro.
+05
+El propietario administrador actúa 
+sobre las viviendas que 
+administra.
+5
+
+PÁGINA 6
+UN IDA D 3 · SM ART CO N NE CT 07
+Preparación de JWT
+python -m pip install djangorestframework-simplejwt
+python -m pip freeze > requirements.txt
+Observa
+• Crear cuentas de prueba mediante Django Admin.
+• Vincular cada cuenta con la persona del dominio.
+• Asignar contraseñas con las herramientas de Django.
+6
+
+PÁGINA 7
+UN IDA D 3 · SM ART CO N NE CT 08
+Configuración en settings.py
+REST_FRAMEWORK = {
+"DEFAULT_AUTHENTICATION_CLASSES": [
+"rest_framework_simplejwt.authentication.JWTAuthentication",
+],
+"DEFAULT_PERMISSION_CLASSES": [
+"rest_framework.permissions.IsAuthenticated",
+],
+}
+Observa
+• Conservar otras opciones del proyecto.
+• Esta política exige autenticación por defecto.
+7
+
+PÁGINA 8
+UN IDA D 3 · SM ART CO N NE CT 09
+Rutas de obtención y renovación
+from django.urls import path
+from rest_framework_simplejwt.views import (
+TokenObtainPairView, TokenRefreshView,
+)
+# Agregar a urlpatterns y conservar las rutas del router 
+path("api/token/", TokenObtainPairView.as_view()),
+path("api/token/refresh/", TokenRefreshView.as_view()),
+Observa
+• Agregar las rutas al urlpatterns existente.
+8
+
+PÁGINA 9
+UN IDA D 3 · SM ART CO N NE CT 10
+Login y uso del token en Apidog
+Observa
+El access autentica las peticiones 
+y el refresh permite obtener un 
+access nuevo.
+9
+POST /api/token/
+Body JSON
+{"username": "usuario_prueba", "password":
+"su_clave"}
+#Respuesta 200 con access y refresh.
+En una petición protegida, enviar el encabezado
+Authorization: Bearer <access>
+POST /api/token/refresh/
+{"refresh": "<refresh>"}
+#La respuesta entrega un nuevo access.
+
+PÁGINA 10
+UN IDA D 3 · SM ART CO N NE CT 11
+Permisos en DRF
+01
+AllowAny permite 
+acceder sin iniciar 
+sesión.
+02
+IsAuthenticated 
+exige una cuenta 
+autenticada.
+03
+IsAdminUser exige 
+is_staff=True.
+04
+Una regla del 
+dominio 
+comprueba el 
+terreno o vivienda 
+sobre el que se 
+actúa.
+10
+
+PÁGINA 11
+UN IDA D 3 · SM ART CO N NE CT 12
+Una vista protegida por autenticación
+Observa
+• El token válido permite identificar request.user.
+• Agregar un control del alcance para cada operación del dominio.
+11
+from rest_framework.permissions import IsAuthenticated
+class ViviendaViewSet(ModelViewSet):
+permission_classes = [IsAuthenticated]
+# Mantener queryset y serializer_class del proyecto.
+
+PÁGINA 12
+UN IDA D 3 · SM ART CO N NE CT 13
+Permisos sobre viviendas y terrenos
+01
+Consultar el vínculo del usuario 
+autenticado con la vivienda o 
+terreno.
+02
+Filtrar los listados para devolver 
+los registros permitidos.
+03
+Comprobar el permiso al 
+consultar o modificar un objeto.
+04
+Al crear una asignación, verificar 
+la autoridad antes de guardar.
+05
+Rechazar con 403 una acción 
+autenticada que incumple la 
+política.
+12
+
+PÁGINA 13
+UN IDA D 3 · SM ART CO N NE CT 14
+Pruebas que explican la seguridad
+01
+Sin token en una ruta 
+protegida con 
+JWTAuthentication
+02
+Respuesta 401.
+03
+Token válido y acción 
+permitida
+04
+Respuesta exitosa y 
+resultado persistido.
+05
+Token válido y acción 
+fuera de su alcance
+06
+Respuesta 403 al 
+aplicar la regla de 
+permiso.
+07
+JWT identifica. La 
+comprobación de 
+permisos decide.
+13
+
+PÁGINA 14
+UN IDA D 3 · SM ART CO N NE CT 19
+Entrega y defensa del equipo
+01
+Entregar URL del repositorio y 
+hash del commit revisado.
+02
+Guardar el ER y la colección de 
+Apidog en el repositorio.
+03
+Documentar instalación, 
+migraciones y preparación de 
+datos de prueba.
+04
+Usar ramas por tarea y pull 
+requests.
+05
+Ambos integrantes explican su 
+aporte y una decisión del flujo.
+06
+Registrar observaciones para la 
+siguiente entrega acumulativa.
+14
+
+PÁGINA 15
+Criterio Destacado — 10 puntos Habilitado — 5 puntos En desarrollo — 3 punto Sin evidencia — 0 puntos
+Cuatro CRUD maestros 
+integrados
+Los cuatro permiten listar, 
+consultar detalle, crear , 
+actualizar y eliminar 
+cuando las relaciones lo 
+permiten. Las relaciones 
+son coherentes y el equipo 
+demuestra la persistencia 
+desde Apidog.
+Los cuatro CRUD están 
+implementados, pero 
+alguna operación o 
+relación presenta una falla 
+menor . El equipo 
+demuestra la mayoría de 
+las operaciones.
+Funcionan parcialmente 
+los CRUD o faltan 
+módulos. Las fallas 
+impiden completar varias 
+operaciones.
+El equipo no presenta 
+CRUD funcionales ni 
+demuestra su 
+funcionamiento.
+Una operación del 
+negocio
+Completa el flujo, 
+comprueba las reglas 
+correspondientes y guarda 
+el resultado. Demuestra un 
+caso válido y casos 
+rechazados, verificando 
+que estos últimos 
+conservan el estado de la 
+BD.
+Completa y guarda el flujo 
+válido, pero alguna regla o 
+prueba de rechazo está 
+incompleta.
+Registra datos básicos, 
+pero el flujo, sus 
+relaciones o sus reglas 
+funcionan parcialmente.
+El equipo no presenta una 
+operación funcional ni 
+demuestra su ejecución.
+Token JWT y permisos
+Obtiene, utiliza y renueva 
+el token. Demuestra 
+acceso autorizado, 401 sin 
+autenticación válida y 403 
+ante una acción sin 
+permiso. Aplica el alcance 
+por terreno o vivienda 
+cuando corresponde.
+El login y el acceso 
+protegido funcionan, pero 
+queda incompleta la 
+renovación o alguna 
+comprobación de 
+permisos.
+La autenticación o los 
+permisos funcionan 
+parcialmente. Hay rutas 
+que deberían estar 
+protegidas y permiten 
+operaciones indebidas.
+El equipo no demuestra 
+autenticación JWT ni 
+controles de permisos 
+funcionales.
