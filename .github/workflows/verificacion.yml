@@ -1,0 +1,51 @@
+name: Verificar SmartConnect
+on:
+  push:
+    branches: [main, 'feat/**', 'docs/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements.txt
+      - name: Revisar configuración y migraciones
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+          python manage.py migrate --noinput
+      - name: Ejecutar pruebas automatizadas
+        run: python manage.py test core --verbosity 2
+      - name: Preparar datos ficticios
+        run: python manage.py seed_demo --environment apidog/demo.environment.json
+      - name: Probar colección HTTP, repetición y persistencia
+        shell: bash
+        run: |
+          python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/smartconnect-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import socket, time
+          for attempt in range(30):
+              try:
+                  with socket.create_connection(('127.0.0.1', 8000), timeout=1):
+                      break
+              except OSError:
+                  time.sleep(1)
+          else:
+              raise SystemExit('El servidor no inició en 30 segundos.')
+          PY
+          python scripts/run_collection.py
+          python scripts/run_collection.py
+          kill "$server_pid"
+          wait "$server_pid" || true
+          trap - EXIT
+          python scripts/check_persistence.py
