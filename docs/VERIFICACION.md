@@ -30,4 +30,4 @@ Registro: `pruebas-persistencia.txt`. Este comando requiere haber ejecutado la c
 
 ## Límites de la evidencia
 
-No hay evidencia de integración RFID, proximidad, apertura física, despliegue, carga ni concurrencia de dispositivos. En la verificación inicial aún no había commits ni publicación. La publicación posterior autorizada incorpora un historial y PR reales; no se atribuyen contribuciones o revisiones a un segundo integrante. Consultar `COLABORACION.md` y los enlaces de entrega. El objetivo técnico apunta a los 30 puntos, pero no se atribuye una calificación ni se sustituye la revisión docente.
+No hay evidencia de integración RFID, proximidad, apertura física, despliegue, carga ni concurrencia de dispositivos. En la verificación inicial aún no había commits ni publicación. La publicación posterior autorizada incorpora un historial y PR reales; la modalidad individual fue confirmada por el usuario y no se atribuyen contribuciones o revisiones a un segundo integrante. Consultar `COLABORACION.md` y los enlaces de entrega. El objetivo técnico apunta a los 30 puntos, pero no se atribuye una calificación ni se sustituye la revisión docente.

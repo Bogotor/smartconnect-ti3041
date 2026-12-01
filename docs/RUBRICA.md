@@ -11,7 +11,7 @@ Fuente principal: Clase 3, páginas 3–5 y 12–15. Máximo 30 puntos: tres cri
 ## Otros requisitos de las entregas
 
 - Clase 2, páginas 11–12: repositorio nuevo, DER v1, BD inicial, un CRUD por integrante, datos ficticios y colección. Se prepara una API integrada con cuatro maestros; no se asignan nombres de integrantes ni se afirma trabajo de dos personas.
-- Clase 3, página 14: URL del repositorio y hash revisado, ER y colección versionados, instalación, migraciones, datos, ramas por tarea y PR. La incorporación a GitHub usa commits, rama y PR reales; el enlace de entrega identifica la versión revisada. La colaboración de un segundo integrante y su revisión deben registrarse cuando ocurran.
+- Clase 3, página 14: URL del repositorio y hash revisado, ER y colección versionados, instalación, migraciones, datos, ramas por tarea y PR. La incorporación a GitHub usa commits, rama y PR reales; el enlace de entrega identifica la versión revisada. La modalidad confirmada por el usuario es individual; no se declara un segundo integrante ni una revisión de pareja.
 - Clase 1, páginas 11–12: laboratorio de equipos como base técnica. Este proyecto aplica su patrón router/ViewSet/serializer sin incluir otro proyecto de préstamos.
 - Problemática, páginas 1–2: diseño completo de personas, propiedades, trabajadores, RFID, accesos e historial. El DER cubre el contexto; integración y reglas futuras están identificadas como tales.
 - No aparece una fecha calendario exacta en los PDF; Clase 3 habla de trabajo semanal y revisión en segunda sesión. Confirmar con el docente.
@@ -28,4 +28,4 @@ Fuente principal: Clase 3, páginas 3–5 y 12–15. Máximo 30 puntos: tres cri
 
 ## Registro a completar por el equipo (sin evidencia ficticia)
 
-Integrantes: pendiente. Aporte real de cada integrante: pendiente. URL autorizada: https://github.com/Bogotor/smartconnect-ti3041 (privado). Commit revisado y rama/PR: consultar enlaces reales de entrega e historial. Ejecución en Apidog y capturas/informe: pendiente. Observaciones del docente: pendiente. Supuestos del DER aceptados/corregidos: pendiente.
+Modalidad: individual, confirmada por el usuario. Cuenta responsable: Bogotor. Implementación inicial preparada con asistencia de Codex; explicación y defensa personal pendientes. URL autorizada: https://github.com/Bogotor/smartconnect-ti3041 (privado). Commit revisado y rama/PR: consultar enlaces reales de entrega e historial. Ejecución en Apidog y capturas/informe: pendiente. Observaciones del docente: pendiente. Supuestos del DER aceptados/corregidos: pendiente.

@@ -150,4 +150,4 @@ cd smartconnect-ti3041
 
 El historial inicial registra la incorporación real del proyecto preparado con asistencia de Codex. Las ramas y el pull request de incorporación no acreditan aportes ni revisiones de un segundo integrante. GitHub Actions ejecuta las pruebas, la colección HTTP dos veces y la comprobación de persistencia en cada cambio a `main` o PR dirigido a ella; consulta el resultado real en la pestaña Actions.
 
-Lee [colaboración y evidencias pendientes](docs/COLABORACION.md). El equipo debe completar la revisión del compañero, la demostración en Apidog y la defensa. Para que el docente revise el repositorio privado, deberá tener acceso. El ZIP contiene las fuentes sin metadatos Git; para conservar historial y ramas usa `git clone`.
+Lee [colaboración y evidencias pendientes](docs/COLABORACION.md). La entrega es individual, según confirmó el titular de Bogotor. Quedan pendientes la demostración en Apidog y la defensa individual. Por instrucción del usuario, todavía no se agrega al docente; para su revisión posterior deberá tener acceso. El ZIP contiene las fuentes sin metadatos Git; para conservar historial y ramas usa `git clone`.
