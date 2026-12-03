@@ -1,6 +1,6 @@
-# SmartConnect — DER v1 y decisiones
+# SmartConnect — DER v2 y decisiones
 
-Diseño elaborado antes de implementar. Fuente: los cuatro PDF originales en `docs/fuentes/`. Modelo físico completo del contexto; la API de esta entrega expone solo los cuatro maestros y asignaciones. Las tablas de integración quedan preparadas, sin afirmar que exista lectura RFID o apertura real.
+Diseño elaborado antes de implementar. Fuente: los cinco PDF originales en `docs/fuentes/`. Modelo físico completo del contexto; la API de esta entrega expone los cuatro maestros, asignaciones e intentos/historial. Las tablas de integración quedan preparadas, sin afirmar que exista lectura RFID o apertura real.
 
 ```mermaid
 erDiagram
@@ -20,6 +20,7 @@ erDiagram
     PERSONA o|--o{ INTENTO : identificada
     CREDENCIAL o|--o{ INTENTO : utilizada
     PUNTO_ACCESO ||--o{ INTENTO : registra
+    TERRENO ||--o{ INTENTO : conserva_ambito_original
     INTENTO ||--o{ CONFIRMACION : dispositivo_reporta
     CUENTA {
         bigint id PK
@@ -85,6 +86,7 @@ erDiagram
         bigint id PK
         bigint persona_id FK
         bigint credencial_id FK
+        bigint terreno_id FK
         bigint punto_id FK
         string identificador_recibido
         enum medio
@@ -112,11 +114,20 @@ erDiagram
 7. Solo superusuario crea/elimina terrenos o cambia su administrador; el administrador responsable puede editar nombre/dirección. Solo administrador de terreno/superusuario crea/edita/elimina viviendas y accesos. Cambiar de terreno exige autoridad en origen y destino. El propietario administrador gestiona participantes, no infraestructura.
 8. Un trabajador tiene vínculo único persona/terreno y no necesita vivienda. Una autorización es explícita por persona/punto, única por pareja: vivir o trabajar allí NO concede automáticamente todos los accesos. En futura emisión se validará vínculo activo con el terreno y se revocarán autorizaciones al terminarlo.
 9. Punto pertenece siempre a terreno y opcionalmente a una vivienda del mismo terreno; nulo significa compartido. No se puede mover una vivienda dejando puntos en otro terreno. UID único global, credencial no se reasigna: desactivar y emitir otra para mantener trazabilidad.
-10. Intento permite persona/credencial nulas para UID desconocido, conserva identificador recibido, medio, motivo, fecha y decisión. Una autorización de apertura no prueba apertura física; Confirmacion es otro evento. Borrados de maestros referenciados se protegen (409); no se borra historia por cascada. Cuenta eliminada deja persona/autor sin cuenta. Índices por punto/fecha y persona/fecha; terreno se consulta vía punto.
+10. Intento permite persona/credencial nulas para UID desconocido, conserva identificador recibido, medio, motivo, fecha y decisión. Una autorización de apertura no prueba apertura física; Confirmacion es otro evento. Borrados de maestros referenciados se protegen (409); no se borra historia por cascada. Cuenta eliminada deja persona/autor sin cuenta. Índices por punto/fecha, persona/fecha, terreno histórico/fecha y orden fecha/ID. Desde Clase 4 el terreno se conserva en el intento, además del punto, para impedir que un traslado reescriba el alcance histórico.
 11. SQLite es elección local para la evaluación, no requisito del profesor. Unicidad en BD y transacción protegen asignaciones repetidas; despliegue y concurrencia de dispositivos requieren PostgreSQL y pruebas adicionales.
+
+## Decisiones de Clase 4 (3 de diciembre de 2026)
+
+12. `POST /api/intentos-acceso/` acepta exclusivamente `acceso`. Persona viene del JWT; fecha, medio `app`, resultado y motivo se calculan en el servidor. Campos extra se rechazan con 400. Una cuenta sin persona vinculada responde 403; un acceso inexistente, 404. Esas solicitudes inválidas no crean registros sin relación válida.
+13. Un punto deshabilitado o la ausencia de autorización activa producen un intento **denegado** persistido y HTTP 201. Una autorización activa para un punto activo produce **permitido**. No hay permiso implícito por vivir, trabajar o administrar un terreno, ni bypass de superusuario para abrir: se exige la autorización explícita. Su vigencia se representa con `activa`; no hay ventanas horarias en esta etapa.
+14. Historial inmutable por API para todas las cuentas. Usuario común y propietario administrador ven solo sus propios intentos. Administrador de terreno ve los propios más los del terreno que administra; soporte ve todos. Primero se limita el ámbito; después se intersectan los filtros. Pedir otro ID existente sin permiso responde 403; un filtro ajeno simplemente no devuelve filas ajenas.
+15. `Intento.terreno` conserva el terreno original al registrar la decisión. La migración 0002 completa los intentos previos desde el terreno actual del punto antes de exigir el campo; los traslados previos a esa instantánea no se pueden reconstruir. Mover posteriormente el punto no traslada la visibilidad de su historial a otro terreno. La autoridad de administración se consulta sobre el terreno conservado.
+16. Filtros: persona, acceso, terreno (adicional), resultado, fecha_desde y fecha_hasta. Fechas ISO 8601 con hora o YYYY-MM-DD; fecha final sin hora abarca todo el día local. Rango invertido/valor inválido: 400. Orden fijo `-fecha, -id`; paginación de diez filas solo para historial para conservar los contratos de los maestros anteriores.
+17. Semilla base reproducible: 100 personas, 100 terrenos, 100 viviendas y 100 puntos en una BD vacía. Identificadores/nombres/códigos estables; no borra registros ni restablece contraseñas. La BD con trabajo previo puede tener más. No se insertan intentos fingidos: las dos páginas de demostración se generan enviando peticiones reales con la colección.
 
 ## Alcance actual y futuro
 
-Actual: todas las tablas migradas, cuatro CRUD, asignación transaccional, JWT access/refresh, datos ficticios, colección y pruebas. No hay endpoint de apertura, emisión de autorizaciones, ni gestión de credenciales/trabajos/intentos por API.
+Actual: cuatro CRUD, asignación transaccional, JWT, semillas de volumen, decisión de intento desde cuenta autenticada, historial con permisos, filtros y paginación, migración del terreno histórico, colección y pruebas automatizadas. Se conserva el contexto RFID en el modelo sin exponerlo como integración ejecutada.
 
-Futuro: servicios de autorización por acceso, revocación, ingestión RFID desconocida, simulación explícita de proximidad, verificación real de proximidad, idempotencia del dispositivo, confirmación física, consulta de historial y retención de datos. El esquema anticipa estas relaciones; las reglas futuras no se consideran implementadas ni demostradas.
+Futuro: ingestión RFID y UID desconocido, proximidad simulada o real, emisión/revocación de autorizaciones por API, idempotencia del dispositivo, confirmación física, carga y despliegue. Esta decisión de software no implica que un portón se abrió ni que la persona está cerca.

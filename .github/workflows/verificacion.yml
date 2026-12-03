@@ -25,7 +25,9 @@ jobs:
       - name: Ejecutar pruebas automatizadas
         run: python manage.py test core --verbosity 2
       - name: Preparar datos ficticios
-        run: python manage.py seed_demo --environment apidog/demo.environment.json
+        run: |
+          python manage.py seed_demo --environment apidog/demo.environment.json
+          python scripts/check_seed.py
       - name: Probar colección HTTP, repetición y persistencia
         shell: bash
         run: |

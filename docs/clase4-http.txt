@@ -1,0 +1,109 @@
+01 · Login soporte: HTTP 200 OK
+02 · Sin JWT: HTTP 401 OK
+03 · JWT inválido: HTTP 401 OK
+04 · Renovar access: HTTP 200 OK
+05 · personas: crear: HTTP 201 OK
+06 · personas: listar: HTTP 200 OK
+07 · personas: detalle: HTTP 200 OK
+08 · personas: PUT: HTTP 200 OK
+09 · personas: persistencia PUT: HTTP 200 OK
+10 · personas: PATCH: HTTP 200 OK
+11 · personas: persistencia PATCH: HTTP 200 OK
+12 · personas: borrar: HTTP 204 OK
+13 · personas: ya no existe: HTTP 404 OK
+14 · terrenos: crear: HTTP 201 OK
+15 · terrenos: listar: HTTP 200 OK
+16 · terrenos: detalle: HTTP 200 OK
+17 · terrenos: PUT: HTTP 200 OK
+18 · terrenos: persistencia PUT: HTTP 200 OK
+19 · terrenos: PATCH: HTTP 200 OK
+20 · terrenos: persistencia PATCH: HTTP 200 OK
+21 · terrenos: borrar: HTTP 204 OK
+22 · terrenos: ya no existe: HTTP 404 OK
+23 · viviendas: crear: HTTP 201 OK
+24 · viviendas: listar: HTTP 200 OK
+25 · viviendas: detalle: HTTP 200 OK
+26 · viviendas: PUT: HTTP 200 OK
+27 · viviendas: persistencia PUT: HTTP 200 OK
+28 · viviendas: PATCH: HTTP 200 OK
+29 · viviendas: persistencia PATCH: HTTP 200 OK
+30 · viviendas: borrar: HTTP 204 OK
+31 · viviendas: ya no existe: HTTP 404 OK
+32 · accesos: crear: HTTP 201 OK
+33 · accesos: listar: HTTP 200 OK
+34 · accesos: detalle: HTTP 200 OK
+35 · accesos: PUT: HTTP 200 OK
+36 · accesos: persistencia PUT: HTTP 200 OK
+37 · accesos: PATCH: HTTP 200 OK
+38 · accesos: persistencia PATCH: HTTP 200 OK
+39 · accesos: borrar: HTTP 204 OK
+40 · accesos: ya no existe: HTTP 404 OK
+41 · Borrado con relaciones protegido: HTTP 409 OK
+42 · Punto y vivienda de terrenos distintos: HTTP 400 OK
+43 · Crear vivienda de demostración del negocio: HTTP 201 OK
+44 · Soporte concede administración a Carla: HTTP 201 OK
+45 · Login carla: HTTP 200 OK
+46 · Listado filtrado de viviendas: HTTP 200 OK
+47 · Asignar arrendatario: HTTP 201 OK
+48 · Persistencia antes de rechazos: HTTP 200 OK
+49 · Duplicado sin sobrescritura: HTTP 409 OK
+50 · No puede conceder administrador: HTTP 403 OK
+51 · Vivienda fuera de ámbito: HTTP 403 OK
+52 · Estado conservado tras rechazo: HTTP 200 OK
+53 · Login elena: HTTP 200 OK
+54 · Arrendatario no asigna en su vivienda: HTTP 403 OK
+55 · Login ana: HTTP 200 OK
+56 · Administra Norte: HTTP 200 OK
+57 · Arrendar en Externo no da administración: HTTP 403 OK
+58 · Historial sin JWT: HTTP 401 OK
+59 · Intentar acceso sin JWT: HTTP 401 OK
+60 · Residente autorizado: HTTP 201 OK
+61 · Residente sin permiso para la puerta: HTTP 201 OK
+62 · Acceso deshabilitado deja registro: HTTP 201 OK
+63 · Login fabian: HTTP 200 OK
+64 · Trabajador sin vivienda: HTTP 200 OK
+65 · Trabajador autorizado: HTTP 201 OK
+66 · Trabajador consulta solo sus datos: HTTP 200 OK
+67 · Residente no consulta intento ajeno: HTTP 403 OK
+68 · Residente ve intento persistido: HTTP 200 OK
+69 · Propietario no ve todo el historial del terreno: HTTP 403 OK
+70 · Login bruno: HTTP 200 OK
+71 · Intento del terreno externo: HTTP 201 OK
+72 · Ana no ve historial externo por arrendar allí: HTTP 403 OK
+73 · Generar historial real para paginar 01: HTTP 201 OK
+74 · Generar historial real para paginar 02: HTTP 201 OK
+75 · Generar historial real para paginar 03: HTTP 201 OK
+76 · Generar historial real para paginar 04: HTTP 201 OK
+77 · Generar historial real para paginar 05: HTTP 201 OK
+78 · Generar historial real para paginar 06: HTTP 201 OK
+79 · Generar historial real para paginar 07: HTTP 201 OK
+80 · Generar historial real para paginar 08: HTTP 201 OK
+81 · Generar historial real para paginar 09: HTTP 201 OK
+82 · Generar historial real para paginar 10: HTTP 201 OK
+83 · Generar historial real para paginar 11: HTTP 201 OK
+84 · Generar historial real para paginar 12: HTTP 201 OK
+85 · Generar historial real para paginar 13: HTTP 201 OK
+86 · Generar historial real para paginar 14: HTTP 201 OK
+87 · Generar historial real para paginar 15: HTTP 201 OK
+88 · Generar historial real para paginar 16: HTTP 201 OK
+89 · Generar historial real para paginar 17: HTTP 201 OK
+90 · Generar historial real para paginar 18: HTTP 201 OK
+91 · Generar historial real para paginar 19: HTTP 201 OK
+92 · Generar historial real para paginar 20: HTTP 201 OK
+93 · Generar historial real para paginar 21: HTTP 201 OK
+94 · Administrador: primera página de su terreno: HTTP 200 OK
+95 · Administrador: segunda página sin repetidos: HTTP 200 OK
+96 · Filtrar denegados: HTTP 200 OK
+97 · Combinar persona, acceso, resultado y fechas: HTTP 200 OK
+98 · Filtrar persona ajena no amplía permisos: HTTP 200 OK
+99 · Administrador no amplía alcance filtrando terreno ajeno: HTTP 200 OK
+100 · Rango invertido: HTTP 400 OK
+101 · Estado antes de peticiones rechazadas: HTTP 200 OK
+102 · Intento sin acceso: HTTP 400 OK
+103 · Acceso inexistente: HTTP 404 OK
+104 · No se puede suplantar persona ni resultado: HTTP 400 OK
+105 · No se modifica el historial: HTTP 403 OK
+106 · No se elimina el historial: HTTP 403 OK
+107 · Rechazos conservan historial: HTTP 200 OK
+108 · Denegación original conservada: HTTP 200 OK
+TOTAL: 108 peticiones y sus aserciones correctas. Ejecución HTTP, no interfaz Apidog.

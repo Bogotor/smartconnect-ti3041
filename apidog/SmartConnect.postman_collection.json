@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "SmartConnect TI3041 — CRUD, negocio y JWT",
+    "name": "SmartConnect TI3041 — Clases 3 y 4: CRUD, JWT, accesos e historial",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Datos ficticios. Ejecutar en orden. La prueba de negocio conserva una vivienda con dos participantes por ejecución; los CRUD temporales se eliminan. No se ha ejecutado en la interfaz de Apidog."
+    "description": "Datos ficticios. Ejecutar en orden. Conserva una vivienda con dos participantes e intentos de acceso reales por ejecución; los CRUD temporales se eliminan. No se ha ejecutado en la interfaz de Apidog."
   },
   "variable": [
     {
@@ -242,7 +242,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Volumen de semillas\", () => pm.expect(data.length).to.be.at.least(100));"
             ]
           }
         }
@@ -250,7 +252,12 @@
       "x-smartconnect": {
         "expected": 200,
         "capture": {},
-        "checks": []
+        "checks": [
+          {
+            "type": "array_min_length",
+            "value": 100
+          }
+        ]
       }
     },
     {
@@ -595,7 +602,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Volumen de semillas\", () => pm.expect(data.length).to.be.at.least(100));"
             ]
           }
         }
@@ -603,7 +612,12 @@
       "x-smartconnect": {
         "expected": 200,
         "capture": {},
-        "checks": []
+        "checks": [
+          {
+            "type": "array_min_length",
+            "value": 100
+          }
+        ]
       }
     },
     {
@@ -948,7 +962,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Volumen de semillas\", () => pm.expect(data.length).to.be.at.least(100));"
             ]
           }
         }
@@ -956,7 +972,12 @@
       "x-smartconnect": {
         "expected": 200,
         "capture": {},
-        "checks": []
+        "checks": [
+          {
+            "type": "array_min_length",
+            "value": 100
+          }
+        ]
       }
     },
     {
@@ -1301,7 +1322,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Volumen de semillas\", () => pm.expect(data.length).to.be.at.least(100));"
             ]
           }
         }
@@ -1309,7 +1332,12 @@
       "x-smartconnect": {
         "expected": 200,
         "capture": {},
-        "checks": []
+        "checks": [
+          {
+            "type": "array_min_length",
+            "value": 100
+          }
+        ]
       }
     },
     {
@@ -2311,6 +2339,2392 @@
         "expected": 403,
         "capture": {},
         "checks": []
+      }
+    },
+    {
+      "name": "58 · Historial sin JWT",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 401,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "59 · Intentar acceso sin JWT",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 401,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "60 · Residente autorizado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.environment.set(\"intento_residente\", data.id);",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));",
+              "pm.test(\"Identidad y recurso desde servidor\", () => pm.expect(data.persona).to.eql(Number(pm.environment.get(\"persona_elena\"))));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {
+          "intento_residente": "id"
+        },
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          },
+          {
+            "type": "variable_field",
+            "field": "persona",
+            "variable": "persona_elena"
+          }
+        ]
+      }
+    },
+    {
+      "name": "61 · Residente sin permiso para la puerta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_privado}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.environment.set(\"intento_denegado\", data.id);",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"denegado\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {
+          "intento_denegado": "id"
+        },
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "denegado"
+          }
+        ]
+      }
+    },
+    {
+      "name": "62 · Acceso deshabilitado deja registro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_deshabilitado}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.motivo).to.eql(\"acceso_deshabilitado\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "motivo",
+            "value": "acceso_deshabilitado"
+          }
+        ]
+      }
+    },
+    {
+      "name": "63 · Login fabian",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/token/",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"fabian\", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.environment.set(\"worker_access\", data.access);",
+              "pm.environment.set(\"worker_refresh\", data.refresh);"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {
+          "worker_access": "access",
+          "worker_refresh": "refresh"
+        },
+        "checks": []
+      }
+    },
+    {
+      "name": "64 · Trabajador sin vivienda",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{worker_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/viviendas/",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Cantidad del listado\", () => pm.expect(data.length).to.eql(0));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {},
+        "checks": [
+          {
+            "type": "array_length",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "65 · Trabajador autorizado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{worker_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.environment.set(\"intento_trabajador\", data.id);",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));",
+              "pm.test(\"Identidad y recurso desde servidor\", () => pm.expect(data.persona).to.eql(Number(pm.environment.get(\"persona_fabian\"))));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {
+          "intento_trabajador": "id"
+        },
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          },
+          {
+            "type": "variable_field",
+            "field": "persona",
+            "variable": "persona_fabian"
+          }
+        ]
+      }
+    },
+    {
+      "name": "66 · Trabajador consulta solo sus datos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{worker_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.persona === Number(pm.environment.get(\"persona_fabian\")))).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {},
+        "checks": [
+          {
+            "type": "history_rows",
+            "field": "persona",
+            "variable": "persona_fabian"
+          }
+        ]
+      }
+    },
+    {
+      "name": "67 · Residente no consulta intento ajeno",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/{{intento_trabajador}}/",
+        "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 403,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "68 · Residente ve intento persistido",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/{{intento_residente}}/",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "69 · Propietario no ve todo el historial del terreno",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/{{intento_trabajador}}/",
+        "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 403,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "70 · Login bruno",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/token/",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"bruno\", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.environment.set(\"external_manager_access\", data.access);",
+              "pm.environment.set(\"external_manager_refresh\", data.refresh);"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {
+          "external_manager_access": "access",
+          "external_manager_refresh": "refresh"
+        },
+        "checks": []
+      }
+    },
+    {
+      "name": "71 · Intento del terreno externo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{external_manager_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_externo}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.environment.set(\"intento_externo\", data.id);",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {
+          "intento_externo": "id"
+        },
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "72 · Ana no ve historial externo por arrendar allí",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/{{intento_externo}}/",
+        "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 403,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "73 · Generar historial real para paginar 01",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "74 · Generar historial real para paginar 02",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "75 · Generar historial real para paginar 03",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "76 · Generar historial real para paginar 04",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "77 · Generar historial real para paginar 05",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "78 · Generar historial real para paginar 06",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "79 · Generar historial real para paginar 07",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "80 · Generar historial real para paginar 08",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "81 · Generar historial real para paginar 09",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "82 · Generar historial real para paginar 10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "83 · Generar historial real para paginar 11",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "84 · Generar historial real para paginar 12",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "85 · Generar historial real para paginar 13",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "86 · Generar historial real para paginar 14",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "87 · Generar historial real para paginar 15",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "88 · Generar historial real para paginar 16",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "89 · Generar historial real para paginar 17",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "90 · Generar historial real para paginar 18",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "91 · Generar historial real para paginar 19",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "92 · Generar historial real para paginar 20",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "93 · Generar historial real para paginar 21",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "94 · Administrador: primera página de su terreno",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_norte}}",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.environment.set(\"history_page_one\", JSON.stringify(data));",
+              "pm.test(\"Paginación\", () => { pm.expect(data.count).to.be.at.least(20); pm.expect(data.results.length).to.eql(10); pm.expect(data.next).to.be.a(\"string\"); });",
+              "pm.test(\"Orden por fecha e ID descendentes\", () => pm.expect(data.results.every((x,i,a) => i === 0 || Date.parse(a[i-1].fecha) > Date.parse(x.fecha) || (Date.parse(a[i-1].fecha) === Date.parse(x.fecha) && (a[i-1].fecha > x.fecha || (a[i-1].fecha === x.fecha && a[i-1].id > x.id))))).to.eql(true));",
+              "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.terreno === Number(pm.environment.get(\"terreno_norte\")))).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {
+          "history_page_one": "$"
+        },
+        "checks": [
+          {
+            "type": "history_page"
+          },
+          {
+            "type": "history_rows",
+            "field": "terreno",
+            "variable": "terreno_norte"
+          }
+        ]
+      }
+    },
+    {
+      "name": "95 · Administrador: segunda página sin repetidos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_norte}}&page=2",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Paginación\", () => { pm.expect(data.count).to.be.at.least(20); pm.expect(data.results.length).to.eql(10); pm.expect(data.next).to.be.a(\"string\"); });",
+              "pm.test(\"Orden por fecha e ID descendentes\", () => pm.expect(data.results.every((x,i,a) => i === 0 || Date.parse(a[i-1].fecha) > Date.parse(x.fecha) || (Date.parse(a[i-1].fecha) === Date.parse(x.fecha) && (a[i-1].fecha > x.fecha || (a[i-1].fecha === x.fecha && a[i-1].id > x.id))))).to.eql(true));",
+              "pm.test(\"Páginas sin repetidos\", () => { const prev = JSON.parse(pm.environment.get(\"history_page_one\")); pm.expect(data.results.every(x => !prev.results.some(p => p.id === x.id))).to.eql(true); });",
+              "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.terreno === Number(pm.environment.get(\"terreno_norte\")))).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {},
+        "checks": [
+          {
+            "type": "history_page"
+          },
+          {
+            "type": "history_disjoint",
+            "variable": "history_page_one"
+          },
+          {
+            "type": "history_rows",
+            "field": "terreno",
+            "variable": "terreno_norte"
+          }
+        ]
+      }
+    },
+    {
+      "name": "96 · Filtrar denegados",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/?resultado=denegado&terreno={{terreno_norte}}",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.resultado === \"denegado\")).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {},
+        "checks": [
+          {
+            "type": "history_rows",
+            "field": "resultado",
+            "value": "denegado"
+          }
+        ]
+      }
+    },
+    {
+      "name": "97 · Combinar persona, acceso, resultado y fechas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/?persona={{persona_elena}}&acceso={{acceso_compartido}}&resultado=permitido&fecha_desde=2000-01-01&fecha_hasta=2100-01-01",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.persona === Number(pm.environment.get(\"persona_elena\")))).to.eql(true));",
+              "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.acceso === Number(pm.environment.get(\"acceso_compartido\")))).to.eql(true));",
+              "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.resultado === \"permitido\")).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {},
+        "checks": [
+          {
+            "type": "history_rows",
+            "field": "persona",
+            "variable": "persona_elena"
+          },
+          {
+            "type": "history_rows",
+            "field": "acceso",
+            "variable": "acceso_compartido"
+          },
+          {
+            "type": "history_rows",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "98 · Filtrar persona ajena no amplía permisos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/?persona={{persona_fabian}}",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.count).to.eql(0));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "count",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "99 · Administrador no amplía alcance filtrando terreno ajeno",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_externo}}",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.count).to.eql(0));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "count",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "100 · Rango invertido",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/?fecha_desde=2026-12-04&fecha_hasta=2026-12-03",
+        "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 400,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "101 · Estado antes de peticiones rechazadas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.environment.set(\"history_before_reject\", JSON.stringify(data));",
+              "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.persona === Number(pm.environment.get(\"persona_elena\")))).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {
+          "history_before_reject": "$"
+        },
+        "checks": [
+          {
+            "type": "history_rows",
+            "field": "persona",
+            "variable": "persona_elena"
+          }
+        ]
+      }
+    },
+    {
+      "name": "102 · Intento sin acceso",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 400,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "103 · Acceso inexistente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": 999999999}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 404,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "104 · No se puede suplantar persona ni resultado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\", \"persona\": \"{{persona_fabian}}\", \"resultado\": \"permitido\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 400,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "105 · No se modifica el historial",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+        "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"resultado\": \"permitido\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 403,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "106 · No se elimina el historial",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+        "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 403,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "107 · Rechazos conservan historial",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Estado conservado\", () => pm.expect(data).to.eql(JSON.parse(pm.environment.get(\"history_before_reject\"))));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {},
+        "checks": [
+          {
+            "type": "equals_snapshot",
+            "variable": "history_before_reject"
+          }
+        ]
+      }
+    },
+    {
+      "name": "108 · Denegación original conservada",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"denegado\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "denegado"
+          }
+        ]
       }
     }
   ]

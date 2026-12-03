@@ -1,3 +1,5 @@
+> Antecedente de Clase 3. Para el avance actual de 20 puntos, consulta [CLASE4.md](CLASE4.md).
+
 # Trazabilidad de la pauta y preparación de defensa
 
 Fuente principal: Clase 3, páginas 3–5 y 12–15. Máximo 30 puntos: tres criterios de 10. No se declara una nota obtenida. El docente debe revisar funcionamiento y evidencia real desde Apidog.

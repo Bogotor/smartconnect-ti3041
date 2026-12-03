@@ -1,0 +1,3 @@
+Semillas: volumen de al menos 100 registros por maestro y segunda ejecución sin duplicados en todas las tablas.
+Conteos: {'Persona': 100, 'Terreno': 100, 'Vivienda': 100, 'Participacion': 102, 'Trabajo': 2, 'PuntoAcceso': 100, 'Credencial': 0, 'Autorizacion': 4, 'Intento': 0, 'Confirmacion': 0, 'User': 7}
+Relaciones punto/vivienda/terreno coherentes; la semilla no fabrica intentos.

@@ -1,8 +1,27 @@
 from django.db import transaction, IntegrityError
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import PermissionDenied, NotFound
 from .exceptions import Conflict
-from .models import Persona, Participacion, Vivienda
-from .policies import administra_terreno, administra_vivienda, visibles
+from .models import Persona, Participacion, Vivienda, PuntoAcceso, Autorizacion, Intento
+from .policies import administra_terreno, administra_vivienda, visibles, persona_id
+
+
+@transaction.atomic
+def registrar_intento(user, acceso):
+    pid = persona_id(user)
+    if pid is None:
+        raise PermissionDenied('La cuenta debe estar vinculada a una persona.')
+    try:
+        punto = PuntoAcceso.objects.select_for_update().get(pk=acceso)
+    except PuntoAcceso.DoesNotExist as exc:
+        raise NotFound('El acceso solicitado no existe.') from exc
+    if not punto.activo:
+        resultado, motivo = 'denegado', 'acceso_deshabilitado'
+    elif not Autorizacion.objects.filter(persona_id=pid, punto=punto, activa=True).exists():
+        resultado, motivo = 'denegado', 'sin_autorizacion_activa'
+    else:
+        resultado, motivo = 'permitido', 'autorizacion_activa'
+    return Intento.objects.create(persona_id=pid, punto=punto, terreno_id=punto.terreno_id,
+                                  medio='app', resultado=resultado, motivo=motivo)
 
 
 def asignar(user, vivienda, persona, tipo):
