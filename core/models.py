@@ -84,6 +84,7 @@ class Intento(models.Model):
     persona = models.ForeignKey(Persona, on_delete=models.PROTECT, null=True, blank=True)
     credencial = models.ForeignKey(Credencial, on_delete=models.PROTECT, null=True, blank=True)
     punto = models.ForeignKey(PuntoAcceso, on_delete=models.PROTECT)
+    terreno = models.ForeignKey(Terreno, on_delete=models.PROTECT, related_name='intentos')
     identificador_recibido = models.CharField(max_length=100, blank=True)
     medio = models.CharField(max_length=10, choices=[('rfid', 'RFID'), ('app', 'Aplicación')])
     resultado = models.CharField(max_length=10, choices=[('permitido', 'Permitido'), ('denegado', 'Denegado')])
@@ -91,7 +92,9 @@ class Intento(models.Model):
     fecha = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        indexes = [models.Index(fields=['punto', 'fecha']), models.Index(fields=['persona', 'fecha'])]
+        indexes = [models.Index(fields=['punto', 'fecha']), models.Index(fields=['persona', 'fecha']),
+                   models.Index(fields=['terreno', 'fecha'], name='intento_terreno_fecha'),
+                   models.Index(fields=['-fecha', '-id'], name='intento_fecha_id_desc')]
 
 
 class Confirmacion(models.Model):

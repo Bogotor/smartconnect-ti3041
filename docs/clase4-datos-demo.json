@@ -1,0 +1,19 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "demo_password": "SmartConnect-demo-2026!",
+  "vivienda_n1": 1,
+  "vivienda_n2": 2,
+  "vivienda_externa": 4,
+  "persona_carla": 4,
+  "persona_diego": 5,
+  "persona_elena": 6,
+  "persona_ana": 2,
+  "persona_fabian": 7,
+  "persona_bruno": 3,
+  "terreno_norte": 1,
+  "terreno_externo": 3,
+  "acceso_compartido": 1,
+  "acceso_privado": 2,
+  "acceso_deshabilitado": 3,
+  "acceso_externo": 4
+}

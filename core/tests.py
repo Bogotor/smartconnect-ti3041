@@ -192,8 +192,10 @@ class SeedTests(APITestCase):
     def test_seed_is_idempotent_and_does_not_reset_password(self):
         import io
         call_command('seed_demo', stdout=io.StringIO())
-        counts = (Persona.objects.count(), Terreno.objects.count(), Participacion.objects.count())
+        self.assertEqual([m.objects.count() for m in [Persona, Terreno, Vivienda, PuntoAcceso]], [100, 100, 100, 100])
+        tracked = [Persona, Terreno, Vivienda, PuntoAcceso, Participacion, Trabajo, Autorizacion]
+        counts = [m.objects.count() for m in tracked]
         user = get_user_model().objects.get(username='ana'); user.set_password('changed-password'); user.save()
         call_command('seed_demo', stdout=io.StringIO())
-        self.assertEqual(counts, (Persona.objects.count(), Terreno.objects.count(), Participacion.objects.count()))
+        self.assertEqual(counts, [m.objects.count() for m in tracked])
         user.refresh_from_db(); self.assertTrue(user.check_password('changed-password'))

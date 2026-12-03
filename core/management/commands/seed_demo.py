@@ -41,14 +41,43 @@ class Command(BaseCommand):
             Participacion.objects.get_or_create(persona=personas[persona], vivienda=casas[codigo], defaults={'tipo': tipo})
         Trabajo.objects.get_or_create(persona=personas['diego'], terreno=t1, defaults={'funcion': 'Jardinería'})
         punto, _ = PuntoAcceso.objects.get_or_create(terreno=t1, nombre='Portón Demo Norte', defaults={'activo': True})
-        PuntoAcceso.objects.get_or_create(terreno=t1, vivienda=casas['N-1'], nombre='Puerta N-1')
+        privado, _ = PuntoAcceso.objects.get_or_create(terreno=t1, vivienda=casas['N-1'], nombre='Puerta N-1')
+        deshabilitado, _ = PuntoAcceso.objects.get_or_create(terreno=t1, nombre='Acceso demo deshabilitado', defaults={'activo': False})
+        externo, _ = PuntoAcceso.objects.get_or_create(terreno=t3, nombre='Portón Demo Externo')
         Trabajo.objects.get_or_create(persona=personas['fabian'], terreno=t1, defaults={'funcion': 'Mantención'})
         Autorizacion.objects.get_or_create(persona=personas['fabian'], punto=punto)
         Autorizacion.objects.get_or_create(persona=personas['diego'], punto=punto)
+        Autorizacion.objects.get_or_create(persona=personas['elena'], punto=punto)
+        Autorizacion.objects.get_or_create(persona=personas['bruno'], punto=externo)
+        # 7+93 personas, 3+97 terrenos, 4+96 viviendas y 4+96 puntos en una BD vacía.
+        # No se inventan intentos de acceso: la colección genera las páginas mediante POST reales.
+        volumen_personas = []
+        for numero in range(1, 94):
+            persona, _ = Persona.objects.get_or_create(
+                identificador=f'DEMO-C4-P{numero:03d}',
+                defaults={'nombre': f'Persona ficticia C4 {numero:03d}', 'email': f'c4-{numero:03d}@example.invalid'})
+            volumen_personas.append(persona)
+        for numero in range(1, 98):
+            terreno, _ = Terreno.objects.get_or_create(
+                nombre=f'Terreno demo C4 {numero:03d}',
+                defaults={'direccion': f'Calle ficticia C4 {numero:03d}',
+                          'administrador': personas['ana' if numero % 2 else 'bruno']})
+            if numero <= 96:
+                vivienda, _ = Vivienda.objects.get_or_create(
+                    terreno=terreno, codigo=f'C4-{numero:03d}',
+                    defaults={'tipo': 'casa' if numero % 2 else 'departamento'})
+                PuntoAcceso.objects.get_or_create(terreno=terreno, nombre=f'Puerta demo C4 {numero:03d}',
+                                                 defaults={'vivienda': vivienda})
+                Participacion.objects.get_or_create(
+                    persona=volumen_personas[(numero - 1) % len(volumen_personas)], vivienda=vivienda,
+                    defaults={'tipo': 'propietario'})
         variables = {'base_url': 'http://127.0.0.1:8000', 'demo_password': 'SmartConnect-demo-2026!',
                      'vivienda_n1': casas['N-1'].pk, 'vivienda_n2': casas['N-2'].pk, 'vivienda_externa': casas['E-1'].pk,
                      'persona_carla': personas['carla'].pk, 'persona_diego': personas['diego'].pk, 'persona_elena': personas['elena'].pk,
-                     'persona_ana': personas['ana'].pk, 'terreno_norte': t1.pk, 'terreno_externo': t3.pk}
+                     'persona_ana': personas['ana'].pk, 'persona_fabian': personas['fabian'].pk,
+                     'persona_bruno': personas['bruno'].pk, 'terreno_norte': t1.pk, 'terreno_externo': t3.pk,
+                     'acceso_compartido': punto.pk, 'acceso_privado': privado.pk,
+                     'acceso_deshabilitado': deshabilitado.pk, 'acceso_externo': externo.pk}
         if options['environment']:
             env = {'name': 'SmartConnect local ficticio', 'values': [
                 {'key': k, 'value': str(v), 'enabled': True} for k, v in variables.items()],

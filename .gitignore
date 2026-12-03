@@ -4,3 +4,6 @@ __pycache__/
 *.sqlite3
 .env
 .DS_Store
+
+# Generado por seed_demo para los IDs de cada base local.
+apidog/demo.environment.json

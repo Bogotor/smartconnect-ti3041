@@ -1,8 +1,8 @@
 # SmartConnect — Programación Back End TI3041
 
-API académica local basada en los cuatro PDF de Unidad 3. Incluye DER completo con supuestos, modelos y migración inicial, cuatro CRUD, asignación persona–vivienda, JWT y permisos por recurso. Objetivo: cubrir los tres criterios de la pauta de 30 puntos; la calificación depende de la revisión docente y la demostración del equipo.
+API académica local basada en los cinco PDF de Unidad 3. Conserva los cuatro CRUD, asignación persona–vivienda y JWT de Clase 3 (pauta de 30 puntos). La Clase 4 agrega semillas de volumen, decisiones de acceso e historial con filtros, permisos y paginación (pauta de 20 puntos). La calificación depende de la revisión docente y de la demostración individual.
 
-Empieza por [DER y decisiones](docs/DER.md), luego [rúbrica y defensa](docs/RUBRICA.md). Los PDF originales y su extracción de texto están en `docs/fuentes/`.
+Empieza por [DER y decisiones](docs/DER.md), luego [Clase 4: contrato, pruebas y defensa](docs/CLASE4.md). La [rúbrica de Clase 3](docs/RUBRICA.md) se mantiene como antecedente. Los PDF originales y su extracción de texto están en `docs/fuentes/`.
 
 ## Ejecutar en Mac
 
@@ -35,16 +35,18 @@ Usa el mismo `SMARTCONNECT_DB` en todas las terminales que trabajen con esa BD.
 
 ## Cuentas y datos ficticios
 
+`seed_demo` prepara **100 personas, 100 terrenos, 100 viviendas y 100 puntos de acceso** en una BD vacía, con relaciones válidas. De las 100 personas, siete tienen cuentas de demostración y las demás son fichas ficticias sin login. Repetirlo no multiplica registros; una BD con trabajo previo puede superar esos conteos. Comprueba la repetición con `python scripts/check_seed.py`. No se insertan intentos de acceso simulados: la colección los genera mediante solicitudes reales.
+
 Contraseña inicial común: `SmartConnect-demo-2026!`. Son credenciales públicas de demostración local.
 
 | Cuenta | Contexto |
 |---|---|
 | soporte | Superusuario para administrar los cuatro maestros y preparar cuentas |
 | ana | Administra Demo Norte y Demo Sur; arrienda en Demo Externo sin administrarlo |
-| bruno | Administra Demo Externo |
+| bruno | Administra Demo Externo; tiene autorización explícita para su portón |
 | carla | Propietaria administradora de N-1 y N-2; propietaria en S-1, otro terreno |
 | diego | Conviviente N-2 y trabajador de Norte; candidato para asignación |
-| elena | Arrendataria N-1; sin autoridad de asignación |
+| elena | Arrendataria N-1; autorizada al portón Norte, sin permiso para Puerta N-1 ni autoridad de asignación |
 | fabian | Trabajador de Norte sin vivienda; autorizado solo al portón compartido |
 
 La vinculación cuenta/persona se prepara por semilla o Django Admin. El API de personas no acepta cambiar cuentas ni privilegios. Para una persona nueva: soporte crea su ficha y prepara una relación al ámbito mediante Admin o asignación. El propietario administrador solo ve personas de sus viviendas; no puede buscar un directorio global.
@@ -58,7 +60,7 @@ La vinculación cuenta/persona se prepara por semilla o Django Admin. El API de 
 | Viviendas | `/api/viviendas/` | `/api/viviendas/{id}/` |
 | Puntos de acceso | `/api/accesos/` | `/api/accesos/{id}/` |
 
-Colección: GET lista filtrada y POST crea. Detalle: GET consulta, PUT reemplaza campos obligatorios, PATCH modifica parcialmente y DELETE elimina si no hay relaciones protegidas. Listados son arrays sin paginación para esta entrega local. Campos opcionales omitidos en PUT conservan el valor según ModelSerializer de DRF.
+Colección: GET lista filtrada y POST crea. Detalle: GET consulta, PUT reemplaza campos obligatorios, PATCH modifica parcialmente y DELETE elimina si no hay relaciones protegidas. Los listados de maestros conservan arrays sin paginación; el historial nuevo utiliza páginas de diez registros. Campos opcionales omitidos en PUT conservan el valor según ModelSerializer de DRF.
 
 | Acción | Soporte | Administrador de terreno | Propietario administrador | Residente/trabajador |
 |---|---|---|---|---|
@@ -70,7 +72,7 @@ Colección: GET lista filtrada y POST crea. Detalle: GET consulta, PUT reemplaza
 | Asignar participantes | Sí | Solo su terreno | Solo sus viviendas | No |
 | Conceder propietario administrador | Sí | Solo su terreno | No | No |
 
-`is_staff` no concede permisos del dominio. La autoridad se consulta en BD en cada petición, no se congela en un claim del JWT. Los listados ocultan registros; acceder directamente a uno existente fuera de ámbito devuelve 403. Ver todos los supuestos en el DER.
+`is_staff` no concede permisos del dominio. La autoridad se consulta en BD en cada petición, no se congela en un claim del JWT. La autorización de un punto también se comprueba en cada intento: desactivarla afecta la siguiente solicitud sin renovar el token. Los listados ocultan registros; acceder directamente a uno existente fuera de ámbito devuelve 403. Ver todos los supuestos en el DER.
 
 Ejemplos de POST (sustituye IDs por los de tu BD):
 
@@ -106,9 +108,25 @@ Estados: 200 consulta/actualización/login, 201 creación, 204 borrado, 400 entr
 
 Access dura 15 minutos; refresh 1 día. No hay endpoint de logout ni lista de revocación en este avance. Un token robado conserva vigencia hasta expirar; antes de un despliegue habrá que resolver revocación, HTTPS, límites de intentos y configuración de producción.
 
+## Clase 4: intentos de acceso e historial
+
+`POST /api/intentos-acceso/` recibe solo `{"acceso": 1}` (usa el ID de tu entorno). La API identifica a la persona desde el JWT y calcula fecha, resultado y motivo. Un punto activo con autorización activa genera `permitido`; sin autorización o con punto deshabilitado genera `denegado`. **Ambos se guardan y responden 201**. Administrar una vivienda o terreno no concede apertura automática.
+
+Campos extra como `persona`, `resultado` o `fecha` se rechazan con 400. Cuenta sin persona: 403; acceso inexistente: 404; sin JWT: 401. Los errores de solicitud no generan intentos sin relaciones válidas.
+
+`GET /api/intentos-acceso/` entrega `count`, `next`, `previous` y `results`. Cada página contiene hasta diez intentos, ordenados por `-fecha, -id`. Residente, trabajador y propietario administrador consultan solo sus propios intentos. Administrador de terreno consulta los suyos y los de sus terrenos; soporte consulta todos. PUT, PATCH y DELETE se rechazan con 403 incluso para soporte. Django Admin permite ver los intentos, pero tampoco crearlos, modificarlos o borrarlos.
+
+Filtros combinables: `persona`, `acceso`, `terreno`, `resultado`, `fecha_desde` y `fecha_hasta`. Primero se aplica el ámbito permitido; un filtro nunca lo amplía. Las fechas aceptan ISO 8601 con hora o YYYY-MM-DD, incluyendo todo el día local si la fecha final no tiene hora. Ejemplo:
+
+```text
+/api/intentos-acceso/?resultado=denegado&fecha_desde=2026-12-01&fecha_hasta=2026-12-03&page=1
+```
+
+Desde la migración 0002 cada intento conserva el terreno al crearse; los registros anteriores se completan usando el terreno del punto al migrar. Mover un punto de acceso a otro terreno no cambia la autoridad sobre el historial ya guardado. Las autorizaciones se preparan en la semilla o Django Admin; su gestión por API y los dispositivos siguen pendientes.
+
 ## Apidog y pruebas
 
-Lee [guía reproducible](apidog/README.md). La colección tiene 57 peticiones ordenadas, variables, captura de tokens/IDs y aserciones. Ejecuta todos los CRUD y conserva una vivienda de negocio nueva con dos participantes por ejecución. No borra datos previos.
+Lee [guía reproducible](apidog/README.md). La colección tiene 108 peticiones ordenadas, variables, captura de tokens/IDs y aserciones. Ejecuta todos los CRUD, la asignación y la Clase 4; conserva una vivienda de negocio nueva con dos participantes y 26 intentos de acceso por ejecución. No borra datos previos.
 
 En otra terminal, con el servidor activo:
 
@@ -117,7 +135,7 @@ source .venv/bin/activate
 python scripts/run_collection.py
 ```
 
-Este programa repite las mismas peticiones y aserciones por HTTP; no abre Apidog ni ejecuta su motor JavaScript. Los resultados reales están en [verificación](docs/VERIFICACION.md). Los scripts `pm.*` deben comprobarse tras importar en Apidog.
+Este programa repite las mismas peticiones y aserciones por HTTP; no abre Apidog ni ejecuta su motor JavaScript. Los resultados actuales están en [verificación de Clase 4](docs/VERIFICACION_CLASE4.md); se conserva la [verificación inicial](docs/VERIFICACION.md). Los scripts `pm.*` deben comprobarse tras importar en Apidog. La semilla genera `apidog/demo.environment.json` con los IDs de tu BD; ese archivo local se ignora en Git. Se versiona solo `demo.environment.example.json` como referencia.
 
 Pruebas independientes de la BD demo:
 
@@ -131,9 +149,9 @@ Se usa SQLite temporal en las pruebas; la BD demo no se borra. La colección no 
 
 ## Organización y alcance
 
-`config/`: configuración/rutas. `core/models.py`: dominio. `serializers.py`: entrada/relaciones. `policies.py`: alcance. `services.py`: asignación transaccional. `views.py`: CRUD y acciones. `core/migrations/`: esquema versionado. `core/tests.py`: pruebas. `apidog/`: colección y entorno ficticio. `docs/`: DER, rúbrica, evidencia y fuentes.
+`config/`: configuración/rutas. `core/models.py`: dominio. `serializers.py`: entrada/relaciones. `policies.py`: alcance. `services.py`: asignación y decisión transaccionales. `history.py`: contrato de intentos, filtros y paginación. `views.py`: CRUD y acciones. `core/migrations/`: esquema versionado. `core/tests.py` y `core/test_history.py`: pruebas y migración. `apidog/`: colección y entorno ficticio. `docs/`: DER, rúbrica, evidencia y fuentes.
 
-Credenciales RFID, autorizaciones, intentos y confirmaciones tienen tablas preparadas. No existe integración con lector, app móvil, proximidad o dispositivo de apertura. Una autorización de software y una confirmación física son eventos separados en el diseño. Clase 1 es el laboratorio preparatorio de equipos; no se mezcla ese catálogo en SmartConnect.
+Autorizaciones e intentos ya participan en el flujo actual. Las tablas de credenciales RFID y confirmaciones quedan preparadas para integración futura. No existe integración con lector, app móvil, proximidad o dispositivo de apertura. Una autorización de software y una confirmación física son eventos separados en el diseño. Clase 1 es el laboratorio preparatorio de equipos; no se mezcla ese catálogo en SmartConnect.
 
 Dependencias exactas en `requirements.txt`. Configuración local: `DJANGO_DEBUG=1`, hosts localhost y clave de desarrollo. Para otro contexto exporta `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0` y revisa hosts, almacenamiento y despliegue. No se carga `.env` automáticamente. SQLite es una decisión académica local.
 

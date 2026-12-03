@@ -1,5 +1,5 @@
 from django.db.models import Q
-from .models import Persona, Terreno, Vivienda, PuntoAcceso, Participacion
+from .models import Persona, Terreno, Vivienda, PuntoAcceso, Participacion, Intento
 
 
 def persona_id(user):
@@ -13,6 +13,15 @@ def administra_terreno(user, terreno):
 def administra_vivienda(user, vivienda):
     return administra_terreno(user, vivienda.terreno) or Participacion.objects.filter(
         vivienda=vivienda, persona_id=persona_id(user), tipo=Participacion.Tipo.ADMIN).exists()
+
+
+def historial_visible(user):
+    if user.is_superuser:
+        return Intento.objects.all()
+    pid = persona_id(user)
+    if pid is None:
+        return Intento.objects.none()
+    return Intento.objects.filter(Q(persona_id=pid) | Q(terreno__administrador_id=pid))
 
 
 def visibles(user, model):

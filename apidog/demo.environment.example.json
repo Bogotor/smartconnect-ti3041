@@ -47,6 +47,16 @@
       "enabled": true
     },
     {
+      "key": "persona_fabian",
+      "value": "7",
+      "enabled": true
+    },
+    {
+      "key": "persona_bruno",
+      "value": "3",
+      "enabled": true
+    },
+    {
       "key": "terreno_norte",
       "value": "1",
       "enabled": true
@@ -54,6 +64,26 @@
     {
       "key": "terreno_externo",
       "value": "3",
+      "enabled": true
+    },
+    {
+      "key": "acceso_compartido",
+      "value": "1",
+      "enabled": true
+    },
+    {
+      "key": "acceso_privado",
+      "value": "2",
+      "enabled": true
+    },
+    {
+      "key": "acceso_deshabilitado",
+      "value": "3",
+      "enabled": true
+    },
+    {
+      "key": "acceso_externo",
+      "value": "4",
       "enabled": true
     }
   ],

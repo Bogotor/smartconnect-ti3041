@@ -1,0 +1,468 @@
+
+PÁGINA 1
+U NIDAD 3  ·  CLA SE 4
+CLASE 4
+SmartConnect
+Semillas, control de accesos e historial
+Trabajo semanal y revisión en la segunda sesión
+Avance 
+acumulativo
+20 puntos
+Programación Back End
+
+PÁGINA 2
+UN IDA D 3 · SM ART CO N NE CT 02
+Objetivo de la semana
+01
+Poblar la base de 
+datos con 
+información 
+ficticia y 
+coherente.
+02
+Implementar una 
+operación que 
+autorice y registre 
+intentos de 
+acceso.
+03
+Consultar un 
+historial con 
+filtros, paginación 
+y permisos.
+04
+Demostrar y 
+explicar el 
+funcionamiento en 
+la segunda sesión.
+2
+
+PÁGINA 3
+UN IDA D 3 · SM ART CO N NE CT 03
+Organización de las dos sesiones
+01
+Primera sesión: diagnóstico breve 
+del avance anterior .
+02
+Demostración: semillas, decisión 
+de acceso y consulta del historial.
+03
+Laboratorio: dividir tareas, 
+implementar e integrar .
+04
+Segunda sesión: completar 
+pruebas y corregir pendientes.
+05
+Revisión por equipo mientras el 
+resto continúa trabajando.
+3
+
+PÁGINA 4
+UN IDA D 3 · SM ART CO N NE CT 04
+Punto de partida y alcance
+01
+Mantener operativos los cuatro 
+CRUD maestros y la operación de 
+asignación.
+02
+Utilizar el login y los permisos del 
+avance anterior.
+03
+Agregar semillas reproducibles y 
+una operación de intento de 
+acceso.
+04
+Agregar consulta del historial con 
+filtros y paginación.
+05
+Actualizar el diagrama ER y las 
+instrucciones del repositorio.
+4
+
+PÁGINA 5
+UN IDA D 3 · SM ART CO N NE CT 05
+El problema: tener una cuenta no basta
+01
+Un residente 
+puede utilizar 
+determinados 
+accesos de su 
+terreno.
+02
+Un trabajador 
+puede tener 
+autorización sin 
+poseer una 
+vivienda.
+03
+Una persona 
+vinculada a un 
+terreno puede 
+carecer de 
+permiso para un 
+acceso 
+específico.
+04
+Cada intento 
+debe dejar un 
+registro con su 
+resultado.
+5
+
+PÁGINA 6
+UN IDA D 3 · SM ART CO N NE CT 06
+Flujo de la operación
+01
+Agregar la img de infografía.
+02
+1. Apidog envía el token y el 
+identificador del acceso.
+03
+2. La API identifica a la 
+persona mediante 
+request.user.
+04
+3. Comprueba el acceso y su 
+autorización vigente.
+05
+4. Guarda el intento con 
+fecha y resultado.
+06
+5. Responde con el resultado 
+de la decisión.
+6
+
+
+PÁGINA 7
+UN IDA D 3 · SM ART CO N NE CT 07
+Relaciones necesarias en la BD
+01
+Persona vinculada a una cuenta 
+de Django.
+02
+Punto de acceso vinculado a un 
+terreno.
+03
+Autorización que relaciona 
+persona y acceso.
+04
+Intento que relaciona persona, 
+acceso, fecha y resultado.
+05
+Conservar viviendas, 
+asignaciones y trabajadores del 
+modelo previo.
+7
+
+PÁGINA 8
+UN IDA D 3 · SM ART CO N NE CT 08
+Semillas: datos para probar el sistema
+01
+Crear un comando propio para 
+poblar la BD.
+02
+Cargar aproximadamente 100 
+registros por tabla maestra del 
+avance.
+03
+Crear relaciones válidas y datos 
+ficticios reconocibles.
+04
+Incluir residente, trabajador y 
+usuario sin autorización para las 
+pruebas.
+05
+Repetir la ejecución sin 
+multiplicar los mismos registros.
+8
+
+PÁGINA 9
+UN IDA D 3 · SM ART CO N NE CT 09
+Sintaxis mínima: comando de semillas
+# core/management/commands/seed_demo.py
+from django.core.management.base import BaseCommand
+from core.models import Terreno
+class Command(BaseCommand):
+def handle(self, *args, **options):
+for numero in range(1, 101):
+Terreno.objects.get_or_create(
+nombre=f"Terreno demo {numero:03d}"
+)
+self.stdout.write(self.style.SUCCESS("Carga lista"))
+# Ejecutar: python manage.py seed_demo
+Observa
+• Adaptar el nombre de la app, 
+el modelo y sus campos 
+obligatorios.
+• Usar identificadores estables 
+para reconocer los registros 
+de la carga.
+9
+
+PÁGINA 10
+UN IDA D 3 · SM ART CO N NE CT 10
+Contrato de la operación de acceso
+01
+POST /api/intentos-acceso/
+02
+Enviar JSON con el acceso solicitado: 
+{"acceso": 12}.
+03
+Obtener la persona desde el usuario 
+del token.
+04
+Calcular el resultado y la fecha en el 
+servidor .
+05
+Responder con identificador , acceso, 
+fecha y resultado.
+10
+
+PÁGINA 11
+UN IDA D 3 · SM ART CO N NE CT 11
+Reglas antes de guardar
+01
+Exigir una cuenta autenticada y 
+vinculada a una persona.
+02
+Verificar que el punto de acceso 
+exista y esté habilitado.
+03
+Comprobar la autorización activa 
+para esa persona y ese acceso.
+04
+Guardar el intento permitido o 
+denegado con su motivo.
+05
+Impedir que usuarios comunes 
+alteren el historial.
+11
+
+PÁGINA 12
+UN IDA D 3 · SM ART CO N NE CT 12
+Respuestas HTTP y resultado del negocio
+01
+201: se creó el registro del 
+intento; el resultado puede ser 
+permitido o denegado.
+02
+400: solicitud inválida; por 
+ejemplo, falta el campo acceso.
+03
+401: falta el token o es inválido en 
+la configuración JWT utilizada.
+04
+403: usuario autenticado intenta 
+consultar o alterar información 
+fuera de sus permisos.
+05
+404: el acceso solicitado no 
+existe.
+12
+
+PÁGINA 13
+UN IDA D 3 · SM ART CO N NE CT 13
+Historial: quién puede consultar
+01
+El residente o 
+trabajador 
+consulta sus 
+propios intentos.
+02
+El administrador de 
+terreno consulta los 
+intentos de los 
+terrenos que 
+administra.
+03
+Ser propietario 
+administrador de una 
+vivienda no concede 
+acceso a todo el 
+historial del terreno.
+04
+Filtrar primero los 
+registros 
+autorizados y 
+luego aplicar los 
+filtros solicitados.
+13
+
+PÁGINA 14
+UN IDA D 3 · SM ART CO N NE CT 14
+Filtros, orden y paginación
+01
+GET /api/intentos-
+acceso/?resultado=denegado
+02
+Permitir filtros por persona, 
+acceso y rango de fechas.
+03
+Combinar filtros sin ampliar el 
+alcance del usuario.
+04
+Ordenar por fecha más reciente y 
+usar ID para desempatar .
+05
+Paginar los resultados; por 
+ejemplo, diez por página.
+14
+
+PÁGINA 15
+UN IDA D 3 · SM ART CO N NE CT 15
+Sintaxis mínima: paginación y orden
+# settings.py: integrar con REST_FRAMEWORK existente
+"DEFAULT_PAGINATION_CLASS": (
+"rest_framework.pagination.PageNumberPagination"
+),
+"PAGE_SIZE": 10,
+# En la consulta del historial, tras aplicar permisos:
+queryset = queryset.order_by("-fecha", "-id")
+Observa
+• Conservar la configuración JWT y 
+los permisos existentes.
+• Adaptar fecha al nombre real del 
+campo del modelo.
+15
+
+PÁGINA 16
+UN IDA D 3 · SM ART CO N NE CT 16
+Laboratorio: construir y comprobar
+01
+Acordar el contrato y actualizar el 
+ER antes de dividir tareas.
+02
+Implementar la carga de datos y 
+verificar una segunda ejecución.
+03
+Implementar la decisión de 
+acceso y el registro persistido.
+04
+Agregar consulta autorizada, 
+filtros, orden y paginación.
+05
+Integrar mediante ramas y pull 
+requests; probar juntos en 
+Apidog.
+16
+
+PÁGINA 17
+UN IDA D 3 · SM ART CO N NE CT 17
+Pruebas obligatorias en Apidog
+01
+Residente autorizado: intento 
+permitido y registro visible en BD.
+02
+Residente sin permiso para ese 
+acceso: intento denegado y 
+registro visible.
+03
+Trabajador autorizado: intento 
+permitido sin vivienda asociada.
+04
+Sin token: rechazo; usuario 
+común: consulta limitada a sus 
+propios datos.
+05
+Administrador: historial limitado a 
+sus terrenos, con filtros y dos 
+páginas.
+17
+
+PÁGINA 18
+Criterio Destacado Habilitado En desarrollo Sin evidencia — 0 puntos
+Semillas y coherencia de datos
+El comando carga 
+aproximadamente 100 registros 
+por tabla maestra, con relaciones 
+válidas y usuarios para los 
+escenarios de prueba. Al 
+ejecutarlo nuevamente, no duplica 
+los registros.
+5 pts
+La carga funciona y mantiene 
+relaciones válidas, pero 
+presenta una omisión menor 
+en cantidad o escenarios de 
+prueba.
+2pts
+La carga es parcial, genera 
+duplicados o requiere correcciones 
+manuales importantes para utilizar 
+los datos.
+1pts
+No presenta o no logra ejecutar 
+la carga de datos.
+Operación de registro de intentos 
+de acceso
+Identifica a la persona desde el 
+token, comprueba su autorización 
+para el acceso y registra fecha, 
+resultado y motivo. Demuestra 
+correctamente los casos de 
+residente autorizado, residente sin 
+autorización y trabajador 
+autorizado sin vivienda.
+5 pts
+La operación identifica al 
+usuario, comprueba la 
+autorización y guarda el 
+resultado, pero presenta una 
+omisión secundaria de 
+validación o de los 
+escenarios solicitados.
+2pts
+Registra intentos, pero la 
+autorización está incompleta, 
+permite indicar otra persona o 
+acepta el resultado enviado por el 
+cliente.
+2 pts
+No presenta una operación 
+funcional de registro de intentos.
+Historial con filtros, paginación y 
+permisos
+Cada usuario consulta únicamente 
+la información permitida. 
+Implementa filtros por persona, 
+acceso, resultado y rango de 
+fechas; ordena del más reciente al 
+más antiguo y demuestra al menos 
+dos páginas.
+10 pts
+Respeta los permisos y 
+permite consultar el historial, 
+pero tiene pendiente un filtro, 
+el orden o la paginación.
+5 pts
+La consulta funciona parcialmente, 
+presenta varios elementos 
+pendientes o permite visualizar 
+registros fuera del alcance 
+autorizado.
+3pts
+No presenta una consulta 
+funcional del historial.
+
+PÁGINA 19
+UN IDA D 3 · SM ART CO N NE CT 21
+Entrega y revisión en la segunda sesión
+01
+Entregar URL del repositorio y 
+hash del commit que se revisará.
+02
+Incluir ER actualizado, 
+migraciones y comando de 
+semillas.
+03
+Documentar instalación, carga y 
+cuentas de prueba locales en 
+README.
+04
+Guardar colección de Apidog sin 
+tokens ni credenciales reales.
+05
+Cada integrante demuestra una 
+parte y explica una regla del 
+código.
+19

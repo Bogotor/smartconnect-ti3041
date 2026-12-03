@@ -47,6 +47,25 @@ def main():
                 assert all(x['id'] != int(variables[check['variable']]) for x in data), item['name']
             elif kind == 'field':
                 assert data[check['field']] == check['value'], item['name']
+            elif kind == 'variable_field':
+                assert data[check['field']] == int(variables[check['variable']]), item['name']
+            elif kind == 'array_min_length':
+                assert len(data) >= check['value'], item['name']
+            elif kind == 'array_length':
+                assert len(data) == check['value'], item['name']
+            elif kind == 'history_rows':
+                value = int(variables[check['variable']]) if 'variable' in check else check['value']
+                assert all(x[check['field']] == value for x in data['results']), item['name']
+            elif kind == 'history_page':
+                from datetime import datetime
+                assert data['count'] >= 20 and len(data['results']) == 10 and isinstance(data['next'], str), item['name']
+                keys = [(datetime.fromisoformat(x['fecha'].replace('Z', '+00:00')), x['id']) for x in data['results']]
+                assert keys == sorted(keys, reverse=True), item['name']
+            elif kind == 'history_disjoint':
+                previous = json.loads(variables[check['variable']])
+                assert {x['id'] for x in data['results']}.isdisjoint(x['id'] for x in previous['results']), item['name']
+            else:
+                raise AssertionError(f'Aserción desconocida: {kind}')
         print(f'{item["name"]}: HTTP {code} OK')
     print(f'TOTAL: {len(collection["item"])} peticiones y sus aserciones correctas. Ejecución HTTP, no interfaz Apidog.')
 
