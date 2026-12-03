@@ -135,7 +135,7 @@ source .venv/bin/activate
 python scripts/run_collection.py
 ```
 
-Este programa repite las mismas peticiones y aserciones por HTTP; no abre Apidog ni ejecuta su motor JavaScript. Los resultados actuales están en [verificación de Clase 4](docs/VERIFICACION_CLASE4.md); se conserva la [verificación inicial](docs/VERIFICACION.md). Los scripts `pm.*` deben comprobarse tras importar en Apidog.
+Este programa repite las mismas peticiones y aserciones por HTTP; no abre Apidog ni ejecuta su motor JavaScript. Los resultados actuales están en [verificación de Clase 4](docs/VERIFICACION_CLASE4.md); se conserva la [verificación inicial](docs/VERIFICACION.md). Los scripts `pm.*` deben comprobarse tras importar en Apidog. La semilla genera `apidog/demo.environment.json` con los IDs de tu BD; ese archivo local se ignora en Git. Se versiona solo `demo.environment.example.json` como referencia.
 
 Pruebas independientes de la BD demo:
 
