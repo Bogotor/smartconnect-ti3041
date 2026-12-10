@@ -273,5 +273,5 @@ class DispositivoViewSet(GestionViewSet):
 @permission_classes([AllowAny])
 def info(request):
     from django.conf import settings
-    return Response({'autor': [settings.PROJECT_AUTHOR], 'asignatura': 'Programación Back End',
+    return Response({'autor': settings.PROJECT_AUTHORS, 'asignatura': 'Programación Back End',
                      'proyecto': 'SmartConnect', 'descripcion': 'Control de accesos simulado por UID, móvil e invitaciones QR.', 'version': '1.0'})

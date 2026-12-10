@@ -10,7 +10,7 @@ if not SECRET_KEY:
     raise ImproperlyConfigured('DJANGO_SECRET_KEY es obligatoria con DEBUG=False.')
 ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost,testserver').split(',')
 CSRF_TRUSTED_ORIGINS = [x for x in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if x]
-PROJECT_AUTHOR = os.getenv('PROJECT_AUTHOR', 'Claudio Tomás Romo Pizarro')
+PROJECT_AUTHORS = [x.strip() for x in os.getenv('PROJECT_AUTHORS', 'Claudio Tomás Romo Pizarro,Harold Concha').split(',') if x.strip()]
 SIMULAR_CERCANIA = os.getenv('SIMULAR_CERCANIA', '1') == '1'
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG

@@ -45,7 +45,7 @@ class FinalTests(APITestCase):
     def test_info_publico_y_404_json_en_produccion(self):
         with override_settings(DEBUG=False):
             r = self.client.get('/api/info/')
-            self.assertEqual((r.status_code, r.data['proyecto'], len(r.data['autor'])), (200, 'SmartConnect', 1))
+            self.assertEqual((r.status_code, r.data['proyecto'], len(r.data['autor'])), (200, 'SmartConnect', 2))
             r = self.client.get('/ruta-inexistente-eva/')
             self.assertEqual((r.status_code, r['Content-Type']), (404, 'application/json'))
             self.auth('soporte')
