@@ -146,7 +146,7 @@ systemctl enable --now nginx
     state['origin']=instance.get('PublicDnsName') or instance['PublicIpAddress']; state['ip']=instance['PublicIpAddress'];save()
     integration=api.create_integration(ApiId=gateway['ApiId'],IntegrationType='HTTP_PROXY',IntegrationMethod='ANY',
         IntegrationUri='http://'+state['origin'],PayloadFormatVersion='1.0',
-        RequestParameters={'overwrite:header.x-smartconnect-origin':"'"+origin_secret+"'",'overwrite:header.x-original-host':'$context.domainName'})
+        RequestParameters={'overwrite:header.x-smartconnect-origin':origin_secret,'overwrite:header.x-original-host':'$context.domainName'})
     state['integration_id']=integration['IntegrationId'];save()
     api.create_route(ApiId=gateway['ApiId'],RouteKey='$default',Target='integrations/'+integration['IntegrationId'])
     api.create_stage(ApiId=gateway['ApiId'],StageName='$default',AutoDeploy=True)
