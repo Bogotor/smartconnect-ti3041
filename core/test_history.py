@@ -43,7 +43,7 @@ class HistorialTests(APITestCase):
             row = Intento.objects.get(pk=r.data['id'])
             self.assertEqual((row.persona_id, row.punto_id, row.terreno_id),
                              (self.personas[name].pk, self.compartido.pk, self.norte.pk))
-            self.assertEqual((row.resultado, row.motivo, row.medio), ('permitido', 'autorizacion_activa', 'app'))
+            self.assertEqual((row.resultado, row.motivo, row.medio), ('permitido', 'autorizacion_activa', 'movil'))
             self.assertIsNone(row.credencial_id)
             self.assertLess(abs((timezone.now() - row.fecha).total_seconds()), 10)
         self.assertFalse(Participacion.objects.filter(persona=self.personas['fabian']).exists())
@@ -64,7 +64,7 @@ class HistorialTests(APITestCase):
 
     def test_administradores_no_omiten_autorizacion_de_apertura(self):
         for name in ['carla', 'ana', 'soporte']:
-            r = self.post(name, self.compartido)
+            r = self.post(name, self.privado)
             self.assertEqual((r.status_code, r.data['resultado']), (201, 'denegado'))
 
     def test_sin_jwt_y_cuenta_sin_persona(self):
@@ -179,7 +179,7 @@ class HistorialTests(APITestCase):
         self.auth('ana')
         collected = []
         for page, expected_size in [(1, 10), (2, 10), (3, 5)]:
-            r = self.client.get('/api/intentos-acceso/', {'page': page, 'page_size': 1000, 'ordering': 'fecha'})
+            r = self.client.get('/api/intentos-acceso/', {'page': page, 'page_size': 1000, 'ordering': '-fecha'})
             self.assertEqual((r.status_code, r.data['count'], len(r.data['results'])), (200, 25, expected_size))
             self.assertEqual(r.data['previous'] is not None, page > 1)
             self.assertEqual(r.data['next'] is not None, page < 3)
@@ -242,6 +242,6 @@ class MigracionHistorialTests(TransactionTestCase):
             pk, fecha, tid = row.pk, row.fecha, terreno.pk
         finally:
             executor = MigrationExecutor(connection)
-            executor.migrate([('core', '0002_intento_terreno_historico')])
+            executor.migrate(executor.loader.graph.leaf_nodes('core'))
         row = Intento.objects.get(pk=pk)
         self.assertEqual((row.terreno_id, row.fecha, row.resultado), (tid, fecha, 'denegado'))

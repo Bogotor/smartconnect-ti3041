@@ -1,7 +1,8 @@
 from django.db import transaction, IntegrityError
 from rest_framework.exceptions import PermissionDenied, NotFound
 from .exceptions import Conflict
-from .models import Persona, Participacion, Vivienda, PuntoAcceso, Autorizacion, Intento
+from .models import Persona, Participacion, Vivienda, PuntoAcceso, Autorizacion, Intento, Credencial
+from django.conf import settings
 from .policies import administra_terreno, administra_vivienda, visibles, persona_id
 
 
@@ -14,14 +15,16 @@ def registrar_intento(user, acceso):
         punto = PuntoAcceso.objects.select_for_update().get(pk=acceso)
     except PuntoAcceso.DoesNotExist as exc:
         raise NotFound('El acceso solicitado no existe.') from exc
-    if not punto.activo:
+    if not settings.SIMULAR_CERCANIA:
+        resultado, motivo = 'denegado', 'fuera_de_proximidad_simulada'
+    elif not punto.activo:
         resultado, motivo = 'denegado', 'acceso_deshabilitado'
     elif not Autorizacion.objects.filter(persona_id=pid, punto=punto, activa=True).exists():
         resultado, motivo = 'denegado', 'sin_autorizacion_activa'
     else:
         resultado, motivo = 'permitido', 'autorizacion_activa'
     return Intento.objects.create(persona_id=pid, punto=punto, terreno_id=punto.terreno_id,
-                                  medio='app', resultado=resultado, motivo=motivo)
+                                  medio='movil', resultado=resultado, motivo=motivo)
 
 
 def asignar(user, vivienda, persona, tipo):
@@ -41,3 +44,24 @@ def asignar(user, vivienda, persona, tipo):
     except IntegrityError as exc:
         # La restricción única es la última defensa frente a peticiones concurrentes.
         raise Conflict('La asignación no pudo guardarse por conflicto de integridad.') from exc
+
+
+@transaction.atomic
+def registrar_uid(device, acceso, uid):
+    if device.punto_id != acceso:
+        raise PermissionDenied('El lector no pertenece al acceso solicitado.')
+    punto = PuntoAcceso.objects.get(pk=acceso)
+    credential = Credencial.objects.filter(uid=uid).first()
+    pid = credential.persona_id if credential else None
+    if not punto.activo:
+        resultado, motivo = 'denegado', 'acceso_deshabilitado'
+    elif not credential:
+        resultado, motivo = 'denegado', 'uid_desconocido'
+    elif not credential.activa:
+        resultado, motivo = 'denegado', 'credencial_bloqueada'
+    elif not Autorizacion.objects.filter(persona_id=pid, punto=punto, activa=True).exists():
+        resultado, motivo = 'denegado', 'sin_autorizacion_activa'
+    else:
+        resultado, motivo = 'permitido', 'autorizacion_activa'
+    return Intento.objects.create(persona_id=pid, credencial=credential, punto=punto, terreno=punto.terreno,
+                                  identificador_recibido=uid, medio='uid', resultado=resultado, motivo=motivo)

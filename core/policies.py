@@ -21,7 +21,7 @@ def historial_visible(user):
     pid = persona_id(user)
     if pid is None:
         return Intento.objects.none()
-    return Intento.objects.filter(Q(persona_id=pid) | Q(terreno__administrador_id=pid))
+    return Intento.objects.filter(Q(persona_id=pid) | Q(solicitante_id=pid) | Q(terreno__administrador_id=pid))
 
 
 def visibles(user, model):
@@ -30,10 +30,13 @@ def visibles(user, model):
     pid = persona_id(user)
     if pid is None:
         return model.objects.none()
-    terrenos = Terreno.objects.filter(administrador_id=pid).values('pk')
+    lectura = Q(administrador_id=pid)
+    if user.groups.filter(name='Operador').exists():
+        lectura |= Q(trabajos__persona_id=pid, trabajos__activo=True) | Q(viviendas__participaciones__persona_id=pid)
+    terrenos = Terreno.objects.filter(lectura).values('pk')
     viviendas_admin = Participacion.objects.filter(persona_id=pid, tipo=Participacion.Tipo.ADMIN).values('vivienda_id')
     if model is Terreno:
-        q = Q(administrador_id=pid) | Q(viviendas__participaciones__persona_id=pid) | Q(trabajos__persona_id=pid, trabajos__activo=True)
+        q = Q(pk__in=terrenos) | Q(viviendas__participaciones__persona_id=pid) | Q(trabajos__persona_id=pid, trabajos__activo=True)
     elif model is Vivienda:
         q = Q(terreno_id__in=terrenos) | Q(participaciones__persona_id=pid)
     elif model is Persona:

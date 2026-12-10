@@ -26,7 +26,7 @@ class IntentoSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Intento
-        fields = ['id', 'persona', 'acceso', 'terreno', 'fecha', 'resultado', 'motivo', 'medio']
+        fields = ['id', 'persona', 'acceso', 'terreno', 'fecha', 'resultado', 'motivo', 'medio', 'invitacion', 'solicitante', 'nombre_invitado']
         read_only_fields = fields
 
 
@@ -43,6 +43,8 @@ class FechaLimite(serializers.DateTimeField):
 
 
 class HistorialFilters(serializers.Serializer):
+    invitacion = serializers.IntegerField(min_value=1, max_value=9223372036854775807, required=False)
+    medio = serializers.ChoiceField(choices=['uid', 'movil', 'qr'], required=False)
     persona = serializers.IntegerField(min_value=1, max_value=9223372036854775807, required=False)
     acceso = serializers.IntegerField(min_value=1, max_value=9223372036854775807, required=False)
     terreno = serializers.IntegerField(min_value=1, max_value=9223372036854775807, required=False)
@@ -65,13 +67,15 @@ class IntentoAccesoViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
     queryset = Intento.objects.all()
     serializer_class = IntentoSerializer
     pagination_class = HistorialPagination
+    ordering_fields = ['id', 'fecha', 'resultado', 'persona', 'medio']
+    ordering = ['-fecha', '-id']
 
     def get_queryset(self):
         # La intersección con filtros nunca amplía el ámbito autorizado.
         qs = historial_visible(self.request.user)
         filters = HistorialFilters(data=self.request.query_params)
         filters.is_valid(raise_exception=True)
-        fields = {'persona': 'persona_id', 'acceso': 'punto_id', 'terreno': 'terreno_id',
+        fields = {'invitacion': 'invitacion_id', 'medio': 'medio', 'persona': 'persona_id', 'acceso': 'punto_id', 'terreno': 'terreno_id',
                   'resultado': 'resultado', 'fecha_desde': 'fecha__gte', 'fecha_hasta': 'fecha__lte'}
         qs = qs.filter(**{fields[k]: v for k, v in filters.validated_data.items()})
         return qs.order_by('-fecha', '-id')

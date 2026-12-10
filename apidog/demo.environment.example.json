@@ -8,7 +8,7 @@
     },
     {
       "key": "demo_password",
-      "value": "SmartConnect-demo-2026!",
+      "value": "",
       "enabled": true
     },
     {
@@ -84,6 +84,26 @@
     {
       "key": "acceso_externo",
       "value": "4",
+      "enabled": true
+    },
+    {
+      "key": "lector_credencial",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "uid_autorizado",
+      "value": "DEMO-ELENA-001",
+      "enabled": true
+    },
+    {
+      "key": "uid_bloqueado",
+      "value": "DEMO-BLOQUEADA-001",
+      "enabled": true
+    },
+    {
+      "key": "qr_vencido",
+      "value": "",
       "enabled": true
     }
   ],

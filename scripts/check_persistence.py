@@ -30,7 +30,7 @@ for persona, punto, resultado, motivo in [
     ('bruno', 'Portón Demo Externo', 'permitido', 'autorizacion_activa'),
 ]:
     assert Intento.objects.filter(persona__identificador=f'DEMO-{persona}', punto__nombre=punto,
-                                  resultado=resultado, motivo=motivo, medio='app').exists(), (persona, punto)
+                                  resultado=resultado, motivo=motivo, medio='movil').exists(), (persona, punto)
 print(f'Clase 4: {Intento.objects.count()} intentos HTTP persistidos, incluidos residente permitido/denegado y trabajador sin vivienda.')
 with connection.cursor() as cursor:
     cursor.execute('PRAGMA integrity_check')

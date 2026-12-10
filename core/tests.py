@@ -102,7 +102,7 @@ class SmartConnectTests(APITestCase):
         before = list(Participacion.objects.values())
         self.assertEqual(self.assign(tipo='propietario').status_code, 409)
         self.assertEqual(list(Participacion.objects.values()), before)
-        self.assertIn(r.data['id'], [p['id'] for p in self.client.get(f'/api/viviendas/{self.v1.pk}/participantes/').data])
+        self.assertIn(r.data['id'], [p['id'] for p in self.client.get(f'/api/viviendas/{self.v1.pk}/participantes/').data['results']])
 
     def test_403_rejected_assignment_preserves_database(self):
         for actor, house, tipo in [('resident', self.v1, 'arrendatario'), ('owner', self.v2, 'arrendatario'),
@@ -130,21 +130,21 @@ class SmartConnectTests(APITestCase):
 
     def test_lists_filtered_and_detail_403(self):
         self.login('owner')
-        self.assertEqual({v['id'] for v in self.client.get('/api/viviendas/').data}, {self.v1.pk, self.v3.pk})
+        self.assertEqual({v['id'] for v in self.client.get('/api/viviendas/').data['results']}, {self.v1.pk, self.v3.pk})
         self.assertEqual(self.client.get(f'/api/viviendas/{self.v2.pk}/').status_code, 403)
         self.assertEqual(self.client.get('/api/viviendas/999999/').status_code, 404)
         self.assertEqual(self.client.get('/api/viviendas/no-es-id/').status_code, 404)
-        self.assertNotIn(self.people['bruno'].pk, [p['id'] for p in self.client.get('/api/personas/').data])
+        self.assertNotIn(self.people['bruno'].pk, [p['id'] for p in self.client.get('/api/personas/').data['results']])
         self.login('unlinked')
         for resource in ['personas', 'terrenos', 'viviendas', 'accesos']:
-            self.assertEqual(self.client.get(f'/api/{resource}/').data, [])
+            self.assertEqual(self.client.get(f'/api/{resource}/').data['results'], [])
 
     def test_worker_without_house_only_sees_authorized_points(self):
         Participacion.objects.filter(persona=self.people['candidate']).delete()
         other = PuntoAcceso.objects.create(terreno=self.t1, nombre='Privado')
         self.login('candidate')
-        self.assertEqual(self.client.get('/api/viviendas/').data, [])
-        self.assertEqual([p['id'] for p in self.client.get('/api/accesos/').data], [self.punto.pk])
+        self.assertEqual(self.client.get('/api/viviendas/').data['results'], [])
+        self.assertEqual([p['id'] for p in self.client.get('/api/accesos/').data['results']], [self.punto.pk])
         self.assertEqual(self.client.get(f'/api/accesos/{other.pk}/').status_code, 403)
 
     def test_staff_is_not_domain_authority_and_no_account_injection(self):
@@ -153,7 +153,7 @@ class SmartConnectTests(APITestCase):
         self.assertEqual(self.client.post('/api/viviendas/', {'terreno': self.t1.pk, 'codigo': 'NO', 'tipo': 'casa'}).status_code, 403)
         self.login('root')
         r = self.client.patch(f'/api/personas/{self.people["staff"].pk}/', {'usuario': self.users['root'].pk, 'is_superuser': True})
-        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.status_code, 400)
         self.people['staff'].refresh_from_db()
         self.assertEqual(self.people['staff'].usuario_id, self.users['staff'].pk)
         self.users['staff'].refresh_from_db(); self.assertFalse(self.users['staff'].is_superuser)
@@ -161,7 +161,7 @@ class SmartConnectTests(APITestCase):
     def test_infrastructure_scope_checked_on_creation_and_move(self):
         self.login('ana')
         for resource, payload in [('viviendas', {'terreno': self.t2.pk, 'codigo': 'x', 'tipo': 'casa'}),
-                                  ('accesos', {'terreno': self.t2.pk, 'nombre': 'x'})]:
+                                  ('accesos', {'terreno': self.t2.pk, 'nombre': 'Punto ajeno'})]:
             self.assertEqual(self.client.post(f'/api/{resource}/', payload).status_code, 403)
         self.assertEqual(self.client.patch(f'/api/viviendas/{self.v1.pk}/', {'terreno': self.t2.pk}).status_code, 403)
         self.assertEqual(self.client.patch(f'/api/accesos/{self.punto.pk}/', {'terreno': self.t2.pk}).status_code, 403)

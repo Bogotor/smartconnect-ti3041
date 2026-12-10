@@ -4,17 +4,17 @@ from pathlib import Path
 
 items = []
 
-def add(name, method, path, expected, body=None, token='support_access', capture=None, checks=None, before=None):
+def add(name, method, path, expected, body=None, token='support_access', capture=None, checks=None, before=None, auth_kind='Bearer', json_response=True):
     headers = [{'key': 'Content-Type', 'value': 'application/json'}]
     if token:
-        headers.append({'key': 'Authorization', 'value': 'Bearer {{' + token + '}}'})
+        headers.append({'key': 'Authorization', 'value': auth_kind + ' {{' + token + '}}'})
     req = {'method': method, 'header': headers, 'url': '{{base_url}}' + path,
            'description': f'Estado esperado: {expected}. Ejecutar en orden con entorno generado por seed_demo.'}
     if body is not None:
         req['body'] = {'mode': 'raw', 'raw': json.dumps(body, ensure_ascii=False), 'options': {'raw': {'language': 'json'}}}
     js = [f'pm.test("HTTP {expected}", function () {{ pm.response.to.have.status({expected}); }});']
     if capture or checks:
-        js += ['const data = pm.response.json();']
+        js += ['const data = pm.response.json();', 'const rows = Array.isArray(data) ? data : data.results;']
     for variable, field in (capture or {}).items():
         expression = 'data' if field == '$' else 'data.' + field
         js.append(f'pm.environment.set("{variable}", JSON.stringify({expression}));' if field == '$' else f'pm.environment.set("{variable}", {expression});')
@@ -22,17 +22,17 @@ def add(name, method, path, expected, body=None, token='support_access', capture
         if check['type'] == 'equals_snapshot':
             js.append(f'pm.test("Estado conservado", () => pm.expect(data).to.eql(JSON.parse(pm.environment.get("{check["variable"]}"))));')
         if check['type'] == 'contains_person':
-            js.append(f'pm.test("Asignación persistida", () => pm.expect(data.some(x => x.persona === Number(pm.environment.get("{check["variable"]}")))).to.eql(true));')
+            js.append(f'pm.test("Asignación persistida", () => pm.expect(rows.some(x => x.persona === Number(pm.environment.get("{check["variable"]}")))).to.eql(true));')
         if check['type'] == 'excludes_id':
-            js.append(f'pm.test("Listado filtrado", () => pm.expect(data.some(x => x.id === Number(pm.environment.get("{check["variable"]}")))).to.eql(false));')
+            js.append(f'pm.test("Listado filtrado", () => pm.expect(rows.some(x => x.id === Number(pm.environment.get("{check["variable"]}")))).to.eql(false));')
         if check['type'] == 'field':
             js.append(f'pm.test("Valor persistido", () => pm.expect(data.{check["field"]}).to.eql({json.dumps(check["value"])}));')
         if check['type'] == 'variable_field':
             js.append(f'pm.test("Identidad y recurso desde servidor", () => pm.expect(data.{check["field"]}).to.eql(Number(pm.environment.get("{check["variable"]}"))));')
         if check['type'] == 'array_min_length':
-            js.append(f'pm.test("Volumen de semillas", () => pm.expect(data.length).to.be.at.least({check["value"]}));')
+            js.append(f'pm.test("Volumen de semillas", () => pm.expect(Array.isArray(data) ? data.length : data.count).to.be.at.least({check["value"]}));')
         if check['type'] == 'array_length':
-            js.append(f'pm.test("Cantidad del listado", () => pm.expect(data.length).to.eql({check["value"]}));')
+            js.append(f'pm.test("Cantidad del listado", () => pm.expect(Array.isArray(data) ? data.length : data.count).to.eql({check["value"]}));')
         if check['type'] == 'history_rows':
             value = f'Number(pm.environment.get("{check["variable"]}"))' if 'variable' in check else json.dumps(check['value'])
             js.append(f'pm.test("Ámbito y filtros del historial", () => pm.expect(data.results.every(x => x.{check["field"]} === {value})).to.eql(true));')
@@ -41,8 +41,13 @@ def add(name, method, path, expected, body=None, token='support_access', capture
                    'pm.test("Orden por fecha e ID descendentes", () => pm.expect(data.results.every((x,i,a) => i === 0 || Date.parse(a[i-1].fecha) > Date.parse(x.fecha) || (Date.parse(a[i-1].fecha) === Date.parse(x.fecha) && (a[i-1].fecha > x.fecha || (a[i-1].fecha === x.fecha && a[i-1].id > x.id))))).to.eql(true));']
         if check['type'] == 'history_disjoint':
             js.append(f'pm.test("Páginas sin repetidos", () => {{ const prev = JSON.parse(pm.environment.get("{check["variable"]}")); pm.expect(data.results.every(x => !prev.results.some(p => p.id === x.id))).to.eql(true); }});')
+    for check in checks or []:
+        if check['type'] == 'absent':
+            js.append(f'pm.test("Sin datos sensibles", () => pm.expect(data).not.to.have.property("{check["field"]}"));')
+        if check['type'] == 'string_variable_field':
+            js.append(f'pm.test("Código original conservado", () => pm.expect(data.{check["field"]}).to.eql(pm.environment.get("{check["variable"]}")));')
     item = {'name': f'{len(items)+1:02d} · {name}', 'request': req, 'event': [{'listen': 'test', 'script': {'type': 'text/javascript', 'exec': js}}],
-            'x-smartconnect': {'expected': expected, 'capture': capture or {}, 'checks': checks or []}}
+            'x-smartconnect': {'expected': expected, 'json': json_response, 'capture': capture or {}, 'checks': checks or []}}
     if before:
         item['event'].insert(0, {'listen': 'prerequest', 'script': {'type': 'text/javascript', 'exec': before}})
     items.append(item)
@@ -167,7 +172,57 @@ add('Rechazos conservan historial', 'GET', '/api/intentos-acceso/', 200, token='
 add('Denegación original conservada', 'GET', '/api/intentos-acceso/{{intento_denegado}}/', 200, token='resident_access',
     checks=[{'type': 'field', 'field': 'resultado', 'value': 'denegado'}])
 
-collection = {'info': {'name': 'SmartConnect TI3041 — Clases 3 y 4: CRUD, JWT, accesos e historial',
+
+# Evaluación final: UID de lector autenticado, móvil, QR y listados ordenables.
+add('Información pública', 'GET', '/api/info/', 200, token=None, checks=[{'type':'field','field':'proyecto','value':'SmartConnect'}])
+for resource in ['personas','terrenos','viviendas','accesos']:
+    add(resource + ': segunda página', 'GET', '/api/'+resource+'/?page=2&ordering=id', 200)
+    add(resource + ': orden descendente', 'GET', '/api/'+resource+'/?ordering=-id', 200)
+add('UID autorizado con lector', 'POST', '/api/accesos/uid/', 201, {'acceso':'{{acceso_compartido}}','uid':'{{uid_autorizado}}'},
+    token='lector_credencial',auth_kind='Device',checks=[{'type':'field','field':'resultado','value':'permitido'}])
+add('UID bloqueado', 'POST', '/api/accesos/uid/', 201, {'acceso':'{{acceso_compartido}}','uid':'{{uid_bloqueado}}'},
+    token='lector_credencial',auth_kind='Device',checks=[{'type':'field','field':'resultado','value':'denegado'}])
+add('UID desconocido sin persona', 'POST', '/api/accesos/uid/', 201, {'acceso':'{{acceso_compartido}}','uid':'UID-DESCONOCIDO'},
+    token='lector_credencial',auth_kind='Device',checks=[{'type':'field','field':'persona','value':None}])
+add('JWT residente no suplanta lector', 'POST', '/api/accesos/uid/', 401, {'acceso':'{{acceso_compartido}}','uid':'{{uid_autorizado}}'}, token='resident_access')
+for point, outcome in [('acceso_compartido','permitido'),('acceso_privado','denegado')]:
+    add('Móvil '+outcome, 'POST', '/api/accesos/movil/', 201, {'acceso':'{{'+point+'}}'}, token='resident_access',
+        checks=[{'type':'field','field':'resultado','value':outcome},{'type':'field','field':'medio','value':'movil'}])
+add('Preparar duración de 30 minutos', 'PATCH', '/api/terrenos/{{terreno_norte}}/duracion-invitaciones/', 200, {'duracion_minutos':30}, token='manager_access')
+add('Crear invitación de 30 minutos', 'POST', '/api/invitaciones/', 201, {'nombre_invitado':'Amiga demo {{run_id}}','acceso':'{{acceso_compartido}}'},
+    token='owner_access',capture={'qr1_id':'id','qr1_codigo':'codigo_qr'},checks=[{'type':'field','field':'duracion_minutos','value':30}])
+add('Obtener imagen QR protegida', 'GET', '/api/invitaciones/{{qr1_id}}/qr/', 200, token='owner_access',json_response=False)
+add('Imagen QR ajena rechazada', 'GET', '/api/invitaciones/{{qr1_id}}/qr/', 403, token='resident_access')
+add('Cambiar duración predeterminada', 'PATCH', '/api/terrenos/{{terreno_norte}}/duracion-invitaciones/', 200, {'duracion_minutos':60}, token='manager_access')
+add('Nueva invitación aplica 60 minutos', 'POST', '/api/invitaciones/', 201, {'nombre_invitado':'Otra amiga demo {{run_id}}','acceso':'{{acceso_compartido}}'},
+    token='owner_access',capture={'qr2_id':'id','qr2_codigo':'codigo_qr'},checks=[{'type':'field','field':'duracion_minutos','value':60}])
+add('Invitación anterior conserva 30 minutos', 'GET', '/api/invitaciones/{{qr1_id}}/', 200, token='owner_access',checks=[{'type':'field','field':'duracion_minutos','value':30}])
+add('Solicitante no impone duración', 'POST', '/api/invitaciones/{{qr1_id}}/ajustar-duracion/', 403, {'duracion_minutos':90}, token='owner_access')
+add('Administrador ajusta a 90 minutos', 'POST', '/api/invitaciones/{{qr1_id}}/ajustar-duracion/', 200, {'duracion_minutos':90}, token='manager_access',
+    checks=[{'type':'string_variable_field','field':'codigo_qr','variable':'qr1_codigo'}])
+add('Duración inválida', 'POST', '/api/invitaciones/{{qr1_id}}/ajustar-duracion/', 400, {'duracion_minutos':0}, token='manager_access')
+add('QR puerta incorrecta no consume', 'POST', '/api/accesos/invitacion/', 201, {'codigo_qr':'{{qr1_codigo}}','acceso':'{{acceso_privado}}'},token=None,
+    checks=[{'type':'field','field':'motivo','value':'acceso_incorrecto'},{'type':'absent','field':'persona'}])
+add('QR permitido público', 'POST', '/api/accesos/invitacion/', 201, {'codigo_qr':'{{qr1_codigo}}','acceso':'{{acceso_compartido}}'},token=None,
+    capture={'qr_intento':'intento_id'}, checks=[{'type':'field','field':'resultado','value':'permitido'}])
+add('Segundo canje QR denegado', 'POST', '/api/accesos/invitacion/', 201, {'codigo_qr':'{{qr1_codigo}}','acceso':'{{acceso_compartido}}'},token=None,
+    checks=[{'type':'field','field':'motivo','value':'invitacion_utilizada'},{'type':'absent','field':'persona'}])
+add('No se reactiva QR utilizado', 'POST', '/api/invitaciones/{{qr1_id}}/ajustar-duracion/', 409, {'duracion_minutos':100}, token='manager_access')
+add('Revocar invitación propia', 'POST', '/api/invitaciones/{{qr2_id}}/revocar/', 200, token='owner_access')
+add('QR revocado denegado', 'POST', '/api/accesos/invitacion/', 201, {'codigo_qr':'{{qr2_codigo}}','acceso':'{{acceso_compartido}}'},token=None,
+    checks=[{'type':'field','field':'motivo','value':'invitacion_revocada'}])
+add('QR vencido denegado', 'POST', '/api/accesos/invitacion/', 201, {'codigo_qr':'{{qr_vencido}}','acceso':'{{acceso_compartido}}'},token=None,
+    checks=[{'type':'field','field':'motivo','value':'invitacion_vencida'}])
+add('QR desconocido denegado', 'POST', '/api/accesos/invitacion/', 201, {'codigo_qr':'desconocido','acceso':'{{acceso_compartido}}'},token=None,
+    checks=[{'type':'field','field':'motivo','value':'codigo_desconocido'},{'type':'absent','field':'persona'}])
+add('Residente no invita', 'POST', '/api/invitaciones/', 403, {'nombre_invitado':'Amigo sin autoridad','acceso':'{{acceso_compartido}}'},token='resident_access')
+add('Historial de QR persistido para solicitante', 'GET', '/api/intentos-acceso/{{qr_intento}}/', 200, token='owner_access',checks=[{'type':'field','field':'medio','value':'qr'}])
+add('Auditoría de duración', 'GET', '/api/cambios-duracion/?ordering=-fecha', 200, token='manager_access')
+add('Restaurar duración predeterminada 30', 'PATCH', '/api/terrenos/{{terreno_norte}}/duracion-invitaciones/', 200, {'duracion_minutos':30}, token='manager_access')
+add('Nombres menores de tres caracteres', 'POST', '/api/personas/', 400, {'identificador':'INVALID-{{run_id}}','nombre':'AB'})
+add('Ruta inexistente JSON', 'GET', '/api/ruta-inexistente-final/', 404, token=None)
+
+collection = {'info': {'name': 'SmartConnect TI3041 — Evaluación final: UID, móvil, QR y API',
     'schema': 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
     'description': 'Datos ficticios. Ejecutar en orden. Conserva una vivienda con dos participantes e intentos de acceso reales por ejecución; los CRUD temporales se eliminan. No se ha ejecutado en la interfaz de Apidog.'},
     'variable': [{'key': 'invalid_token', 'value': 'invalid'}], 'item': items}

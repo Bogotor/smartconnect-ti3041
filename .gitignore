@@ -7,3 +7,10 @@ __pycache__/
 
 # Generado por seed_demo para los IDs de cada base local.
 apidog/demo.environment.json
+
+staticfiles/
+*.pem
+*.key
+*.tar.gz
+apidog/remote.environment.json
+deploy/state*.json

@@ -23,7 +23,9 @@ jobs:
           python manage.py makemigrations --check --dry-run
           python manage.py migrate --noinput
       - name: Ejecutar pruebas automatizadas
-        run: python manage.py test core --verbosity 2
+        run: |
+          python manage.py collectstatic --noinput
+          python manage.py test core --verbosity 2
       - name: Preparar datos ficticios
         run: |
           python manage.py seed_demo --environment apidog/demo.environment.json
@@ -47,6 +49,7 @@ jobs:
           PY
           python scripts/run_collection.py
           python scripts/run_collection.py
+          python scripts/check_concurrency_http.py
           kill "$server_pid"
           wait "$server_pid" || true
           trap - EXIT
