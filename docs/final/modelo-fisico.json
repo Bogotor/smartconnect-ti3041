@@ -1,0 +1,710 @@
+[
+  {
+    "modelo": "Persona",
+    "tabla": "core_persona",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "identificador",
+        "tipo": "varchar(30)",
+        "nulo": false,
+        "claves": "UK",
+        "referencia": null
+      },
+      {
+        "columna": "nombre",
+        "tipo": "varchar(120)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "email",
+        "tipo": "varchar(254)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "usuario_id",
+        "tipo": "integer",
+        "nulo": true,
+        "claves": "UK,FK",
+        "referencia": "User"
+      }
+    ],
+    "unicidad": [],
+    "indices": []
+  },
+  {
+    "modelo": "Terreno",
+    "tabla": "core_terreno",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "nombre",
+        "tipo": "varchar(100)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "direccion",
+        "tipo": "varchar(200)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "duracion_invitacion_minutos",
+        "tipo": "integer unsigned",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "administrador_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Persona"
+      }
+    ],
+    "unicidad": [],
+    "indices": []
+  },
+  {
+    "modelo": "Vivienda",
+    "tabla": "core_vivienda",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "terreno_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Terreno"
+      },
+      {
+        "columna": "codigo",
+        "tipo": "varchar(30)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "tipo",
+        "tipo": "varchar(15)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      }
+    ],
+    "unicidad": [
+      [
+        "terreno",
+        "codigo"
+      ]
+    ],
+    "indices": []
+  },
+  {
+    "modelo": "Participacion",
+    "tabla": "core_participacion",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "persona_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Persona"
+      },
+      {
+        "columna": "vivienda_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Vivienda"
+      },
+      {
+        "columna": "tipo",
+        "tipo": "varchar(30)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "asignada_por_id",
+        "tipo": "integer",
+        "nulo": true,
+        "claves": "FK",
+        "referencia": "User"
+      },
+      {
+        "columna": "creada",
+        "tipo": "datetime",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      }
+    ],
+    "unicidad": [
+      [
+        "persona",
+        "vivienda"
+      ]
+    ],
+    "indices": []
+  },
+  {
+    "modelo": "Trabajo",
+    "tabla": "core_trabajo",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "persona_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Persona"
+      },
+      {
+        "columna": "terreno_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Terreno"
+      },
+      {
+        "columna": "funcion",
+        "tipo": "varchar(100)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "activo",
+        "tipo": "bool",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      }
+    ],
+    "unicidad": [
+      [
+        "persona",
+        "terreno"
+      ]
+    ],
+    "indices": []
+  },
+  {
+    "modelo": "PuntoAcceso",
+    "tabla": "core_puntoacceso",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "terreno_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Terreno"
+      },
+      {
+        "columna": "vivienda_id",
+        "tipo": "bigint",
+        "nulo": true,
+        "claves": "FK",
+        "referencia": "Vivienda"
+      },
+      {
+        "columna": "nombre",
+        "tipo": "varchar(100)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "activo",
+        "tipo": "bool",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      }
+    ],
+    "unicidad": [],
+    "indices": []
+  },
+  {
+    "modelo": "Credencial",
+    "tabla": "core_credencial",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "uid",
+        "tipo": "varchar(100)",
+        "nulo": false,
+        "claves": "UK",
+        "referencia": null
+      },
+      {
+        "columna": "persona_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Persona"
+      },
+      {
+        "columna": "activa",
+        "tipo": "bool",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      }
+    ],
+    "unicidad": [],
+    "indices": []
+  },
+  {
+    "modelo": "Autorizacion",
+    "tabla": "core_autorizacion",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "persona_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Persona"
+      },
+      {
+        "columna": "punto_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "PuntoAcceso"
+      },
+      {
+        "columna": "activa",
+        "tipo": "bool",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      }
+    ],
+    "unicidad": [
+      [
+        "persona",
+        "punto"
+      ]
+    ],
+    "indices": []
+  },
+  {
+    "modelo": "Intento",
+    "tabla": "core_intento",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "persona_id",
+        "tipo": "bigint",
+        "nulo": true,
+        "claves": "FK",
+        "referencia": "Persona"
+      },
+      {
+        "columna": "credencial_id",
+        "tipo": "bigint",
+        "nulo": true,
+        "claves": "FK",
+        "referencia": "Credencial"
+      },
+      {
+        "columna": "punto_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "PuntoAcceso"
+      },
+      {
+        "columna": "terreno_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Terreno"
+      },
+      {
+        "columna": "invitacion_id",
+        "tipo": "bigint",
+        "nulo": true,
+        "claves": "FK",
+        "referencia": "Invitacion"
+      },
+      {
+        "columna": "solicitante_id",
+        "tipo": "bigint",
+        "nulo": true,
+        "claves": "FK",
+        "referencia": "Persona"
+      },
+      {
+        "columna": "nombre_invitado",
+        "tipo": "varchar(120)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "identificador_recibido",
+        "tipo": "varchar(100)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "medio",
+        "tipo": "varchar(10)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "resultado",
+        "tipo": "varchar(10)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "motivo",
+        "tipo": "varchar(200)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "fecha",
+        "tipo": "datetime",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      }
+    ],
+    "unicidad": [],
+    "indices": [
+      [
+        "punto",
+        "fecha"
+      ],
+      [
+        "persona",
+        "fecha"
+      ],
+      [
+        "terreno",
+        "fecha"
+      ],
+      [
+        "-fecha",
+        "-id"
+      ]
+    ]
+  },
+  {
+    "modelo": "Confirmacion",
+    "tabla": "core_confirmacion",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "intento_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Intento"
+      },
+      {
+        "columna": "abierto",
+        "tipo": "bool",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "fecha",
+        "tipo": "datetime",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "detalle",
+        "tipo": "varchar(200)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      }
+    ],
+    "unicidad": [],
+    "indices": []
+  },
+  {
+    "modelo": "Dispositivo",
+    "tabla": "core_dispositivo",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "nombre",
+        "tipo": "varchar(100)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "punto_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "PuntoAcceso"
+      },
+      {
+        "columna": "clave_hash",
+        "tipo": "varchar(256)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "activo",
+        "tipo": "bool",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      }
+    ],
+    "unicidad": [],
+    "indices": []
+  },
+  {
+    "modelo": "Invitacion",
+    "tabla": "core_invitacion",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "solicitante_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Persona"
+      },
+      {
+        "columna": "punto_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "PuntoAcceso"
+      },
+      {
+        "columna": "terreno_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Terreno"
+      },
+      {
+        "columna": "nombre_invitado",
+        "tipo": "varchar(120)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "nonce",
+        "tipo": "varchar(64)",
+        "nulo": false,
+        "claves": "UK",
+        "referencia": null
+      },
+      {
+        "columna": "emitida_en",
+        "tipo": "datetime",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "duracion_minutos",
+        "tipo": "integer unsigned",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "vence_en",
+        "tipo": "datetime",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "estado",
+        "tipo": "varchar(12)",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "utilizada_en",
+        "tipo": "datetime",
+        "nulo": true,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "revocada_en",
+        "tipo": "datetime",
+        "nulo": true,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "revocada_por_id",
+        "tipo": "integer",
+        "nulo": true,
+        "claves": "FK",
+        "referencia": "User"
+      }
+    ],
+    "unicidad": [],
+    "indices": []
+  },
+  {
+    "modelo": "CambioDuracion",
+    "tabla": "core_cambioduracion",
+    "campos": [
+      {
+        "columna": "id",
+        "tipo": "integer",
+        "nulo": false,
+        "claves": "PK",
+        "referencia": null
+      },
+      {
+        "columna": "terreno_id",
+        "tipo": "bigint",
+        "nulo": false,
+        "claves": "FK",
+        "referencia": "Terreno"
+      },
+      {
+        "columna": "invitacion_id",
+        "tipo": "bigint",
+        "nulo": true,
+        "claves": "FK",
+        "referencia": "Invitacion"
+      },
+      {
+        "columna": "actor_id",
+        "tipo": "integer",
+        "nulo": true,
+        "claves": "FK",
+        "referencia": "User"
+      },
+      {
+        "columna": "anterior",
+        "tipo": "integer unsigned",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "nuevo",
+        "tipo": "integer unsigned",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      },
+      {
+        "columna": "fecha",
+        "tipo": "datetime",
+        "nulo": false,
+        "claves": "",
+        "referencia": null
+      }
+    ],
+    "unicidad": [],
+    "indices": []
+  }
+]

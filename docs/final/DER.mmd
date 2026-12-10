@@ -1,0 +1,136 @@
+erDiagram
+    Persona {
+        BigAutoField id PK
+        CharField identificador UK
+        CharField nombre
+        CharField email
+        OneToOneField usuario_id UK,FK
+    }
+    Terreno {
+        BigAutoField id PK
+        CharField nombre
+        CharField direccion
+        PositiveIntegerField duracion_invitacion_minutos
+        ForeignKey administrador_id FK
+    }
+    Vivienda {
+        BigAutoField id PK
+        ForeignKey terreno_id FK
+        CharField codigo
+        CharField tipo
+    }
+    Participacion {
+        BigAutoField id PK
+        ForeignKey persona_id FK
+        ForeignKey vivienda_id FK
+        CharField tipo
+        ForeignKey asignada_por_id FK
+        DateTimeField creada
+    }
+    Trabajo {
+        BigAutoField id PK
+        ForeignKey persona_id FK
+        ForeignKey terreno_id FK
+        CharField funcion
+        BooleanField activo
+    }
+    PuntoAcceso {
+        BigAutoField id PK
+        ForeignKey terreno_id FK
+        ForeignKey vivienda_id FK
+        CharField nombre
+        BooleanField activo
+    }
+    Credencial {
+        BigAutoField id PK
+        CharField uid UK
+        ForeignKey persona_id FK
+        BooleanField activa
+    }
+    Autorizacion {
+        BigAutoField id PK
+        ForeignKey persona_id FK
+        ForeignKey punto_id FK
+        BooleanField activa
+    }
+    Intento {
+        BigAutoField id PK
+        ForeignKey persona_id FK
+        ForeignKey credencial_id FK
+        ForeignKey punto_id FK
+        ForeignKey terreno_id FK
+        ForeignKey invitacion_id FK
+        ForeignKey solicitante_id FK
+        CharField nombre_invitado
+        CharField identificador_recibido
+        CharField medio
+        CharField resultado
+        CharField motivo
+        DateTimeField fecha
+    }
+    Confirmacion {
+        BigAutoField id PK
+        ForeignKey intento_id FK
+        BooleanField abierto
+        DateTimeField fecha
+        CharField detalle
+    }
+    Dispositivo {
+        BigAutoField id PK
+        CharField nombre
+        ForeignKey punto_id FK
+        CharField clave_hash
+        BooleanField activo
+    }
+    Invitacion {
+        BigAutoField id PK
+        ForeignKey solicitante_id FK
+        ForeignKey punto_id FK
+        ForeignKey terreno_id FK
+        CharField nombre_invitado
+        CharField nonce UK
+        DateTimeField emitida_en
+        PositiveIntegerField duracion_minutos
+        DateTimeField vence_en
+        CharField estado
+        DateTimeField utilizada_en
+        DateTimeField revocada_en
+        ForeignKey revocada_por_id FK
+    }
+    CambioDuracion {
+        BigAutoField id PK
+        ForeignKey terreno_id FK
+        ForeignKey invitacion_id FK
+        ForeignKey actor_id FK
+        PositiveIntegerField anterior
+        PositiveIntegerField nuevo
+        DateTimeField fecha
+    }
+    User o|--o| Persona : usuario
+    Persona ||--o{ Terreno : administrador
+    Terreno ||--o{ Vivienda : terreno
+    Persona ||--o{ Participacion : persona
+    Vivienda ||--o{ Participacion : vivienda
+    User o|--o{ Participacion : asignada_por
+    Persona ||--o{ Trabajo : persona
+    Terreno ||--o{ Trabajo : terreno
+    Terreno ||--o{ PuntoAcceso : terreno
+    Vivienda o|--o{ PuntoAcceso : vivienda
+    Persona ||--o{ Credencial : persona
+    Persona ||--o{ Autorizacion : persona
+    PuntoAcceso ||--o{ Autorizacion : punto
+    Persona o|--o{ Intento : persona
+    Credencial o|--o{ Intento : credencial
+    PuntoAcceso ||--o{ Intento : punto
+    Terreno ||--o{ Intento : terreno
+    Invitacion o|--o{ Intento : invitacion
+    Persona o|--o{ Intento : solicitante
+    Intento ||--o{ Confirmacion : intento
+    PuntoAcceso ||--o{ Dispositivo : punto
+    Persona ||--o{ Invitacion : solicitante
+    PuntoAcceso ||--o{ Invitacion : punto
+    Terreno ||--o{ Invitacion : terreno
+    User o|--o{ Invitacion : revocada_por
+    Terreno ||--o{ CambioDuracion : terreno
+    Invitacion o|--o{ CambioDuracion : invitacion
+    User o|--o{ CambioDuracion : actor

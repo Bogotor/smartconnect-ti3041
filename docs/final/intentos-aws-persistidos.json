@@ -1,0 +1,379 @@
+[
+  {
+    "prueba": {
+      "name": "118 · UID autorizado con lector",
+      "method": "POST",
+      "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/uid/",
+      "request": {
+        "acceso": "1",
+        "uid": "DEMO-ELENA-001"
+      },
+      "status": 201,
+      "response": {
+        "id": 27,
+        "persona": 6,
+        "acceso": 1,
+        "terreno": 1,
+        "fecha": "2026-12-10T09:45:42.776091-03:00",
+        "resultado": "permitido",
+        "motivo": "autorizacion_activa",
+        "medio": "uid",
+        "invitacion": null,
+        "solicitante": null,
+        "nombre_invitado": ""
+      }
+    },
+    "persistido": {
+      "id": 27,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:42.776091-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "uid",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "prueba": {
+      "name": "119 · UID bloqueado",
+      "method": "POST",
+      "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/uid/",
+      "request": {
+        "acceso": "1",
+        "uid": "DEMO-BLOQUEADA-001"
+      },
+      "status": 201,
+      "response": {
+        "id": 28,
+        "persona": 4,
+        "acceso": 1,
+        "terreno": 1,
+        "fecha": "2026-12-10T09:45:43.330543-03:00",
+        "resultado": "denegado",
+        "motivo": "credencial_bloqueada",
+        "medio": "uid",
+        "invitacion": null,
+        "solicitante": null,
+        "nombre_invitado": ""
+      }
+    },
+    "persistido": {
+      "id": 28,
+      "persona": 4,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:43.330543-03:00",
+      "resultado": "denegado",
+      "motivo": "credencial_bloqueada",
+      "medio": "uid",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "prueba": {
+      "name": "120 · UID desconocido sin persona",
+      "method": "POST",
+      "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/uid/",
+      "request": {
+        "acceso": "1",
+        "uid": "UID-DESCONOCIDO"
+      },
+      "status": 201,
+      "response": {
+        "id": 29,
+        "persona": null,
+        "acceso": 1,
+        "terreno": 1,
+        "fecha": "2026-12-10T09:45:43.858043-03:00",
+        "resultado": "denegado",
+        "motivo": "uid_desconocido",
+        "medio": "uid",
+        "invitacion": null,
+        "solicitante": null,
+        "nombre_invitado": ""
+      }
+    },
+    "persistido": {
+      "id": 29,
+      "persona": null,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:43.858043-03:00",
+      "resultado": "denegado",
+      "motivo": "uid_desconocido",
+      "medio": "uid",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "prueba": {
+      "name": "122 · Móvil permitido",
+      "method": "POST",
+      "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/movil/",
+      "request": {
+        "acceso": "1"
+      },
+      "status": 201,
+      "response": {
+        "id": 30,
+        "persona": 6,
+        "acceso": 1,
+        "terreno": 1,
+        "fecha": "2026-12-10T09:45:43.885234-03:00",
+        "resultado": "permitido",
+        "motivo": "autorizacion_activa",
+        "medio": "movil",
+        "invitacion": null,
+        "solicitante": null,
+        "nombre_invitado": ""
+      }
+    },
+    "persistido": {
+      "id": 30,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:43.885234-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "prueba": {
+      "name": "123 · Móvil denegado",
+      "method": "POST",
+      "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/movil/",
+      "request": {
+        "acceso": "2"
+      },
+      "status": 201,
+      "response": {
+        "id": 31,
+        "persona": 6,
+        "acceso": 2,
+        "terreno": 1,
+        "fecha": "2026-12-10T09:45:43.903638-03:00",
+        "resultado": "denegado",
+        "motivo": "sin_autorizacion_activa",
+        "medio": "movil",
+        "invitacion": null,
+        "solicitante": null,
+        "nombre_invitado": ""
+      }
+    },
+    "persistido": {
+      "id": 31,
+      "persona": 6,
+      "acceso": 2,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:43.903638-03:00",
+      "resultado": "denegado",
+      "motivo": "sin_autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "prueba": {
+      "name": "134 · QR puerta incorrecta no consume",
+      "method": "POST",
+      "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+      "request": {
+        "codigo_qr": "[OCULTO]",
+        "acceso": "2"
+      },
+      "status": 201,
+      "response": {
+        "intento_id": 32,
+        "resultado": "denegado",
+        "motivo": "acceso_incorrecto"
+      }
+    },
+    "persistido": {
+      "id": 32,
+      "persona": null,
+      "acceso": 2,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:44.176197-03:00",
+      "resultado": "denegado",
+      "motivo": "acceso_incorrecto",
+      "medio": "qr",
+      "invitacion": 2,
+      "solicitante": 4,
+      "nombre_invitado": "Amiga demo 1796906736376798000"
+    }
+  },
+  {
+    "prueba": {
+      "name": "135 · QR permitido público",
+      "method": "POST",
+      "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+      "request": {
+        "codigo_qr": "[OCULTO]",
+        "acceso": "1"
+      },
+      "status": 201,
+      "response": {
+        "intento_id": 33,
+        "resultado": "permitido",
+        "motivo": "invitacion_vigente",
+        "persona": {
+          "nombre": "Amiga demo 1796906736376798000",
+          "tipo": "invitado"
+        },
+        "acceso": {
+          "id": 1,
+          "nombre": "Portón Demo Norte"
+        },
+        "invitacion_estado": "utilizada"
+      }
+    },
+    "persistido": {
+      "id": 33,
+      "persona": null,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:44.200370-03:00",
+      "resultado": "permitido",
+      "motivo": "invitacion_vigente",
+      "medio": "qr",
+      "invitacion": 2,
+      "solicitante": 4,
+      "nombre_invitado": "Amiga demo 1796906736376798000"
+    }
+  },
+  {
+    "prueba": {
+      "name": "136 · Segundo canje QR denegado",
+      "method": "POST",
+      "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+      "request": {
+        "codigo_qr": "[OCULTO]",
+        "acceso": "1"
+      },
+      "status": 201,
+      "response": {
+        "intento_id": 34,
+        "resultado": "denegado",
+        "motivo": "invitacion_utilizada"
+      }
+    },
+    "persistido": {
+      "id": 34,
+      "persona": null,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:44.234197-03:00",
+      "resultado": "denegado",
+      "motivo": "invitacion_utilizada",
+      "medio": "qr",
+      "invitacion": 2,
+      "solicitante": 4,
+      "nombre_invitado": "Amiga demo 1796906736376798000"
+    }
+  },
+  {
+    "prueba": {
+      "name": "139 · QR revocado denegado",
+      "method": "POST",
+      "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+      "request": {
+        "codigo_qr": "[OCULTO]",
+        "acceso": "1"
+      },
+      "status": 201,
+      "response": {
+        "intento_id": 35,
+        "resultado": "denegado",
+        "motivo": "invitacion_revocada"
+      }
+    },
+    "persistido": {
+      "id": 35,
+      "persona": null,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:44.290151-03:00",
+      "resultado": "denegado",
+      "motivo": "invitacion_revocada",
+      "medio": "qr",
+      "invitacion": 3,
+      "solicitante": 4,
+      "nombre_invitado": "Otra amiga demo 1796906736376798000"
+    }
+  },
+  {
+    "prueba": {
+      "name": "140 · QR vencido denegado",
+      "method": "POST",
+      "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+      "request": {
+        "codigo_qr": "[OCULTO]",
+        "acceso": "1"
+      },
+      "status": 201,
+      "response": {
+        "intento_id": 36,
+        "resultado": "denegado",
+        "motivo": "invitacion_vencida"
+      }
+    },
+    "persistido": {
+      "id": 36,
+      "persona": null,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:44.323030-03:00",
+      "resultado": "denegado",
+      "motivo": "invitacion_vencida",
+      "medio": "qr",
+      "invitacion": 1,
+      "solicitante": 4,
+      "nombre_invitado": "Invitado demo vencido"
+    }
+  },
+  {
+    "prueba": {
+      "name": "141 · QR desconocido denegado",
+      "method": "POST",
+      "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+      "request": {
+        "codigo_qr": "[OCULTO]",
+        "acceso": "1"
+      },
+      "status": 201,
+      "response": {
+        "intento_id": 37,
+        "resultado": "denegado",
+        "motivo": "codigo_desconocido"
+      }
+    },
+    "persistido": {
+      "id": 37,
+      "persona": null,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:44.352137-03:00",
+      "resultado": "denegado",
+      "motivo": "codigo_desconocido",
+      "medio": "qr",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  }
+]

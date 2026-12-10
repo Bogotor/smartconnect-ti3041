@@ -1,0 +1,26 @@
+{
+  "fecha_verificacion_utc": "2026-12-10T12:53:36.574631+00:00",
+  "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com",
+  "ip": "184.196.67.198",
+  "instance_id": "i-02a5cfce2fab50be4",
+  "tipo": "t3.micro",
+  "ebs_gib": 8,
+  "region": "us-east-1",
+  "info": {
+    "autor": [
+      "Claudio Tomás Romo Pizarro",
+      "Harold Concha"
+    ],
+    "asignatura": "Programación Back End",
+    "proyecto": "SmartConnect",
+    "descripcion": "Control de accesos simulado por UID, móvil e invitaciones QR.",
+    "version": "1.0"
+  },
+  "http_peticion_count": 147,
+  "repeticiones": 2,
+  "concurrencia": "1 permitido y 1 denegado, 2 registros persistidos",
+  "codigo_base": "71a7ecb",
+  "origen_directo": "403 sin cabecera privada",
+  "interfaz_apidog": "pendiente",
+  "correccion_origen": "Cabecera estática HTTP API sin comillas añadidas; corregida en AWS y en deploy/aws_lab.py."
+}

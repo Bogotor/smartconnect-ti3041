@@ -1,0 +1,5 @@
+Persistencia desde proceso nuevo: 2 viviendas NEG, cada una con Carla administradora y Diego arrendatario.
+La modificación rechazada del terreno externo no cambió su dirección.
+Semilla: trabajador Fabián existe sin vivienda; Carla tiene viviendas en dos terrenos.
+Clase 4: 76 intentos HTTP persistidos, incluidos residente permitido/denegado y trabajador sin vivienda.
+SQLite: integridad y claves foráneas correctas.

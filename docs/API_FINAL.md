@@ -1,6 +1,6 @@
 # Contratos de la API final
 
-Todas las rutas retornan JSON salvo la imagen SVG del QR. Usar barra final. Base local `http://127.0.0.1:8000`; la base AWS se registrará en `docs/final/aws-publico.json` tras verificar el despliegue.
+Todas las rutas retornan JSON salvo la imagen SVG del QR. Usar barra final. Base local `http://127.0.0.1:8000`; base AWS `https://smibs2jfk7.execute-api.us-east-1.amazonaws.com`, verificada en `docs/final/aws-publico.json`.
 
 ## Identidad, respuesta y seguridad
 

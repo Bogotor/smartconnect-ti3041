@@ -1,0 +1,3885 @@
+[
+  {
+    "name": "01 · Login soporte",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/token/",
+    "request": {
+      "username": "soporte",
+      "password": "[OCULTO]"
+    },
+    "status": 200,
+    "response": {
+      "refresh": "[OCULTO]",
+      "access": "[OCULTO]"
+    }
+  },
+  {
+    "name": "02 · Sin JWT",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/",
+    "request": null,
+    "status": 401,
+    "response": {
+      "detail": "Las credenciales de autenticación no se proveyeron."
+    }
+  },
+  {
+    "name": "03 · JWT inválido",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/",
+    "request": null,
+    "status": 401,
+    "response": {
+      "detail": "Given token not valid for any token type",
+      "code": "token_not_valid",
+      "messages": [
+        {
+          "token_class": "AccessToken",
+          "token_type": "access",
+          "message": "Token is invalid"
+        }
+      ]
+    }
+  },
+  {
+    "name": "04 · Renovar access",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/token/refresh/",
+    "request": {
+      "refresh": "[OCULTO]"
+    },
+    "status": 200,
+    "response": {
+      "access": "[OCULTO]"
+    }
+  },
+  {
+    "name": "05 · personas: crear",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/",
+    "request": {
+      "identificador": "APIDOG-1796906736376798000",
+      "nombre": "Temporal",
+      "email": "demo@example.invalid"
+    },
+    "status": 201,
+    "response": {
+      "id": 101,
+      "identificador": "APIDOG-1796906736376798000",
+      "nombre": "Temporal",
+      "email": "demo@example.invalid"
+    }
+  },
+  {
+    "name": "06 · personas: listar",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 101,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/?page=2",
+      "previous": null,
+      "results": [
+        {
+          "id": 1,
+          "identificador": "DEMO-soporte",
+          "nombre": "Soporte Demo",
+          "email": ""
+        },
+        {
+          "id": 2,
+          "identificador": "DEMO-ana",
+          "nombre": "Ana Demo",
+          "email": ""
+        },
+        {
+          "id": 3,
+          "identificador": "DEMO-bruno",
+          "nombre": "Bruno Demo",
+          "email": ""
+        },
+        {
+          "id": 4,
+          "identificador": "DEMO-carla",
+          "nombre": "Carla Demo",
+          "email": ""
+        },
+        {
+          "id": 5,
+          "identificador": "DEMO-diego",
+          "nombre": "Diego Demo",
+          "email": ""
+        },
+        {
+          "id": 6,
+          "identificador": "DEMO-elena",
+          "nombre": "Elena Demo",
+          "email": ""
+        },
+        {
+          "id": 7,
+          "identificador": "DEMO-fabian",
+          "nombre": "Fabián Demo",
+          "email": ""
+        },
+        {
+          "id": 8,
+          "identificador": "DEMO-operador",
+          "nombre": "Operador Demo",
+          "email": ""
+        },
+        {
+          "id": 9,
+          "identificador": "DEMO-C4-P001",
+          "nombre": "Persona ficticia C4 001",
+          "email": "c4-001@example.invalid"
+        },
+        {
+          "id": 10,
+          "identificador": "DEMO-C4-P002",
+          "nombre": "Persona ficticia C4 002",
+          "email": "c4-002@example.invalid"
+        }
+      ]
+    }
+  },
+  {
+    "name": "07 · personas: detalle",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "identificador": "APIDOG-1796906736376798000",
+      "nombre": "Temporal",
+      "email": "demo@example.invalid"
+    }
+  },
+  {
+    "name": "08 · personas: PUT",
+    "method": "PUT",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/101/",
+    "request": {
+      "identificador": "APIDOG-1796906736376798000",
+      "nombre": "Editado",
+      "email": "demo@example.invalid"
+    },
+    "status": 200,
+    "response": {
+      "id": 101,
+      "identificador": "APIDOG-1796906736376798000",
+      "nombre": "Editado",
+      "email": "demo@example.invalid"
+    }
+  },
+  {
+    "name": "09 · personas: persistencia PUT",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "identificador": "APIDOG-1796906736376798000",
+      "nombre": "Editado",
+      "email": "demo@example.invalid"
+    }
+  },
+  {
+    "name": "10 · personas: PATCH",
+    "method": "PATCH",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/101/",
+    "request": {
+      "nombre": "Parcial"
+    },
+    "status": 200,
+    "response": {
+      "id": 101,
+      "identificador": "APIDOG-1796906736376798000",
+      "nombre": "Parcial",
+      "email": "demo@example.invalid"
+    }
+  },
+  {
+    "name": "11 · personas: persistencia PATCH",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "identificador": "APIDOG-1796906736376798000",
+      "nombre": "Parcial",
+      "email": "demo@example.invalid"
+    }
+  },
+  {
+    "name": "12 · personas: borrar",
+    "method": "DELETE",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/101/",
+    "request": null,
+    "status": 204,
+    "response": "[Imagen SVG protegida]"
+  },
+  {
+    "name": "13 · personas: ya no existe",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/101/",
+    "request": null,
+    "status": 404,
+    "response": {
+      "detail": "No Persona matches the given query."
+    }
+  },
+  {
+    "name": "14 · terrenos: crear",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/",
+    "request": {
+      "nombre": "Terreno temporal",
+      "direccion": "Ficticia 999",
+      "administrador": "2"
+    },
+    "status": 201,
+    "response": {
+      "id": 101,
+      "nombre": "Terreno temporal",
+      "direccion": "Ficticia 999",
+      "administrador": 2,
+      "duracion_invitacion_minutos": 30
+    }
+  },
+  {
+    "name": "15 · terrenos: listar",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 101,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/?page=2",
+      "previous": null,
+      "results": [
+        {
+          "id": 1,
+          "nombre": "Demo Norte",
+          "direccion": "Calle Ficticia 100",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 2,
+          "nombre": "Demo Sur",
+          "direccion": "Calle Ficticia 200",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 3,
+          "nombre": "Demo Externo",
+          "direccion": "Calle Ficticia 300",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 4,
+          "nombre": "Terreno demo C4 001",
+          "direccion": "Calle ficticia C4 001",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 5,
+          "nombre": "Terreno demo C4 002",
+          "direccion": "Calle ficticia C4 002",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 6,
+          "nombre": "Terreno demo C4 003",
+          "direccion": "Calle ficticia C4 003",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 7,
+          "nombre": "Terreno demo C4 004",
+          "direccion": "Calle ficticia C4 004",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 8,
+          "nombre": "Terreno demo C4 005",
+          "direccion": "Calle ficticia C4 005",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 9,
+          "nombre": "Terreno demo C4 006",
+          "direccion": "Calle ficticia C4 006",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 10,
+          "nombre": "Terreno demo C4 007",
+          "direccion": "Calle ficticia C4 007",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        }
+      ]
+    }
+  },
+  {
+    "name": "16 · terrenos: detalle",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "nombre": "Terreno temporal",
+      "direccion": "Ficticia 999",
+      "administrador": 2,
+      "duracion_invitacion_minutos": 30
+    }
+  },
+  {
+    "name": "17 · terrenos: PUT",
+    "method": "PUT",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/101/",
+    "request": {
+      "nombre": "Editado",
+      "direccion": "Ficticia 999",
+      "administrador": "2"
+    },
+    "status": 200,
+    "response": {
+      "id": 101,
+      "nombre": "Editado",
+      "direccion": "Ficticia 999",
+      "administrador": 2,
+      "duracion_invitacion_minutos": 30
+    }
+  },
+  {
+    "name": "18 · terrenos: persistencia PUT",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "nombre": "Editado",
+      "direccion": "Ficticia 999",
+      "administrador": 2,
+      "duracion_invitacion_minutos": 30
+    }
+  },
+  {
+    "name": "19 · terrenos: PATCH",
+    "method": "PATCH",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/101/",
+    "request": {
+      "nombre": "Parcial"
+    },
+    "status": 200,
+    "response": {
+      "id": 101,
+      "nombre": "Parcial",
+      "direccion": "Ficticia 999",
+      "administrador": 2,
+      "duracion_invitacion_minutos": 30
+    }
+  },
+  {
+    "name": "20 · terrenos: persistencia PATCH",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "nombre": "Parcial",
+      "direccion": "Ficticia 999",
+      "administrador": 2,
+      "duracion_invitacion_minutos": 30
+    }
+  },
+  {
+    "name": "21 · terrenos: borrar",
+    "method": "DELETE",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/101/",
+    "request": null,
+    "status": 204,
+    "response": "[Imagen SVG protegida]"
+  },
+  {
+    "name": "22 · terrenos: ya no existe",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/101/",
+    "request": null,
+    "status": 404,
+    "response": {
+      "detail": "No Terreno matches the given query."
+    }
+  },
+  {
+    "name": "23 · viviendas: crear",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/",
+    "request": {
+      "terreno": "1",
+      "codigo": "API-1796906736376798000",
+      "tipo": "casa"
+    },
+    "status": 201,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "codigo": "API-1796906736376798000",
+      "tipo": "casa"
+    }
+  },
+  {
+    "name": "24 · viviendas: listar",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 101,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/?page=2",
+      "previous": null,
+      "results": [
+        {
+          "id": 1,
+          "terreno": 1,
+          "codigo": "N-1",
+          "tipo": "casa"
+        },
+        {
+          "id": 2,
+          "terreno": 1,
+          "codigo": "N-2",
+          "tipo": "casa"
+        },
+        {
+          "id": 3,
+          "terreno": 2,
+          "codigo": "S-1",
+          "tipo": "casa"
+        },
+        {
+          "id": 4,
+          "terreno": 3,
+          "codigo": "E-1",
+          "tipo": "casa"
+        },
+        {
+          "id": 5,
+          "terreno": 4,
+          "codigo": "C4-001",
+          "tipo": "casa"
+        },
+        {
+          "id": 6,
+          "terreno": 5,
+          "codigo": "C4-002",
+          "tipo": "departamento"
+        },
+        {
+          "id": 7,
+          "terreno": 6,
+          "codigo": "C4-003",
+          "tipo": "casa"
+        },
+        {
+          "id": 8,
+          "terreno": 7,
+          "codigo": "C4-004",
+          "tipo": "departamento"
+        },
+        {
+          "id": 9,
+          "terreno": 8,
+          "codigo": "C4-005",
+          "tipo": "casa"
+        },
+        {
+          "id": 10,
+          "terreno": 9,
+          "codigo": "C4-006",
+          "tipo": "departamento"
+        }
+      ]
+    }
+  },
+  {
+    "name": "25 · viviendas: detalle",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "codigo": "API-1796906736376798000",
+      "tipo": "casa"
+    }
+  },
+  {
+    "name": "26 · viviendas: PUT",
+    "method": "PUT",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/101/",
+    "request": {
+      "terreno": "1",
+      "codigo": "API-1796906736376798000",
+      "tipo": "departamento"
+    },
+    "status": 200,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "codigo": "API-1796906736376798000",
+      "tipo": "departamento"
+    }
+  },
+  {
+    "name": "27 · viviendas: persistencia PUT",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "codigo": "API-1796906736376798000",
+      "tipo": "departamento"
+    }
+  },
+  {
+    "name": "28 · viviendas: PATCH",
+    "method": "PATCH",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/101/",
+    "request": {
+      "tipo": "casa"
+    },
+    "status": 200,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "codigo": "API-1796906736376798000",
+      "tipo": "casa"
+    }
+  },
+  {
+    "name": "29 · viviendas: persistencia PATCH",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "codigo": "API-1796906736376798000",
+      "tipo": "casa"
+    }
+  },
+  {
+    "name": "30 · viviendas: borrar",
+    "method": "DELETE",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/101/",
+    "request": null,
+    "status": 204,
+    "response": "[Imagen SVG protegida]"
+  },
+  {
+    "name": "31 · viviendas: ya no existe",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/101/",
+    "request": null,
+    "status": 404,
+    "response": {
+      "detail": "No Vivienda matches the given query."
+    }
+  },
+  {
+    "name": "32 · accesos: crear",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/",
+    "request": {
+      "terreno": "1",
+      "vivienda": null,
+      "nombre": "Temporal",
+      "activo": true
+    },
+    "status": 201,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "vivienda": null,
+      "nombre": "Temporal",
+      "activo": true
+    }
+  },
+  {
+    "name": "33 · accesos: listar",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 101,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/?page=2",
+      "previous": null,
+      "results": [
+        {
+          "id": 1,
+          "terreno": 1,
+          "vivienda": null,
+          "nombre": "Portón Demo Norte",
+          "activo": true
+        },
+        {
+          "id": 2,
+          "terreno": 1,
+          "vivienda": 1,
+          "nombre": "Puerta N-1",
+          "activo": true
+        },
+        {
+          "id": 3,
+          "terreno": 1,
+          "vivienda": null,
+          "nombre": "Acceso demo deshabilitado",
+          "activo": false
+        },
+        {
+          "id": 4,
+          "terreno": 3,
+          "vivienda": null,
+          "nombre": "Portón Demo Externo",
+          "activo": true
+        },
+        {
+          "id": 5,
+          "terreno": 4,
+          "vivienda": 5,
+          "nombre": "Puerta demo C4 001",
+          "activo": true
+        },
+        {
+          "id": 6,
+          "terreno": 5,
+          "vivienda": 6,
+          "nombre": "Puerta demo C4 002",
+          "activo": true
+        },
+        {
+          "id": 7,
+          "terreno": 6,
+          "vivienda": 7,
+          "nombre": "Puerta demo C4 003",
+          "activo": true
+        },
+        {
+          "id": 8,
+          "terreno": 7,
+          "vivienda": 8,
+          "nombre": "Puerta demo C4 004",
+          "activo": true
+        },
+        {
+          "id": 9,
+          "terreno": 8,
+          "vivienda": 9,
+          "nombre": "Puerta demo C4 005",
+          "activo": true
+        },
+        {
+          "id": 10,
+          "terreno": 9,
+          "vivienda": 10,
+          "nombre": "Puerta demo C4 006",
+          "activo": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "34 · accesos: detalle",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "vivienda": null,
+      "nombre": "Temporal",
+      "activo": true
+    }
+  },
+  {
+    "name": "35 · accesos: PUT",
+    "method": "PUT",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/101/",
+    "request": {
+      "terreno": "1",
+      "vivienda": null,
+      "nombre": "Editado",
+      "activo": true
+    },
+    "status": 200,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "vivienda": null,
+      "nombre": "Editado",
+      "activo": true
+    }
+  },
+  {
+    "name": "36 · accesos: persistencia PUT",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "vivienda": null,
+      "nombre": "Editado",
+      "activo": true
+    }
+  },
+  {
+    "name": "37 · accesos: PATCH",
+    "method": "PATCH",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/101/",
+    "request": {
+      "nombre": "Parcial"
+    },
+    "status": 200,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "vivienda": null,
+      "nombre": "Parcial",
+      "activo": true
+    }
+  },
+  {
+    "name": "38 · accesos: persistencia PATCH",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/101/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 101,
+      "terreno": 1,
+      "vivienda": null,
+      "nombre": "Parcial",
+      "activo": true
+    }
+  },
+  {
+    "name": "39 · accesos: borrar",
+    "method": "DELETE",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/101/",
+    "request": null,
+    "status": 204,
+    "response": "[Imagen SVG protegida]"
+  },
+  {
+    "name": "40 · accesos: ya no existe",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/101/",
+    "request": null,
+    "status": 404,
+    "response": {
+      "detail": "No PuntoAcceso matches the given query."
+    }
+  },
+  {
+    "name": "41 · Borrado con relaciones protegido",
+    "method": "DELETE",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/1/",
+    "request": null,
+    "status": 409,
+    "response": {
+      "detail": "No se puede eliminar: existen relaciones protegidas."
+    }
+  },
+  {
+    "name": "42 · Punto y vivienda de terrenos distintos",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/",
+    "request": {
+      "terreno": "3",
+      "vivienda": "1",
+      "nombre": "Inválido"
+    },
+    "status": 400,
+    "response": {
+      "vivienda": [
+        "Debe pertenecer al mismo terreno."
+      ]
+    }
+  },
+  {
+    "name": "43 · Crear vivienda de demostración del negocio",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/",
+    "request": {
+      "terreno": "1",
+      "codigo": "NEG-1796906736376798000",
+      "tipo": "casa"
+    },
+    "status": 201,
+    "response": {
+      "id": 102,
+      "terreno": 1,
+      "codigo": "NEG-1796906736376798000",
+      "tipo": "casa"
+    }
+  },
+  {
+    "name": "44 · Soporte concede administración a Carla",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/102/asignar-persona/",
+    "request": {
+      "persona": "4",
+      "tipo": "propietario_administrador"
+    },
+    "status": 201,
+    "response": {
+      "id": 103,
+      "persona": 4,
+      "vivienda": 102,
+      "tipo": "propietario_administrador",
+      "asignada_por": 1,
+      "creada": "2026-12-10T09:45:37.999036-03:00"
+    }
+  },
+  {
+    "name": "45 · Login carla",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/token/",
+    "request": {
+      "username": "carla",
+      "password": "[OCULTO]"
+    },
+    "status": 200,
+    "response": {
+      "refresh": "[OCULTO]",
+      "access": "[OCULTO]"
+    }
+  },
+  {
+    "name": "46 · Listado filtrado de viviendas",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 4,
+      "next": null,
+      "previous": null,
+      "results": [
+        {
+          "id": 1,
+          "terreno": 1,
+          "codigo": "N-1",
+          "tipo": "casa"
+        },
+        {
+          "id": 2,
+          "terreno": 1,
+          "codigo": "N-2",
+          "tipo": "casa"
+        },
+        {
+          "id": 3,
+          "terreno": 2,
+          "codigo": "S-1",
+          "tipo": "casa"
+        },
+        {
+          "id": 102,
+          "terreno": 1,
+          "codigo": "NEG-1796906736376798000",
+          "tipo": "casa"
+        }
+      ]
+    }
+  },
+  {
+    "name": "47 · Asignar arrendatario",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/102/asignar-persona/",
+    "request": {
+      "persona": "5",
+      "tipo": "arrendatario"
+    },
+    "status": 201,
+    "response": {
+      "id": 104,
+      "persona": 5,
+      "vivienda": 102,
+      "tipo": "arrendatario",
+      "asignada_por": 4,
+      "creada": "2026-12-10T09:45:38.596935-03:00"
+    }
+  },
+  {
+    "name": "48 · Persistencia antes de rechazos",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/102/participantes/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 2,
+      "next": null,
+      "previous": null,
+      "results": [
+        {
+          "id": 103,
+          "persona": 4,
+          "vivienda": 102,
+          "tipo": "propietario_administrador",
+          "asignada_por": 1,
+          "creada": "2026-12-10T09:45:37.999036-03:00"
+        },
+        {
+          "id": 104,
+          "persona": 5,
+          "vivienda": 102,
+          "tipo": "arrendatario",
+          "asignada_por": 4,
+          "creada": "2026-12-10T09:45:38.596935-03:00"
+        }
+      ]
+    }
+  },
+  {
+    "name": "49 · Duplicado sin sobrescritura",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/102/asignar-persona/",
+    "request": {
+      "persona": "5",
+      "tipo": "propietario"
+    },
+    "status": 409,
+    "response": {
+      "detail": "La persona ya está asignada a esta vivienda."
+    }
+  },
+  {
+    "name": "50 · No puede conceder administrador",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/102/asignar-persona/",
+    "request": {
+      "persona": "6",
+      "tipo": "propietario_administrador"
+    },
+    "status": 403,
+    "response": {
+      "detail": "Solo el administrador del terreno puede conceder este rol."
+    }
+  },
+  {
+    "name": "51 · Vivienda fuera de ámbito",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/4/asignar-persona/",
+    "request": {
+      "persona": "5",
+      "tipo": "conviviente"
+    },
+    "status": 403,
+    "response": {
+      "detail": "Recurso fuera de su ámbito."
+    }
+  },
+  {
+    "name": "52 · Estado conservado tras rechazo",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/102/participantes/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 2,
+      "next": null,
+      "previous": null,
+      "results": [
+        {
+          "id": 103,
+          "persona": 4,
+          "vivienda": 102,
+          "tipo": "propietario_administrador",
+          "asignada_por": 1,
+          "creada": "2026-12-10T09:45:37.999036-03:00"
+        },
+        {
+          "id": 104,
+          "persona": 5,
+          "vivienda": 102,
+          "tipo": "arrendatario",
+          "asignada_por": 4,
+          "creada": "2026-12-10T09:45:38.596935-03:00"
+        }
+      ]
+    }
+  },
+  {
+    "name": "53 · Login elena",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/token/",
+    "request": {
+      "username": "elena",
+      "password": "[OCULTO]"
+    },
+    "status": 200,
+    "response": {
+      "refresh": "[OCULTO]",
+      "access": "[OCULTO]"
+    }
+  },
+  {
+    "name": "54 · Arrendatario no asigna en su vivienda",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/1/asignar-persona/",
+    "request": {
+      "persona": "5",
+      "tipo": "conviviente"
+    },
+    "status": 403,
+    "response": {
+      "detail": "No administra esta vivienda."
+    }
+  },
+  {
+    "name": "55 · Login ana",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/token/",
+    "request": {
+      "username": "ana",
+      "password": "[OCULTO]"
+    },
+    "status": 200,
+    "response": {
+      "refresh": "[OCULTO]",
+      "access": "[OCULTO]"
+    }
+  },
+  {
+    "name": "56 · Administra Norte",
+    "method": "PATCH",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/1/",
+    "request": {
+      "direccion": "Calle Ficticia 100"
+    },
+    "status": 200,
+    "response": {
+      "id": 1,
+      "nombre": "Demo Norte",
+      "direccion": "Calle Ficticia 100",
+      "administrador": 2,
+      "duracion_invitacion_minutos": 30
+    }
+  },
+  {
+    "name": "57 · Arrendar en Externo no da administración",
+    "method": "PATCH",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/3/",
+    "request": {
+      "direccion": "No autorizado"
+    },
+    "status": 403,
+    "response": {
+      "detail": "No puede realizar esta operación sobre el terreno."
+    }
+  },
+  {
+    "name": "58 · Historial sin JWT",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": null,
+    "status": 401,
+    "response": {
+      "detail": "Las credenciales de autenticación no se proveyeron."
+    }
+  },
+  {
+    "name": "59 · Intentar acceso sin JWT",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 401,
+    "response": {
+      "detail": "Las credenciales de autenticación no se proveyeron."
+    }
+  },
+  {
+    "name": "60 · Residente autorizado",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 1,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:39.903689-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "61 · Residente sin permiso para la puerta",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "2"
+    },
+    "status": 201,
+    "response": {
+      "id": 2,
+      "persona": 6,
+      "acceso": 2,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:39.921132-03:00",
+      "resultado": "denegado",
+      "motivo": "sin_autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "62 · Acceso deshabilitado deja registro",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "3"
+    },
+    "status": 201,
+    "response": {
+      "id": 3,
+      "persona": 6,
+      "acceso": 3,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:39.948034-03:00",
+      "resultado": "denegado",
+      "motivo": "acceso_deshabilitado",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "63 · Login fabian",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/token/",
+    "request": {
+      "username": "fabian",
+      "password": "[OCULTO]"
+    },
+    "status": 200,
+    "response": {
+      "refresh": "[OCULTO]",
+      "access": "[OCULTO]"
+    }
+  },
+  {
+    "name": "64 · Trabajador sin vivienda",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 0,
+      "next": null,
+      "previous": null,
+      "results": []
+    }
+  },
+  {
+    "name": "65 · Trabajador autorizado",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 4,
+      "persona": 7,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:40.517467-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "66 · Trabajador consulta solo sus datos",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 1,
+      "next": null,
+      "previous": null,
+      "results": [
+        {
+          "id": 4,
+          "persona": 7,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:40.517467-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "67 · Residente no consulta intento ajeno",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/4/",
+    "request": null,
+    "status": 403,
+    "response": {
+      "detail": "Intento fuera de su ámbito."
+    }
+  },
+  {
+    "name": "68 · Residente ve intento persistido",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/1/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 1,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:39.903689-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "69 · Propietario no ve todo el historial del terreno",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/4/",
+    "request": null,
+    "status": 403,
+    "response": {
+      "detail": "Intento fuera de su ámbito."
+    }
+  },
+  {
+    "name": "70 · Login bruno",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/token/",
+    "request": {
+      "username": "bruno",
+      "password": "[OCULTO]"
+    },
+    "status": 200,
+    "response": {
+      "refresh": "[OCULTO]",
+      "access": "[OCULTO]"
+    }
+  },
+  {
+    "name": "71 · Intento del terreno externo",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "4"
+    },
+    "status": 201,
+    "response": {
+      "id": 5,
+      "persona": 3,
+      "acceso": 4,
+      "terreno": 3,
+      "fecha": "2026-12-10T09:45:41.174676-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "72 · Ana no ve historial externo por arrendar allí",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/5/",
+    "request": null,
+    "status": 403,
+    "response": {
+      "detail": "Intento fuera de su ámbito."
+    }
+  },
+  {
+    "name": "73 · Generar historial real para paginar 01",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 6,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.208337-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "74 · Generar historial real para paginar 02",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 7,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.241511-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "75 · Generar historial real para paginar 03",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 8,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.273830-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "76 · Generar historial real para paginar 04",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 9,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.301399-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "77 · Generar historial real para paginar 05",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 10,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.333095-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "78 · Generar historial real para paginar 06",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 11,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.350942-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "79 · Generar historial real para paginar 07",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 12,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.385526-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "80 · Generar historial real para paginar 08",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 13,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.416716-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "81 · Generar historial real para paginar 09",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 14,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.445466-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "82 · Generar historial real para paginar 10",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 15,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.469706-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "83 · Generar historial real para paginar 11",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 16,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.496844-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "84 · Generar historial real para paginar 12",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 17,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.524361-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "85 · Generar historial real para paginar 13",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 18,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.544113-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "86 · Generar historial real para paginar 14",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 19,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.565223-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "87 · Generar historial real para paginar 15",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 20,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.592397-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "88 · Generar historial real para paginar 16",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 21,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.615698-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "89 · Generar historial real para paginar 17",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 22,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.637450-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "90 · Generar historial real para paginar 18",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 23,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.666757-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "91 · Generar historial real para paginar 19",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 24,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.695442-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "92 · Generar historial real para paginar 20",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 25,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.723713-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "93 · Generar historial real para paginar 21",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 26,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:41.755557-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "94 · Administrador: primera página de su terreno",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?terreno=1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 25,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?page=2&terreno=1",
+      "previous": null,
+      "results": [
+        {
+          "id": 26,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.755557-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 25,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.723713-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 24,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.695442-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 23,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.666757-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 22,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.637450-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 21,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.615698-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 20,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.592397-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 19,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.565223-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 18,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.544113-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 17,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.524361-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "95 · Administrador: segunda página sin repetidos",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?terreno=1&page=2",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 25,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?page=3&terreno=1",
+      "previous": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?terreno=1",
+      "results": [
+        {
+          "id": 16,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.496844-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 15,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.469706-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 14,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.445466-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 13,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.416716-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 12,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.385526-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 11,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.350942-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 10,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.333095-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 9,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.301399-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 8,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.273830-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 7,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.241511-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "96 · Filtrar denegados",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?resultado=denegado&terreno=1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 2,
+      "next": null,
+      "previous": null,
+      "results": [
+        {
+          "id": 3,
+          "persona": 6,
+          "acceso": 3,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:39.948034-03:00",
+          "resultado": "denegado",
+          "motivo": "acceso_deshabilitado",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 2,
+          "persona": 6,
+          "acceso": 2,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:39.921132-03:00",
+          "resultado": "denegado",
+          "motivo": "sin_autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "97 · Combinar persona, acceso, resultado y fechas",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?persona=6&acceso=1&resultado=permitido&fecha_desde=2000-01-01&fecha_hasta=2100-01-01",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 22,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?acceso=1&fecha_desde=2000-01-01&fecha_hasta=2100-01-01&page=2&persona=6&resultado=permitido",
+      "previous": null,
+      "results": [
+        {
+          "id": 26,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.755557-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 25,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.723713-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 24,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.695442-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 23,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.666757-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 22,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.637450-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 21,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.615698-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 20,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.592397-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 19,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.565223-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 18,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.544113-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 17,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.524361-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "98 · Filtrar persona ajena no amplía permisos",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?persona=7",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 0,
+      "next": null,
+      "previous": null,
+      "results": []
+    }
+  },
+  {
+    "name": "99 · Administrador no amplía alcance filtrando terreno ajeno",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?terreno=3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 0,
+      "next": null,
+      "previous": null,
+      "results": []
+    }
+  },
+  {
+    "name": "100 · Rango invertido",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?fecha_desde=2026-12-04&fecha_hasta=2026-12-03",
+    "request": null,
+    "status": 400,
+    "response": {
+      "non_field_errors": [
+        "fecha_desde no puede ser posterior a fecha_hasta."
+      ]
+    }
+  },
+  {
+    "name": "101 · Estado antes de peticiones rechazadas",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 24,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?page=2",
+      "previous": null,
+      "results": [
+        {
+          "id": 26,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.755557-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 25,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.723713-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 24,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.695442-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 23,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.666757-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 22,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.637450-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 21,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.615698-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 20,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.592397-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 19,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.565223-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 18,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.544113-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 17,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.524361-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "102 · Intento sin acceso",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {},
+    "status": 400,
+    "response": {
+      "acceso": [
+        "Este campo es requerido."
+      ]
+    }
+  },
+  {
+    "name": "103 · Acceso inexistente",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": 999999999
+    },
+    "status": 404,
+    "response": {
+      "detail": "El acceso solicitado no existe."
+    }
+  },
+  {
+    "name": "104 · No se puede suplantar persona ni resultado",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": {
+      "acceso": "1",
+      "persona": "7",
+      "resultado": "permitido"
+    },
+    "status": 400,
+    "response": {
+      "persona": "Campo no permitido.",
+      "resultado": "Campo no permitido."
+    }
+  },
+  {
+    "name": "105 · No se modifica el historial",
+    "method": "PATCH",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/2/",
+    "request": {
+      "resultado": "permitido"
+    },
+    "status": 403,
+    "response": {
+      "detail": "El historial es inmutable."
+    }
+  },
+  {
+    "name": "106 · No se elimina el historial",
+    "method": "DELETE",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/2/",
+    "request": null,
+    "status": 403,
+    "response": {
+      "detail": "El historial es inmutable."
+    }
+  },
+  {
+    "name": "107 · Rechazos conservan historial",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 24,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/?page=2",
+      "previous": null,
+      "results": [
+        {
+          "id": 26,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.755557-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 25,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.723713-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 24,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.695442-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 23,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.666757-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 22,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.637450-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 21,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.615698-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 20,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.592397-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 19,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.565223-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 18,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.544113-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        },
+        {
+          "id": 17,
+          "persona": 6,
+          "acceso": 1,
+          "terreno": 1,
+          "fecha": "2026-12-10T09:45:41.524361-03:00",
+          "resultado": "permitido",
+          "motivo": "autorizacion_activa",
+          "medio": "movil",
+          "invitacion": null,
+          "solicitante": null,
+          "nombre_invitado": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "108 · Denegación original conservada",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/2/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 2,
+      "persona": 6,
+      "acceso": 2,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:39.921132-03:00",
+      "resultado": "denegado",
+      "motivo": "sin_autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "109 · Información pública",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/info/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "autor": [
+        "Claudio Tomás Romo Pizarro",
+        "Harold Concha"
+      ],
+      "asignatura": "Programación Back End",
+      "proyecto": "SmartConnect",
+      "descripcion": "Control de accesos simulado por UID, móvil e invitaciones QR.",
+      "version": "1.0"
+    }
+  },
+  {
+    "name": "110 · personas: segunda página",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/?page=2&ordering=id",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 100,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/?ordering=id&page=3",
+      "previous": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/?ordering=id",
+      "results": [
+        {
+          "id": 11,
+          "identificador": "DEMO-C4-P003",
+          "nombre": "Persona ficticia C4 003",
+          "email": "c4-003@example.invalid"
+        },
+        {
+          "id": 12,
+          "identificador": "DEMO-C4-P004",
+          "nombre": "Persona ficticia C4 004",
+          "email": "c4-004@example.invalid"
+        },
+        {
+          "id": 13,
+          "identificador": "DEMO-C4-P005",
+          "nombre": "Persona ficticia C4 005",
+          "email": "c4-005@example.invalid"
+        },
+        {
+          "id": 14,
+          "identificador": "DEMO-C4-P006",
+          "nombre": "Persona ficticia C4 006",
+          "email": "c4-006@example.invalid"
+        },
+        {
+          "id": 15,
+          "identificador": "DEMO-C4-P007",
+          "nombre": "Persona ficticia C4 007",
+          "email": "c4-007@example.invalid"
+        },
+        {
+          "id": 16,
+          "identificador": "DEMO-C4-P008",
+          "nombre": "Persona ficticia C4 008",
+          "email": "c4-008@example.invalid"
+        },
+        {
+          "id": 17,
+          "identificador": "DEMO-C4-P009",
+          "nombre": "Persona ficticia C4 009",
+          "email": "c4-009@example.invalid"
+        },
+        {
+          "id": 18,
+          "identificador": "DEMO-C4-P010",
+          "nombre": "Persona ficticia C4 010",
+          "email": "c4-010@example.invalid"
+        },
+        {
+          "id": 19,
+          "identificador": "DEMO-C4-P011",
+          "nombre": "Persona ficticia C4 011",
+          "email": "c4-011@example.invalid"
+        },
+        {
+          "id": 20,
+          "identificador": "DEMO-C4-P012",
+          "nombre": "Persona ficticia C4 012",
+          "email": "c4-012@example.invalid"
+        }
+      ]
+    }
+  },
+  {
+    "name": "111 · personas: orden descendente",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/?ordering=-id",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 100,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/?ordering=-id&page=2",
+      "previous": null,
+      "results": [
+        {
+          "id": 100,
+          "identificador": "DEMO-C4-P092",
+          "nombre": "Persona ficticia C4 092",
+          "email": "c4-092@example.invalid"
+        },
+        {
+          "id": 99,
+          "identificador": "DEMO-C4-P091",
+          "nombre": "Persona ficticia C4 091",
+          "email": "c4-091@example.invalid"
+        },
+        {
+          "id": 98,
+          "identificador": "DEMO-C4-P090",
+          "nombre": "Persona ficticia C4 090",
+          "email": "c4-090@example.invalid"
+        },
+        {
+          "id": 97,
+          "identificador": "DEMO-C4-P089",
+          "nombre": "Persona ficticia C4 089",
+          "email": "c4-089@example.invalid"
+        },
+        {
+          "id": 96,
+          "identificador": "DEMO-C4-P088",
+          "nombre": "Persona ficticia C4 088",
+          "email": "c4-088@example.invalid"
+        },
+        {
+          "id": 95,
+          "identificador": "DEMO-C4-P087",
+          "nombre": "Persona ficticia C4 087",
+          "email": "c4-087@example.invalid"
+        },
+        {
+          "id": 94,
+          "identificador": "DEMO-C4-P086",
+          "nombre": "Persona ficticia C4 086",
+          "email": "c4-086@example.invalid"
+        },
+        {
+          "id": 93,
+          "identificador": "DEMO-C4-P085",
+          "nombre": "Persona ficticia C4 085",
+          "email": "c4-085@example.invalid"
+        },
+        {
+          "id": 92,
+          "identificador": "DEMO-C4-P084",
+          "nombre": "Persona ficticia C4 084",
+          "email": "c4-084@example.invalid"
+        },
+        {
+          "id": 91,
+          "identificador": "DEMO-C4-P083",
+          "nombre": "Persona ficticia C4 083",
+          "email": "c4-083@example.invalid"
+        }
+      ]
+    }
+  },
+  {
+    "name": "112 · terrenos: segunda página",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/?page=2&ordering=id",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 100,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/?ordering=id&page=3",
+      "previous": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/?ordering=id",
+      "results": [
+        {
+          "id": 11,
+          "nombre": "Terreno demo C4 008",
+          "direccion": "Calle ficticia C4 008",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 12,
+          "nombre": "Terreno demo C4 009",
+          "direccion": "Calle ficticia C4 009",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 13,
+          "nombre": "Terreno demo C4 010",
+          "direccion": "Calle ficticia C4 010",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 14,
+          "nombre": "Terreno demo C4 011",
+          "direccion": "Calle ficticia C4 011",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 15,
+          "nombre": "Terreno demo C4 012",
+          "direccion": "Calle ficticia C4 012",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 16,
+          "nombre": "Terreno demo C4 013",
+          "direccion": "Calle ficticia C4 013",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 17,
+          "nombre": "Terreno demo C4 014",
+          "direccion": "Calle ficticia C4 014",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 18,
+          "nombre": "Terreno demo C4 015",
+          "direccion": "Calle ficticia C4 015",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 19,
+          "nombre": "Terreno demo C4 016",
+          "direccion": "Calle ficticia C4 016",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 20,
+          "nombre": "Terreno demo C4 017",
+          "direccion": "Calle ficticia C4 017",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        }
+      ]
+    }
+  },
+  {
+    "name": "113 · terrenos: orden descendente",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/?ordering=-id",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 100,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/?ordering=-id&page=2",
+      "previous": null,
+      "results": [
+        {
+          "id": 100,
+          "nombre": "Terreno demo C4 097",
+          "direccion": "Calle ficticia C4 097",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 99,
+          "nombre": "Terreno demo C4 096",
+          "direccion": "Calle ficticia C4 096",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 98,
+          "nombre": "Terreno demo C4 095",
+          "direccion": "Calle ficticia C4 095",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 97,
+          "nombre": "Terreno demo C4 094",
+          "direccion": "Calle ficticia C4 094",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 96,
+          "nombre": "Terreno demo C4 093",
+          "direccion": "Calle ficticia C4 093",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 95,
+          "nombre": "Terreno demo C4 092",
+          "direccion": "Calle ficticia C4 092",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 94,
+          "nombre": "Terreno demo C4 091",
+          "direccion": "Calle ficticia C4 091",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 93,
+          "nombre": "Terreno demo C4 090",
+          "direccion": "Calle ficticia C4 090",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 92,
+          "nombre": "Terreno demo C4 089",
+          "direccion": "Calle ficticia C4 089",
+          "administrador": 2,
+          "duracion_invitacion_minutos": 30
+        },
+        {
+          "id": 91,
+          "nombre": "Terreno demo C4 088",
+          "direccion": "Calle ficticia C4 088",
+          "administrador": 3,
+          "duracion_invitacion_minutos": 30
+        }
+      ]
+    }
+  },
+  {
+    "name": "114 · viviendas: segunda página",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/?page=2&ordering=id",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 101,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/?ordering=id&page=3",
+      "previous": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/?ordering=id",
+      "results": [
+        {
+          "id": 11,
+          "terreno": 10,
+          "codigo": "C4-007",
+          "tipo": "casa"
+        },
+        {
+          "id": 12,
+          "terreno": 11,
+          "codigo": "C4-008",
+          "tipo": "departamento"
+        },
+        {
+          "id": 13,
+          "terreno": 12,
+          "codigo": "C4-009",
+          "tipo": "casa"
+        },
+        {
+          "id": 14,
+          "terreno": 13,
+          "codigo": "C4-010",
+          "tipo": "departamento"
+        },
+        {
+          "id": 15,
+          "terreno": 14,
+          "codigo": "C4-011",
+          "tipo": "casa"
+        },
+        {
+          "id": 16,
+          "terreno": 15,
+          "codigo": "C4-012",
+          "tipo": "departamento"
+        },
+        {
+          "id": 17,
+          "terreno": 16,
+          "codigo": "C4-013",
+          "tipo": "casa"
+        },
+        {
+          "id": 18,
+          "terreno": 17,
+          "codigo": "C4-014",
+          "tipo": "departamento"
+        },
+        {
+          "id": 19,
+          "terreno": 18,
+          "codigo": "C4-015",
+          "tipo": "casa"
+        },
+        {
+          "id": 20,
+          "terreno": 19,
+          "codigo": "C4-016",
+          "tipo": "departamento"
+        }
+      ]
+    }
+  },
+  {
+    "name": "115 · viviendas: orden descendente",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/?ordering=-id",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 101,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/viviendas/?ordering=-id&page=2",
+      "previous": null,
+      "results": [
+        {
+          "id": 102,
+          "terreno": 1,
+          "codigo": "NEG-1796906736376798000",
+          "tipo": "casa"
+        },
+        {
+          "id": 100,
+          "terreno": 99,
+          "codigo": "C4-096",
+          "tipo": "departamento"
+        },
+        {
+          "id": 99,
+          "terreno": 98,
+          "codigo": "C4-095",
+          "tipo": "casa"
+        },
+        {
+          "id": 98,
+          "terreno": 97,
+          "codigo": "C4-094",
+          "tipo": "departamento"
+        },
+        {
+          "id": 97,
+          "terreno": 96,
+          "codigo": "C4-093",
+          "tipo": "casa"
+        },
+        {
+          "id": 96,
+          "terreno": 95,
+          "codigo": "C4-092",
+          "tipo": "departamento"
+        },
+        {
+          "id": 95,
+          "terreno": 94,
+          "codigo": "C4-091",
+          "tipo": "casa"
+        },
+        {
+          "id": 94,
+          "terreno": 93,
+          "codigo": "C4-090",
+          "tipo": "departamento"
+        },
+        {
+          "id": 93,
+          "terreno": 92,
+          "codigo": "C4-089",
+          "tipo": "casa"
+        },
+        {
+          "id": 92,
+          "terreno": 91,
+          "codigo": "C4-088",
+          "tipo": "departamento"
+        }
+      ]
+    }
+  },
+  {
+    "name": "116 · accesos: segunda página",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/?page=2&ordering=id",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 100,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/?ordering=id&page=3",
+      "previous": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/?ordering=id",
+      "results": [
+        {
+          "id": 11,
+          "terreno": 10,
+          "vivienda": 11,
+          "nombre": "Puerta demo C4 007",
+          "activo": true
+        },
+        {
+          "id": 12,
+          "terreno": 11,
+          "vivienda": 12,
+          "nombre": "Puerta demo C4 008",
+          "activo": true
+        },
+        {
+          "id": 13,
+          "terreno": 12,
+          "vivienda": 13,
+          "nombre": "Puerta demo C4 009",
+          "activo": true
+        },
+        {
+          "id": 14,
+          "terreno": 13,
+          "vivienda": 14,
+          "nombre": "Puerta demo C4 010",
+          "activo": true
+        },
+        {
+          "id": 15,
+          "terreno": 14,
+          "vivienda": 15,
+          "nombre": "Puerta demo C4 011",
+          "activo": true
+        },
+        {
+          "id": 16,
+          "terreno": 15,
+          "vivienda": 16,
+          "nombre": "Puerta demo C4 012",
+          "activo": true
+        },
+        {
+          "id": 17,
+          "terreno": 16,
+          "vivienda": 17,
+          "nombre": "Puerta demo C4 013",
+          "activo": true
+        },
+        {
+          "id": 18,
+          "terreno": 17,
+          "vivienda": 18,
+          "nombre": "Puerta demo C4 014",
+          "activo": true
+        },
+        {
+          "id": 19,
+          "terreno": 18,
+          "vivienda": 19,
+          "nombre": "Puerta demo C4 015",
+          "activo": true
+        },
+        {
+          "id": 20,
+          "terreno": 19,
+          "vivienda": 20,
+          "nombre": "Puerta demo C4 016",
+          "activo": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "117 · accesos: orden descendente",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/?ordering=-id",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 100,
+      "next": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/?ordering=-id&page=2",
+      "previous": null,
+      "results": [
+        {
+          "id": 100,
+          "terreno": 99,
+          "vivienda": 100,
+          "nombre": "Puerta demo C4 096",
+          "activo": true
+        },
+        {
+          "id": 99,
+          "terreno": 98,
+          "vivienda": 99,
+          "nombre": "Puerta demo C4 095",
+          "activo": true
+        },
+        {
+          "id": 98,
+          "terreno": 97,
+          "vivienda": 98,
+          "nombre": "Puerta demo C4 094",
+          "activo": true
+        },
+        {
+          "id": 97,
+          "terreno": 96,
+          "vivienda": 97,
+          "nombre": "Puerta demo C4 093",
+          "activo": true
+        },
+        {
+          "id": 96,
+          "terreno": 95,
+          "vivienda": 96,
+          "nombre": "Puerta demo C4 092",
+          "activo": true
+        },
+        {
+          "id": 95,
+          "terreno": 94,
+          "vivienda": 95,
+          "nombre": "Puerta demo C4 091",
+          "activo": true
+        },
+        {
+          "id": 94,
+          "terreno": 93,
+          "vivienda": 94,
+          "nombre": "Puerta demo C4 090",
+          "activo": true
+        },
+        {
+          "id": 93,
+          "terreno": 92,
+          "vivienda": 93,
+          "nombre": "Puerta demo C4 089",
+          "activo": true
+        },
+        {
+          "id": 92,
+          "terreno": 91,
+          "vivienda": 92,
+          "nombre": "Puerta demo C4 088",
+          "activo": true
+        },
+        {
+          "id": 91,
+          "terreno": 90,
+          "vivienda": 91,
+          "nombre": "Puerta demo C4 087",
+          "activo": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "118 · UID autorizado con lector",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/uid/",
+    "request": {
+      "acceso": "1",
+      "uid": "DEMO-ELENA-001"
+    },
+    "status": 201,
+    "response": {
+      "id": 27,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:42.776091-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "uid",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "119 · UID bloqueado",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/uid/",
+    "request": {
+      "acceso": "1",
+      "uid": "DEMO-BLOQUEADA-001"
+    },
+    "status": 201,
+    "response": {
+      "id": 28,
+      "persona": 4,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:43.330543-03:00",
+      "resultado": "denegado",
+      "motivo": "credencial_bloqueada",
+      "medio": "uid",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "120 · UID desconocido sin persona",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/uid/",
+    "request": {
+      "acceso": "1",
+      "uid": "UID-DESCONOCIDO"
+    },
+    "status": 201,
+    "response": {
+      "id": 29,
+      "persona": null,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:43.858043-03:00",
+      "resultado": "denegado",
+      "motivo": "uid_desconocido",
+      "medio": "uid",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "121 · JWT residente no suplanta lector",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/uid/",
+    "request": {
+      "acceso": "1",
+      "uid": "DEMO-ELENA-001"
+    },
+    "status": 401,
+    "response": {
+      "detail": "Se requiere credencial de lector."
+    }
+  },
+  {
+    "name": "122 · Móvil permitido",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/movil/",
+    "request": {
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 30,
+      "persona": 6,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:43.885234-03:00",
+      "resultado": "permitido",
+      "motivo": "autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "123 · Móvil denegado",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/movil/",
+    "request": {
+      "acceso": "2"
+    },
+    "status": 201,
+    "response": {
+      "id": 31,
+      "persona": 6,
+      "acceso": 2,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:43.903638-03:00",
+      "resultado": "denegado",
+      "motivo": "sin_autorizacion_activa",
+      "medio": "movil",
+      "invitacion": null,
+      "solicitante": null,
+      "nombre_invitado": ""
+    }
+  },
+  {
+    "name": "124 · Preparar duración de 30 minutos",
+    "method": "PATCH",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/1/duracion-invitaciones/",
+    "request": {
+      "duracion_minutos": 30
+    },
+    "status": 200,
+    "response": {
+      "id": 1,
+      "nombre": "Demo Norte",
+      "direccion": "Calle Ficticia 100",
+      "administrador": 2,
+      "duracion_invitacion_minutos": 30
+    }
+  },
+  {
+    "name": "125 · Crear invitación de 30 minutos",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/",
+    "request": {
+      "nombre_invitado": "Amiga demo 1796906736376798000",
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 2,
+      "nombre_invitado": "Amiga demo 1796906736376798000",
+      "acceso": 1,
+      "terreno": 1,
+      "solicitante": 4,
+      "emitida_en": "2026-12-10T09:45:43.959533-03:00",
+      "duracion_minutos": 30,
+      "vence_en": "2026-12-10T10:15:43.959533-03:00",
+      "estado": "vigente",
+      "codigo_qr": "[OCULTO]",
+      "link_qr": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/2/qr/"
+    }
+  },
+  {
+    "name": "126 · Obtener imagen QR protegida",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/2/qr/",
+    "request": null,
+    "status": 200,
+    "response": "[Imagen SVG protegida]"
+  },
+  {
+    "name": "127 · Imagen QR ajena rechazada",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/2/qr/",
+    "request": null,
+    "status": 403,
+    "response": {
+      "detail": "Invitación fuera de su ámbito."
+    }
+  },
+  {
+    "name": "128 · Cambiar duración predeterminada",
+    "method": "PATCH",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/1/duracion-invitaciones/",
+    "request": {
+      "duracion_minutos": 60
+    },
+    "status": 200,
+    "response": {
+      "id": 1,
+      "nombre": "Demo Norte",
+      "direccion": "Calle Ficticia 100",
+      "administrador": 2,
+      "duracion_invitacion_minutos": 60
+    }
+  },
+  {
+    "name": "129 · Nueva invitación aplica 60 minutos",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/",
+    "request": {
+      "nombre_invitado": "Otra amiga demo 1796906736376798000",
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "id": 3,
+      "nombre_invitado": "Otra amiga demo 1796906736376798000",
+      "acceso": 1,
+      "terreno": 1,
+      "solicitante": 4,
+      "emitida_en": "2026-12-10T09:45:44.054748-03:00",
+      "duracion_minutos": 60,
+      "vence_en": "2026-12-10T10:45:44.054748-03:00",
+      "estado": "vigente",
+      "codigo_qr": "[OCULTO]",
+      "link_qr": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/3/qr/"
+    }
+  },
+  {
+    "name": "130 · Invitación anterior conserva 30 minutos",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/2/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 2,
+      "nombre_invitado": "Amiga demo 1796906736376798000",
+      "acceso": 1,
+      "terreno": 1,
+      "solicitante": 4,
+      "emitida_en": "2026-12-10T09:45:43.959533-03:00",
+      "duracion_minutos": 30,
+      "vence_en": "2026-12-10T10:15:43.959533-03:00",
+      "estado": "vigente",
+      "codigo_qr": "[OCULTO]",
+      "link_qr": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/2/qr/"
+    }
+  },
+  {
+    "name": "131 · Solicitante no impone duración",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/2/ajustar-duracion/",
+    "request": {
+      "duracion_minutos": 90
+    },
+    "status": 403,
+    "response": {
+      "detail": "Solo el administrador del terreno ajusta la duración."
+    }
+  },
+  {
+    "name": "132 · Administrador ajusta a 90 minutos",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/2/ajustar-duracion/",
+    "request": {
+      "duracion_minutos": 90
+    },
+    "status": 200,
+    "response": {
+      "id": 2,
+      "nombre_invitado": "Amiga demo 1796906736376798000",
+      "acceso": 1,
+      "terreno": 1,
+      "solicitante": 4,
+      "emitida_en": "2026-12-10T09:45:43.959533-03:00",
+      "duracion_minutos": 90,
+      "vence_en": "2026-12-10T11:15:43.959533-03:00",
+      "estado": "vigente",
+      "codigo_qr": "[OCULTO]",
+      "link_qr": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/2/qr/"
+    }
+  },
+  {
+    "name": "133 · Duración inválida",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/2/ajustar-duracion/",
+    "request": {
+      "duracion_minutos": 0
+    },
+    "status": 400,
+    "response": {
+      "duracion_minutos": [
+        "Asegúrese de que este valor es mayor o igual a 1."
+      ]
+    }
+  },
+  {
+    "name": "134 · QR puerta incorrecta no consume",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+    "request": {
+      "codigo_qr": "[OCULTO]",
+      "acceso": "2"
+    },
+    "status": 201,
+    "response": {
+      "intento_id": 32,
+      "resultado": "denegado",
+      "motivo": "acceso_incorrecto"
+    }
+  },
+  {
+    "name": "135 · QR permitido público",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+    "request": {
+      "codigo_qr": "[OCULTO]",
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "intento_id": 33,
+      "resultado": "permitido",
+      "motivo": "invitacion_vigente",
+      "persona": {
+        "nombre": "Amiga demo 1796906736376798000",
+        "tipo": "invitado"
+      },
+      "acceso": {
+        "id": 1,
+        "nombre": "Portón Demo Norte"
+      },
+      "invitacion_estado": "utilizada"
+    }
+  },
+  {
+    "name": "136 · Segundo canje QR denegado",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+    "request": {
+      "codigo_qr": "[OCULTO]",
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "intento_id": 34,
+      "resultado": "denegado",
+      "motivo": "invitacion_utilizada"
+    }
+  },
+  {
+    "name": "137 · No se reactiva QR utilizado",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/2/ajustar-duracion/",
+    "request": {
+      "duracion_minutos": 100
+    },
+    "status": 409,
+    "response": {
+      "detail": "Solo se ajustan invitaciones vigentes."
+    }
+  },
+  {
+    "name": "138 · Revocar invitación propia",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/3/revocar/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 3,
+      "nombre_invitado": "Otra amiga demo 1796906736376798000",
+      "acceso": 1,
+      "terreno": 1,
+      "solicitante": 4,
+      "emitida_en": "2026-12-10T09:45:44.054748-03:00",
+      "duracion_minutos": 60,
+      "vence_en": "2026-12-10T10:45:44.054748-03:00",
+      "estado": "revocada",
+      "codigo_qr": "[OCULTO]",
+      "link_qr": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/3/qr/"
+    }
+  },
+  {
+    "name": "139 · QR revocado denegado",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+    "request": {
+      "codigo_qr": "[OCULTO]",
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "intento_id": 35,
+      "resultado": "denegado",
+      "motivo": "invitacion_revocada"
+    }
+  },
+  {
+    "name": "140 · QR vencido denegado",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+    "request": {
+      "codigo_qr": "[OCULTO]",
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "intento_id": 36,
+      "resultado": "denegado",
+      "motivo": "invitacion_vencida"
+    }
+  },
+  {
+    "name": "141 · QR desconocido denegado",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/accesos/invitacion/",
+    "request": {
+      "codigo_qr": "[OCULTO]",
+      "acceso": "1"
+    },
+    "status": 201,
+    "response": {
+      "intento_id": 37,
+      "resultado": "denegado",
+      "motivo": "codigo_desconocido"
+    }
+  },
+  {
+    "name": "142 · Residente no invita",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/invitaciones/",
+    "request": {
+      "nombre_invitado": "Amigo sin autoridad",
+      "acceso": "1"
+    },
+    "status": 403,
+    "response": {
+      "detail": "No puede autorizar invitaciones para este acceso."
+    }
+  },
+  {
+    "name": "143 · Historial de QR persistido para solicitante",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/intentos-acceso/33/",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 33,
+      "persona": null,
+      "acceso": 1,
+      "terreno": 1,
+      "fecha": "2026-12-10T09:45:44.200370-03:00",
+      "resultado": "permitido",
+      "motivo": "invitacion_vigente",
+      "medio": "qr",
+      "invitacion": 2,
+      "solicitante": 4,
+      "nombre_invitado": "Amiga demo 1796906736376798000"
+    }
+  },
+  {
+    "name": "144 · Auditoría de duración",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/cambios-duracion/?ordering=-fecha",
+    "request": null,
+    "status": 200,
+    "response": {
+      "count": 3,
+      "next": null,
+      "previous": null,
+      "results": [
+        {
+          "id": 3,
+          "terreno": 1,
+          "invitacion": 2,
+          "actor": 2,
+          "anterior": 30,
+          "nuevo": 90,
+          "fecha": "2026-12-10T09:45:44.120222-03:00"
+        },
+        {
+          "id": 2,
+          "terreno": 1,
+          "invitacion": null,
+          "actor": 2,
+          "anterior": 30,
+          "nuevo": 60,
+          "fecha": "2026-12-10T09:45:44.028633-03:00"
+        },
+        {
+          "id": 1,
+          "terreno": 1,
+          "invitacion": null,
+          "actor": 2,
+          "anterior": 30,
+          "nuevo": 30,
+          "fecha": "2026-12-10T09:45:43.932332-03:00"
+        }
+      ]
+    }
+  },
+  {
+    "name": "145 · Restaurar duración predeterminada 30",
+    "method": "PATCH",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/terrenos/1/duracion-invitaciones/",
+    "request": {
+      "duracion_minutos": 30
+    },
+    "status": 200,
+    "response": {
+      "id": 1,
+      "nombre": "Demo Norte",
+      "direccion": "Calle Ficticia 100",
+      "administrador": 2,
+      "duracion_invitacion_minutos": 30
+    }
+  },
+  {
+    "name": "146 · Nombres menores de tres caracteres",
+    "method": "POST",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/personas/",
+    "request": {
+      "identificador": "INVALID-1796906736376798000",
+      "nombre": "AB"
+    },
+    "status": 400,
+    "response": {
+      "nombre": [
+        "Asegúrese de que este campo tenga al menos 3 caracteres."
+      ]
+    }
+  },
+  {
+    "name": "147 · Ruta inexistente JSON",
+    "method": "GET",
+    "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/ruta-inexistente-final/",
+    "request": null,
+    "status": 404,
+    "response": {
+      "detail": "Ruta no encontrada."
+    }
+  }
+]
