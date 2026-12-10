@@ -95,4 +95,6 @@ El despliegue está en `deploy/aws_lab.py`; sin `--execute` solo muestra el plan
 
 Repositorio privado: https://github.com/Bogotor/smartconnect-ti3041
 
+Revisión final: https://github.com/Bogotor/smartconnect-ti3041/pull/3. La copia de Developer usa `revision/evaluacion-final`; la rama remota es `feat/evaluacion-final`. La PR sigue abierta para la revisión de Harold antes de integrar en main.
+
 Se utilizan ramas y pull requests reales. La incorporación inicial y la implementación final se realizaron con asistencia de Codex bajo autorización de Claudio; no se atribuyen commits o aprobaciones a Harold. Hvsh-bit fue invitado el 10 de diciembre de 2026; debe aceptar y realizar su revisión. El docente todavía no ha sido invitado por instrucción del usuario. Cada integrante debe entregar el hash revisado y preparar su defensa. Obtén el hash real con `git rev-parse HEAD`.
