@@ -38,18 +38,48 @@ def table(rows,widths=None):
  t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#d9e8ed')),('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),.3,colors.HexColor('#c5d0d6')),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),5)]));story.append(t);story.append(Spacer(1,10))
 def footer(c,d):
  c.setFont(font,8);c.setFillColor(colors.HexColor('#51646c'));c.drawString(48,27,'SmartConnect | TI3041 | Integración final');c.drawRightString(547,27,str(d.page))
-def diagram(nodes,edges,title):
- d=Drawing(W,545);d.add(String(12,527,title,fontName=bold,fontSize=12,fillColor=colors.HexColor('#123746')))
+def diagram(nodes,edges,title,*,flow=False):
+ """Flechas para flujo; multiplicidad junto a cada entidad para relaciones ER."""
+ import math
+ d=Drawing(W,545)
+ ink=colors.HexColor('#315e70')
+ d.add(String(12,527,title,fontName=bold,fontSize=12,fillColor=colors.HexColor('#123746')))
+ labels=[]
  for a,b,label in edges:
-  x,y=nodes[a];u,v=nodes[b];dy=v-y;dx=u-x
-  # Intersección con cajas 112x42.
-  factor=max(abs(dx)/56,abs(dy)/21);sx=x+dx/factor;sy=y+dy/factor;ex=u-dx/factor;ey=v-dy/factor
-  d.add(Line(sx,sy,ex,ey,strokeColor=colors.HexColor('#637c87'),strokeWidth=1))
-  mx=(sx+ex)/2;my=(sy+ey)/2
-  d.add(Rect(mx-34,my-1,68,13,fillColor=colors.white,strokeColor=None));d.add(String(mx,my+3,label,textAnchor='middle',fontName=font,fontSize=7.2))
+  x,y=nodes[a];u,v=nodes[b];dx=u-x;dy=v-y
+  length=math.hypot(dx,dy);ux=dx/length;uy=dy/length
+  # Recortar la conexión exactamente en el borde de cada caja 112x42.
+  factor=max(abs(dx)/56,abs(dy)/21)
+  sx=x+dx/factor;sy=y+dy/factor;ex=u-dx/factor;ey=v-dy/factor
+  d.add(Line(sx,sy,ex,ey,strokeColor=ink,strokeWidth=1.3))
+  if flow:
+   # La punta señala la caja de destino; el texto queda fuera de la línea.
+   tipx=ex-ux*1.5;tipy=ey-uy*1.5
+   bx=tipx-ux*8;by=tipy-uy*8
+   d.add(Polygon([tipx,tipy,bx-uy*3.5,by+ux*3.5,bx+uy*3.5,by-ux*3.5],fillColor=ink,strokeColor=ink))
+   mx=(sx+ex)/2;my=(sy+ey)/2
+   if abs(dx)>=abs(dy):labels.append((mx,my+11,label))
+   else:labels.append((mx+13,my+2,label,'start'))
+  else:
+   near_a,near_b=[c.strip() for c in label.split('/')]
+   # Un rótulo por extremo, sin borrar ningún tramo de la conexión.
+   offset=min(25,math.hypot(ex-sx,ey-sy)*0.22)
+   for px,py,tx,ty,value in [(sx,sy,ux,uy,near_a),(ex,ey,-ux,-uy,near_b)]:
+    lx=px+tx*offset;ly=py+ty*offset
+    if abs(dx)<1:lx+=15
+    else:ly+=10
+    labels.append((lx,ly,value))
  for name,(x,y) in nodes.items():
-  d.add(Rect(x-56,y-21,112,42,rx=5,fillColor=colors.HexColor('#edf4f6'),strokeColor=colors.HexColor('#2f6275')));d.add(String(x,y+1,name,textAnchor='middle',fontName=bold,fontSize=9))
- d.add(String(12,14,'1 = uno; 0..N = cero o muchos. Las FK completas se detallan en el modelo físico.',fontName=font,fontSize=8))
+  d.add(Rect(x-56,y-21,112,42,rx=5,fillColor=colors.HexColor('#edf4f6'),strokeColor=ink))
+  d.add(String(x,y+1,name,textAnchor='middle',fontName=bold,fontSize=9))
+ for item in labels:
+  lx,ly,value,*anchor=item
+  d.add(String(lx,ly,value,textAnchor=anchor[0] if anchor else 'middle',fontName=font,fontSize=8.5,fillColor=ink))
+ if flow:
+  d.add(String(12,30,'Las flechas indican la dirección de la solicitud entre las capas.',fontName=font,fontSize=8))
+ else:
+  d.add(String(12,30,'1 = exactamente uno; 0..1 = ninguno o uno; 0..N = cero o muchos.',fontName=font,fontSize=8))
+  d.add(String(12,16,'Cada extremo indica la cantidad posible de esa entidad en la relación.',fontName=font,fontSize=8))
  return d
 
 def markdown(text):
@@ -80,10 +110,10 @@ def markdown(text):
 aws=json.loads((DATA/'aws-publico.json').read_text());attempts=json.loads((DATA/'intentos-aws-persistidos.json').read_text());models=json.loads((DATA/'modelo-fisico.json').read_text());ev=json.loads((DATA/'evidencia-aws.json').read_text());con=json.loads((DATA/'concurrencia-aws.json').read_text())
 add('1. Portada e identificación','Heading1');story.append(Spacer(1,65));add('SmartConnect','Title');add('Informe técnico - Evaluación Sumativa IV','Heading2');add('Programación Back End | TI3041 | Unidad 3');story.append(Spacer(1,30));table([['Identificación','Entrega'],['Institución / sede','INACAP / La Serena'],['Sección','TI3041'],['Docente','Javier Ahumada'],['Integrantes','Claudio Tomás Romo Pizarro\nHarold Concha'],['Fecha de entrega','15 de diciembre de 2026'],['Evidencia técnica','Verificaciones del 10 de diciembre de 2026']],[150,349]);add('Implementación académica con asistencia de Codex. Los resultados HTTP incluidos fueron ejecutados contra AWS. La revisión de Harold y la demostración en Apidog permanecen pendientes; no se presentan como realizadas.');add('Repositorio privado: https://github.com/Bogotor/smartconnect-ti3041','SmallSC')
 head('2. Contexto, problema y objetivo');add('SmartConnect resuelve la administración de residentes, trabajadores y accesos en conjuntos residenciales. Una misma persona puede participar en varias viviendas o terrenos con permisos diferentes. El sistema identifica quién solicita el ingreso, comprueba su autorización para esa puerta y conserva un historial de la decisión.');add('Objetivo: entregar una API RESTful reproducible con cuatro maestros, asignación autorizada, JWT y tres medios de ingreso: UID, móvil e invitación QR. El invitado no necesita cuenta. El propietario administrador puede invitar dentro de su ámbito, mientras el administrador de terreno controla la infraestructura y la duración.');add('Se simulan lector, proximidad móvil y apertura. Un resultado permitido no confirma movimiento de un portón ni ubicación real. No se exige ni se entrega hardware o aplicación móvil. El trabajador Fabián demuestra autorización sin vivienda.');table([['Fuente','Uso'],['SmartConnect_Problematica_TI3041.pdf','Dominio, personas, terrenos, viviendas y accesos'],['U3 Clases 1-3','Primer GET, cuatro CRUD, asignación, JWT y permisos'],['U3 Clase 4','Semillas, intentos e historial con persistencia'],['EVA Sumativa 4 Back End.pdf','Integración final, UID/QR, AWS, documentación y defensa']],[200,299])
-head('3. Arquitectura y organización');add('config contiene configuración y rutas; core contiene modelos, serializers, políticas, servicios y vistas. Las migraciones versionan el esquema. scripts y apidog reproducen pruebas; deploy prepara el laboratorio AWS.');table([['Capa','Responsabilidad'],['URLs → ViewSet/APIView','Seleccionar operación; autenticar JWT o lector; comprobar acción'],['Serializer → políticas','Validar campos y relaciones; limitar terreno/vivienda/persona'],['Servicios → transacción','Decidir ingreso; serializar canje; persistir estado e intento'],['Modelos → SQLite en EBS','Unicidad, FK, integridad y persistencia'],['Respuesta JSON','201 permitido/denegado o error de solicitud 400/401/403/404/409']],[175,324]);add('Recorrido QR: la ruta pública valida código y acceso; el servicio verifica firma y nonce, inicia transacción y bloquea por escritura la invitación. Comprueba puerta, estado, vencimiento y autoridad actual; consume y crea Intento conjuntamente. Solo entonces devuelve 201. Si guardar falla, la transacción revierte el consumo.');story.append(diagram({'Rutas':(90,460),'Vistas':(250,460),'Serializers':(410,460),'Políticas':(410,320),'Servicios':(250,320),'Modelos/BD':(90,320)},[('Rutas','Vistas','despacha'),('Vistas','Serializers','valida'),('Serializers','Políticas','ámbito'),('Políticas','Servicios','autoriza'),('Servicios','Modelos/BD','transacción')],'Flujo de una solicitud'))
-head('4. Modelo de base de datos');add('DER v3. Las cardinalidades y claves derivan de los modelos implementados. El archivo docs/final/DER.mmd permite visualizar el DER completo en Mermaid; docs/DER.md documenta 25 supuestos y decisiones. Las siguientes vistas separan el dominio para mantener legibilidad.');story.append(diagram({'Cuenta':(250,460),'Persona':(250,350),'Terreno':(90,240),'Trabajo':(410,240),'Vivienda':(90,100),'Participación':(410,100)},[('Cuenta','Persona','0..1 / 0..1'),('Persona','Terreno','1 / 0..N'),('Terreno','Vivienda','1 / 0..N'),('Persona','Trabajo','1 / 0..N'),('Terreno','Trabajo','1 / 0..N'),('Persona','Participación','1 / 0..N'),('Vivienda','Participación','1 / 0..N')],'ER A - Roles por relaciones'))
+head('3. Arquitectura y organización');add('config contiene configuración y rutas; core contiene modelos, serializers, políticas, servicios y vistas. Las migraciones versionan el esquema. scripts y apidog reproducen pruebas; deploy prepara el laboratorio AWS.');table([['Capa','Responsabilidad'],['URLs → ViewSet/APIView','Seleccionar operación; autenticar JWT o lector; comprobar acción'],['Serializer → políticas','Validar campos y relaciones; limitar terreno/vivienda/persona'],['Servicios → transacción','Decidir ingreso; serializar canje; persistir estado e intento'],['Modelos → SQLite en EBS','Unicidad, FK, integridad y persistencia'],['Respuesta JSON','201 permitido/denegado o error de solicitud 400/401/403/404/409']],[175,324]);add('Recorrido QR: la ruta pública valida código y acceso; el servicio verifica firma y nonce, inicia transacción y bloquea por escritura la invitación. Comprueba puerta, estado, vencimiento y autoridad actual; consume y crea Intento conjuntamente. Solo entonces devuelve 201. Si guardar falla, la transacción revierte el consumo.');story.append(diagram({'Rutas':(90,460),'Vistas':(250,460),'Serializers':(410,460),'Políticas':(410,320),'Servicios':(250,320),'Modelos/BD':(90,320)},[('Rutas','Vistas','despacha'),('Vistas','Serializers','valida'),('Serializers','Políticas','ámbito'),('Políticas','Servicios','autoriza'),('Servicios','Modelos/BD','transacción')],'Flujo de una solicitud',flow=True))
+head('4. Modelo de base de datos');add('DER v3. Las cardinalidades y claves derivan de los modelos implementados. El archivo docs/final/DER.mmd permite visualizar el DER completo en Mermaid; docs/DER.md documenta 25 supuestos y decisiones. Las siguientes vistas separan el dominio para mantener legibilidad.');story.append(diagram({'Cuenta':(410,330),'Persona':(250,330),'Terreno':(90,330),'Trabajo':(250,170),'Vivienda':(90,460),'Participación':(250,460)},[('Cuenta','Persona','0..1 / 0..1'),('Persona','Terreno','1 / 0..N'),('Terreno','Vivienda','1 / 0..N'),('Persona','Trabajo','1 / 0..N'),('Terreno','Trabajo','1 / 0..N'),('Persona','Participación','1 / 0..N'),('Vivienda','Participación','1 / 0..N')],'ER A - Roles por relaciones'))
 story.append(PageBreak());add('4. Modelo de base de datos - accesos','Heading2');story.append(diagram({'Persona':(80,465),'PuntoAcceso':(420,465),'Credencial':(80,320),'Autorización':(250,385),'Dispositivo':(420,320),'Intento':(250,185),'Confirmación':(250,65)},[('Persona','Credencial','1 / 0..N'),('Persona','Autorización','1 / 0..N'),('PuntoAcceso','Autorización','1 / 0..N'),('PuntoAcceso','Dispositivo','1 / 0..N'),('PuntoAcceso','Intento','1 / 0..N'),('Persona','Intento','0..1 / 0..N'),('Credencial','Intento','0..1 / 0..N'),('Intento','Confirmación','1 / 0..N')],'ER B - Credenciales y eventos'));add('PuntoAcceso pertenece a un Terreno y opcionalmente a una Vivienda del mismo terreno. Intento conserva el Terreno original. Confirmacion queda preparada para eventos físicos futuros y no se expone como apertura real.')
-story.append(PageBreak());add('4. Modelo de base de datos - invitación','Heading2');story.append(diagram({'Persona':(80,465),'Terreno':(250,465),'PuntoAcceso':(420,465),'Invitación':(250,300),'Intento':(80,100),'CambioDuración':(420,100)},[('Persona','Invitación','1 / 0..N'),('Terreno','Invitación','1 / 0..N'),('PuntoAcceso','Invitación','1 / 0..N'),('Invitación','Intento','0..1 / 0..N'),('Invitación','CambioDuración','0..1 / 0..N'),('Terreno','CambioDuración','1 / 0..N')],'ER C - Invitaciones y auditoría'));add('Cuenta se relaciona también con Participacion.asignada_por, Invitacion.revocada_por y CambioDuracion.actor; son referencias anulables al eliminar una cuenta. Los vínculos del dominio usan PROTECT, evitando eliminar evidencia. La tabla física siguiente contiene todas las FK, incluidas las no dibujadas en estas vistas.')
+story.append(PageBreak());add('4. Modelo de base de datos - invitación','Heading2');story.append(diagram({'Persona':(250,460),'Terreno':(90,330),'PuntoAcceso':(410,330),'Invitación':(250,330),'Intento':(250,170),'CambioDuración':(90,170)},[('Persona','Invitación','1 / 0..N'),('Terreno','Invitación','1 / 0..N'),('PuntoAcceso','Invitación','1 / 0..N'),('Invitación','Intento','0..1 / 0..N'),('Invitación','CambioDuración','0..1 / 0..N'),('Terreno','CambioDuración','1 / 0..N')],'ER C - Invitaciones y auditoría'));add('Cuenta se relaciona también con Participacion.asignada_por, Invitacion.revocada_por y CambioDuracion.actor; son referencias anulables al eliminar una cuenta. Los vínculos del dominio usan PROTECT, evitando eliminar evidencia. La tabla física siguiente contiene todas las FK, incluidas las no dibujadas en estas vistas.')
 story.append(PageBreak());add('4. Modelo físico implementado','Heading2');add('Esquema SQLite de migraciones 0001-0003. PK/UK/FK indican clave primaria, unicidad y foránea. ? indica nulo permitido. Los validadores de mínimo tres caracteres y duración 1-1440 pertenecen a la aplicación. DDL completo sin datos: docs/final/esquema-sqlite.sql. Django aporta además auth_user, grupos/permisos, sesiones, admin log, content types, migraciones y caché. Cuenta corresponde a auth_user; Group representa Operador. No hay dispositivos con MAC.','SmallSC')
 for m in models:
  add(m['tabla'],'Heading3');rows=[['Columna','Tipo SQL','Claves / referencia']]

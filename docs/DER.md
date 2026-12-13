@@ -141,6 +141,12 @@ erDiagram
     User o|--o{ CambioDuracion : actor
 ```
 
+## Cómo leer las relaciones
+
+En los DER del informe, cada cardinalidad se coloca junto al extremo de la entidad correspondiente: `1` significa exactamente uno, `0..1` ninguno o uno y `0..N` cero o muchos. Por ejemplo, la relación Terreno-Vivienda tiene `1` junto a Terreno y `0..N` junto a Vivienda: cada vivienda pertenece a un terreno y cada terreno puede contener cero o muchas viviendas.
+
+Las relaciones ER son líneas sin dirección. El diagrama de arquitectura sí usa flechas para indicar el recorrido Rutas → Vistas → Serializers → Políticas → Servicios → Modelos/BD. Los rótulos están fuera de las líneas para mantener visibles las conexiones.
+
 ## Supuestos propuestos para validar con el docente
 
 1. Una cuenta identifica como máximo una persona; una persona puede existir sin cuenta. Los roles residen en relaciones del dominio, nunca en un rol global del JWT. Superusuario es solo soporte académico.
