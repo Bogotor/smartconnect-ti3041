@@ -8,7 +8,13 @@ def add(name, method, path, expected, body=None, token='support_access', capture
     headers = [{'key': 'Content-Type', 'value': 'application/json'}]
     if token:
         headers.append({'key': 'Authorization', 'value': auth_kind + ' {{' + token + '}}'})
-    req = {'method': method, 'header': headers, 'url': '{{base_url}}' + path,
+    # URL estructurada: Apidog descarta query si solo recibe una cadena.
+    route, _, query = path.partition('?')
+    url = {'raw': '{{base_url}}' + path, 'host': ['{{base_url}}'],
+           'path': route.strip('/').split('/'),
+           'query': [dict(zip(('key', 'value'), pair.split('=', 1)))
+                     for pair in query.split('&') if pair]}
+    req = {'method': method, 'header': headers, 'url': url,
            'description': f'Estado esperado: {expected}. Ejecutar en orden con entorno generado por seed_demo.'}
     if body is not None:
         req['body'] = {'mode': 'raw', 'raw': json.dumps(body, ensure_ascii=False), 'options': {'raw': {'language': 'json'}}}
@@ -224,7 +230,7 @@ add('Ruta inexistente JSON', 'GET', '/api/ruta-inexistente-final/', 404, token=N
 
 collection = {'info': {'name': 'SmartConnect TI3041 — Evaluación final: UID, móvil, QR y API',
     'schema': 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
-    'description': 'Datos ficticios. Ejecutar en orden. Conserva una vivienda con dos participantes e intentos de acceso reales por ejecución; los CRUD temporales se eliminan. No se ha ejecutado en la interfaz de Apidog.'},
+    'description': 'Datos ficticios. Ejecutar en orden. Conserva una vivienda con dos participantes e intentos de acceso reales por ejecución; los CRUD temporales se eliminan. URL estructurada para conservar filtros y paginación al importar en Apidog; aserciones explícitas por petición.'},
     'variable': [{'key': 'invalid_token', 'value': 'invalid'}], 'item': items}
 path = Path(__file__).resolve().parents[1] / 'apidog' / 'SmartConnect.postman_collection.json'
 path.write_text(json.dumps(collection, ensure_ascii=False, indent=2))

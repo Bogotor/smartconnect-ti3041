@@ -2,7 +2,7 @@
   "info": {
     "name": "SmartConnect TI3041 — Evaluación final: UID, móvil, QR y API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Datos ficticios. Ejecutar en orden. Conserva una vivienda con dos participantes e intentos de acceso reales por ejecución; los CRUD temporales se eliminan. No se ha ejecutado en la interfaz de Apidog."
+    "description": "Datos ficticios. Ejecutar en orden. Conserva una vivienda con dos participantes e intentos de acceso reales por ejecución; los CRUD temporales se eliminan. URL estructurada para conservar filtros y paginación al importar en Apidog; aserciones explícitas por petición."
   },
   "variable": [
     {
@@ -21,7 +21,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -77,7 +87,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/personas/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -112,7 +132,17 @@
             "value": "Bearer {{invalid_token}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -143,7 +173,18 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/refresh/",
+        "url": {
+          "raw": "{{base_url}}/api/token/refresh/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token",
+            "refresh"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -192,7 +233,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -241,7 +292,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -284,7 +345,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -319,7 +391,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -363,7 +446,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -407,7 +501,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -451,7 +556,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -495,7 +611,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 204. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -530,7 +657,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -565,7 +703,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -614,7 +762,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -657,7 +815,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -692,7 +861,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -736,7 +916,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -780,7 +971,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -824,7 +1026,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -868,7 +1081,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 204. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -903,7 +1127,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -938,7 +1173,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -987,7 +1232,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1030,7 +1285,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1065,7 +1331,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1109,7 +1386,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1153,7 +1441,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1197,7 +1496,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1241,7 +1551,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 204. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1276,7 +1597,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1311,7 +1643,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1360,7 +1702,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1403,7 +1755,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1438,7 +1801,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1482,7 +1856,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1526,7 +1911,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1570,7 +1966,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1614,7 +2021,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 204. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1649,7 +2067,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1684,7 +2113,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terreno_norte}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_norte}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_norte}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 409. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1719,7 +2159,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1763,7 +2213,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1812,7 +2272,19 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1852,7 +2324,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1903,7 +2385,17 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1946,7 +2438,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1990,7 +2494,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/participantes/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/participantes/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "participantes"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2036,7 +2552,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 409. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2080,7 +2608,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2124,7 +2664,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{vivienda_externa}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{vivienda_externa}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{vivienda_externa}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2168,7 +2720,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/participantes/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/participantes/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "participantes"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2207,7 +2771,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2258,7 +2832,19 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{vivienda_n1}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{vivienda_n1}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{vivienda_n1}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2298,7 +2884,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2349,7 +2945,18 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terreno_norte}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_norte}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_norte}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2393,7 +3000,18 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terreno_externo}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_externo}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_externo}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2433,7 +3051,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2464,7 +3092,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2508,7 +3146,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2570,7 +3218,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2626,7 +3284,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2675,7 +3343,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2726,7 +3404,17 @@
             "value": "Bearer {{worker_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2769,7 +3457,17 @@
             "value": "Bearer {{worker_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2831,7 +3529,17 @@
             "value": "Bearer {{worker_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2875,7 +3583,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_trabajador}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_trabajador}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_trabajador}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2910,7 +3629,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_residente}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_residente}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_residente}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2954,7 +3684,18 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_trabajador}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_trabajador}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_trabajador}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2985,7 +3726,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3036,7 +3787,17 @@
             "value": "Bearer {{external_manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3092,7 +3853,18 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_externo}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_externo}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_externo}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -3127,7 +3899,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3180,7 +3962,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3233,7 +4025,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3286,7 +4088,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3339,7 +4151,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3392,7 +4214,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3445,7 +4277,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3498,7 +4340,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3551,7 +4403,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3604,7 +4466,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3657,7 +4529,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3710,7 +4592,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3763,7 +4655,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3816,7 +4718,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3869,7 +4781,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3922,7 +4844,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3975,7 +4907,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4028,7 +4970,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4081,7 +5033,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4134,7 +5096,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4187,7 +5159,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4240,7 +5222,22 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_norte}}",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_norte}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "terreno",
+              "value": "{{terreno_norte}}"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4292,7 +5289,26 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_norte}}&page=2",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_norte}}&page=2",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "terreno",
+              "value": "{{terreno_norte}}"
+            },
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4346,7 +5362,26 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?resultado=denegado&terreno={{terreno_norte}}",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?resultado=denegado&terreno={{terreno_norte}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "resultado",
+              "value": "denegado"
+            },
+            {
+              "key": "terreno",
+              "value": "{{terreno_norte}}"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4390,7 +5425,38 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?persona={{persona_elena}}&acceso={{acceso_compartido}}&resultado=permitido&fecha_desde=2000-01-01&fecha_hasta=2100-01-01",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?persona={{persona_elena}}&acceso={{acceso_compartido}}&resultado=permitido&fecha_desde=2000-01-01&fecha_hasta=2100-01-01",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "persona",
+              "value": "{{persona_elena}}"
+            },
+            {
+              "key": "acceso",
+              "value": "{{acceso_compartido}}"
+            },
+            {
+              "key": "resultado",
+              "value": "permitido"
+            },
+            {
+              "key": "fecha_desde",
+              "value": "2000-01-01"
+            },
+            {
+              "key": "fecha_hasta",
+              "value": "2100-01-01"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4446,7 +5512,22 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?persona={{persona_fabian}}",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?persona={{persona_fabian}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "persona",
+              "value": "{{persona_fabian}}"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4490,7 +5571,22 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_externo}}",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_externo}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "terreno",
+              "value": "{{terreno_externo}}"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4534,7 +5630,26 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?fecha_desde=2026-12-04&fecha_hasta=2026-12-03",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?fecha_desde=2026-12-04&fecha_hasta=2026-12-03",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "fecha_desde",
+              "value": "2026-12-04"
+            },
+            {
+              "key": "fecha_hasta",
+              "value": "2026-12-03"
+            }
+          ]
+        },
         "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4569,7 +5684,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4616,7 +5741,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4660,7 +5795,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4704,7 +5849,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4748,7 +5903,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_denegado}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4792,7 +5958,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_denegado}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4827,7 +6004,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4870,7 +6057,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_denegado}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4910,7 +6108,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/info/",
+        "url": {
+          "raw": "{{base_url}}/api/info/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "info"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4954,7 +6162,26 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/?page=2&ordering=id",
+        "url": {
+          "raw": "{{base_url}}/api/personas/?page=2&ordering=id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "ordering",
+              "value": "id"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4989,7 +6216,22 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/?ordering=-id",
+        "url": {
+          "raw": "{{base_url}}/api/personas/?ordering=-id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": [
+            {
+              "key": "ordering",
+              "value": "-id"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -5024,7 +6266,26 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/?page=2&ordering=id",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/?page=2&ordering=id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "ordering",
+              "value": "id"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -5059,7 +6320,22 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/?ordering=-id",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/?ordering=-id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos"
+          ],
+          "query": [
+            {
+              "key": "ordering",
+              "value": "-id"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -5094,7 +6370,26 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/?page=2&ordering=id",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/?page=2&ordering=id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "ordering",
+              "value": "id"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -5129,7 +6424,22 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/?ordering=-id",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/?ordering=-id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": [
+            {
+              "key": "ordering",
+              "value": "-id"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -5164,7 +6474,26 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/?page=2&ordering=id",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/?page=2&ordering=id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "ordering",
+              "value": "id"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -5199,7 +6528,22 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/?ordering=-id",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/?ordering=-id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos"
+          ],
+          "query": [
+            {
+              "key": "ordering",
+              "value": "-id"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -5234,7 +6578,18 @@
             "value": "Device {{lector_credencial}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/uid/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/uid/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "uid"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5287,7 +6642,18 @@
             "value": "Device {{lector_credencial}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/uid/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/uid/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "uid"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5340,7 +6706,18 @@
             "value": "Device {{lector_credencial}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/uid/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/uid/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "uid"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5393,7 +6770,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/uid/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/uid/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "uid"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5437,7 +6825,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/movil/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/movil/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "movil"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5496,7 +6895,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/movil/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/movil/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "movil"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5555,7 +6965,19 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terreno_norte}}/duracion-invitaciones/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_norte}}/duracion-invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_norte}}",
+            "duracion-invitaciones"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5599,7 +7021,17 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/invitaciones/",
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5657,7 +7089,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/invitaciones/{{qr1_id}}/qr/",
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/qr/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "qr"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -5692,7 +7136,19 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/invitaciones/{{qr1_id}}/qr/",
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/qr/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "qr"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -5727,7 +7183,19 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terreno_norte}}/duracion-invitaciones/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_norte}}/duracion-invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_norte}}",
+            "duracion-invitaciones"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5771,7 +7239,17 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/invitaciones/",
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5829,7 +7307,18 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/invitaciones/{{qr1_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -5873,7 +7362,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "ajustar-duracion"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5917,7 +7418,19 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "ajustar-duracion"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -5970,7 +7483,19 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "ajustar-duracion"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -6010,7 +7535,18 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/accesos/invitacion/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -6064,7 +7600,18 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/accesos/invitacion/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -6116,7 +7663,18 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/accesos/invitacion/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -6174,7 +7732,19 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "ajustar-duracion"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 409. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -6218,7 +7788,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/invitaciones/{{qr2_id}}/revocar/",
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr2_id}}/revocar/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr2_id}}",
+            "revocar"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -6249,7 +7831,18 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/accesos/invitacion/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -6298,7 +7891,18 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/accesos/invitacion/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -6347,7 +7951,18 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/accesos/invitacion/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -6405,7 +8020,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/invitaciones/",
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -6449,7 +8074,18 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{qr_intento}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{qr_intento}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{qr_intento}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -6493,7 +8129,22 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/cambios-duracion/?ordering=-fecha",
+        "url": {
+          "raw": "{{base_url}}/api/cambios-duracion/?ordering=-fecha",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "cambios-duracion"
+          ],
+          "query": [
+            {
+              "key": "ordering",
+              "value": "-fecha"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -6528,7 +8179,19 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terreno_norte}}/duracion-invitaciones/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_norte}}/duracion-invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_norte}}",
+            "duracion-invitaciones"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -6572,7 +8235,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -6612,7 +8285,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/ruta-inexistente-final/",
+        "url": {
+          "raw": "{{base_url}}/api/ruta-inexistente-final/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "ruta-inexistente-final"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [

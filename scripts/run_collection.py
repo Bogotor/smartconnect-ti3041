@@ -32,8 +32,9 @@ def main():
 
     for item in collection['item']:
         spec = item['request']; expected = item['x-smartconnect']
+        url = spec['url']['raw'] if isinstance(spec['url'], dict) else spec['url']
         body = render(spec['body']['raw']).encode() if 'body' in spec else None
-        request = urllib.request.Request(render(spec['url']), data=body, method=spec['method'],
+        request = urllib.request.Request(render(url), data=body, method=spec['method'],
                                          headers={h['key']: render(h['value']) for h in spec['header']})
         try:
             with urllib.request.urlopen(request, timeout=15) as response:
@@ -79,7 +80,7 @@ def main():
                 assert data[check['field']] == variables[check['variable']], item['name']
             else:
                 raise AssertionError(f'Aserción desconocida: {kind}')
-        evidence.append({'name': item['name'], 'method': spec['method'], 'url': render(spec['url']), 'request': redact(json.loads(body)) if body else None, 'status': code, 'response': redact(data) if data is not None else '[Imagen SVG protegida]'})
+        evidence.append({'name': item['name'], 'method': spec['method'], 'url': render(url), 'request': redact(json.loads(body)) if body else None, 'status': code, 'response': redact(data) if data is not None else '[Imagen SVG protegida]'})
         print(f'{item["name"]}: HTTP {code} OK')
     if args.evidence:
         Path(args.evidence).write_text(json.dumps(evidence,ensure_ascii=False,indent=2))
