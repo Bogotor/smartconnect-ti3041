@@ -1,17 +1,26 @@
 # Colaboración y procedencia
 
-El proyecto comenzó en modalidad individual bajo la cuenta Bogotor. El 10 de diciembre de 2026 Claudio incorporó a Harold Concha a la entrega. Esto no modifica retroactivamente la autoría de los avances.
+El proyecto comenzó individualmente bajo Bogotor. Claudio incorporó a Harold Concha el 10/12/2026. La implementación y sus pruebas se prepararon con asistencia de Codex y commits bajo la identidad Git de Claudio; no se atribuyen esas tareas retroactivamente a Harold. La asistencia no sustituye la comprensión y defensa de los integrantes.
 
-La implementación fue preparada con asistencia de Codex y los cambios se registran con la identidad Git de Claudio. No se reconstruye un historial anterior ni se atribuyen aportes a Harold sin evidencia. La asistencia y las pruebas no sustituyen la comprensión ni la defensa de cada integrante.
+## Aportes verificables
 
-## Acceso y revisión
+| Persona | Evidencia real |
+|---|---|
+| Claudio Tomás Romo Pizarro / Bogotor | Responsable del proyecto, decisiones y autorizaciones; integración de API, QA, documentación y despliegue con asistencia de Codex. |
+| Harold Concha / Hvsh-bit | Invitación de escritura aceptada. Commit 2b8fa78a22f77e8c6538bd16c1003f2d02a7e177, del 14/12: renovación del README y docs/assets/smartconnect.svg. PR #4 integrada en main mediante 8b0895c. |
 
-El 10 de diciembre se envió la invitación de colaborador con permiso de escritura a Hvsh-bit, por autorización expresa de Claudio. GitHub devolvió la invitación 350740728. La aceptación y la revisión por Harold están pendientes de confirmación; una invitación no equivale a una aprobación de código.
+El 15/12 se integró main en la rama final, conservando el rediseño de Harold y actualizando sus referencias de Clase 4 al alcance final (UID/QR, ocho cuentas, paginación y 147 casos). Merge real 034f529. No se inventaron commits ni revisiones.
 
-Harold debe aceptar la invitación, revisar el pull request final, ejecutar el proyecto y dejar comentarios o aprobación propios. Si realiza cambios, debe usar una rama y sus commits reales. Cada integrante entrega la URL compartida y el hash exacto que revisó.
-
-El docente no está invitado todavía, siguiendo la instrucción del usuario. La demostración desde Apidog y la defensa en laboratorio deben realizarse y conservar sus evidencias reales. Los registros de los ejecutores HTTP no se presentan como capturas de Apidog.
+## Revisión que deben realizar
 
 Repositorio privado: https://github.com/Bogotor/smartconnect-ti3041
 
-Rama final: feat/evaluacion-final. Las PR anteriores conservan el avance acumulado. Los resultados de Actions y los diffs se consultan en GitHub; no se declara aprobado un resultado pendiente.
+PR final: https://github.com/Bogotor/smartconnect-ti3041/pull/3
+
+Rama remota: feat/evaluacion-final. Copia Developer: revision/evaluacion-final.
+
+La PR final queda abierta para que Harold revise el diff, ejecute el proyecto y deje su comentario o aprobación con su cuenta. Su contribución al README y la aceptación de la invitación no equivalen a aprobar la API final. Al cierre no constaba una revisión de Harold en la PR #3.
+
+Cada integrante debe entregar la URL y el hash exacto revisado (`git rev-parse HEAD`) y explicar su trabajo. La defensa y entrega al docente son actos pendientes de los estudiantes. El docente todavía no se invita por instrucción de Claudio.
+
+La ejecución de Apidog del 15/12 sí se realizó: 147 solicitudes y 231 aserciones correctas contra AWS. Su informe HTML y exportación reales están en docs/final/cierre-2026-12-15; no son capturas ni aprobaciones humanas fabricadas.

@@ -35,7 +35,7 @@ flowchart TD
     Registro --> Historial["Consultar historial dentro del ámbito autorizado"]
 ```
 
-La API obtiene la persona desde el JWT y consulta sus autorizaciones en cada solicitud. Un intento válido devuelve **HTTP 201** en ambos resultados. El campo `resultado` indica la decisión. El historial conserva el terreno del momento del intento, incluso si el punto se traslada después. [Flujo y decisiones de diseño](docs/DER.md)
+En el ingreso móvil, la API obtiene la persona desde el JWT y consulta sus autorizaciones en cada solicitud. El lector UID usa una credencial Device y el canje QR identifica la invitación. Un intento válido devuelve **HTTP 201** en ambos resultados. El campo `resultado` indica la decisión. El historial conserva el terreno del momento del intento, incluso si el punto se traslada después. [Flujo y decisiones de diseño](docs/DER.md)
 
 ## Inicio rápido
 
@@ -197,7 +197,8 @@ python scripts/check_seed.py
 | [Verificación de Clase 4](docs/VERIFICACION_CLASE4.md) | 32 pruebas automatizadas, dos recorridos de 108 peticiones HTTP y persistencia tras detener el servidor. |
 | [GitHub Actions](https://github.com/Bogotor/smartconnect-ti3041/actions/workflows/verificacion.yml) | Migraciones, pruebas, semilla, dos ejecuciones HTTP y verificación de persistencia. |
 | [Integración final](docs/ENTREGA_FINAL.md) | 47 pruebas automatizadas, 147 peticiones HTTP repetibles, UID/móvil/QR, concurrencia y AWS. |
-| [Guía de Apidog](apidog/README.md) | Importación y ejecución visual; evidencias identificadas según el ejecutor utilizado. |
+| [Cierre QA del 15/12](docs/final/cierre-2026-12-15/README.md) | Apidog real: 147 solicitudes y 231 aserciones sin fallos; exportación, HTTP local/AWS y persistencia tras reinicio. |
+| [Guion de defensa](docs/GUIA_DEFENSA.md) | Recorrido breve para presentar la rúbrica entre ambos integrantes. |
 | [Material de la unidad](docs/fuentes/) | Enunciado del proyecto y guías de clase en PDF y texto. |
 
 ## Estructura del proyecto

@@ -1,0 +1,1 @@
+Concurrencia HTTP real: dos canjes, un permitido, un denegado y dos registros persistidos. Sin códigos ni tokens en la evidencia.
