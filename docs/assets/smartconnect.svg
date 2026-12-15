@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">SmartConnect · TI3041</title>
+  <desc id="desc">API de accesos residenciales. Un nodo central conecta a una persona, una vivienda, una autorización y un registro de actividad.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#121D30"/>
+      <stop offset="1" stop-color="#0D1627"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#36E7B0" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#36E7B0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lines" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#32667A"/>
+      <stop offset=".6" stop-color="#53E6BA"/>
+      <stop offset="1" stop-color="#32667A"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#183A43"/>
+      <stop offset="1" stop-color="#142635"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" fill="none" stroke="#A5C2DB" stroke-opacity=".13"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect width="1200" height="320" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="320" fill="url(#background)"/>
+    <rect x="628" y="24" width="548" height="272" rx="18" fill="#0D1726" stroke="#344159"/>
+    <rect x="628" y="24" width="548" height="272" rx="18" fill="url(#grid)"/>
+    <ellipse cx="904" cy="160" rx="255" ry="147" fill="url(#glow)"/>
+
+    <g transform="translate(50 49)">
+      <rect width="32" height="32" rx="8" fill="#69F1CB"/>
+      <path d="M21.4 10h-7.1a3.3 3.3 0 0 0 0 6.6h3.4a3.3 3.3 0 0 1 0 6.6h-7.1" fill="none" stroke="#132D34" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="45" y="22" fill="#B6C4DA" font-family="system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="1.1">TI3041 / PROGRAMACIÓN BACK END</text>
+    </g>
+    <text x="48" y="172" fill="#F4F7FF" font-family="system-ui, sans-serif" font-size="72" font-weight="720" letter-spacing="-3">Smart<tspan fill="#69F1CB">Connect</tspan></text>
+    <text x="51" y="219" fill="#CDD8EA" font-family="system-ui, sans-serif" font-size="25">API de accesos residenciales</text>
+    <path d="M52 266h48" stroke="#69F1CB" stroke-width="2" stroke-linecap="round"/>
+    <path d="M111 266h443" stroke="#344159" stroke-width="1" stroke-linecap="round"/>
+
+    <g fill="none" stroke="url(#lines)" stroke-width="2">
+      <path d="M760 99h51a14 14 0 0 1 14 14v18h21"/>
+      <path d="M760 221h51a14 14 0 0 0 14-14v-18h21"/>
+      <path d="M1044 99h-51a14 14 0 0 0-14 14v18h-21"/>
+      <path d="M1044 221h-51a14 14 0 0 1-14-14v-18h-21"/>
+    </g>
+
+    <g fill="#17283B" stroke="#3B5D71">
+      <rect x="700" y="69" width="60" height="60" rx="14"/>
+      <rect x="700" y="191" width="60" height="60" rx="14"/>
+      <rect x="1044" y="69" width="60" height="60" rx="14"/>
+      <rect x="1044" y="191" width="60" height="60" rx="14"/>
+    </g>
+    <g fill="none" stroke="#A9D7DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="730" cy="94" r="5"/>
+      <path d="M720 109v-2a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v2"/>
+      <path d="m718 220 12-10 12 10m-21-2v14h18v-14m-12 14v-8h6v8"/>
+      <circle cx="1070" cy="97" r="6"/>
+      <path d="m1074 101 8 8 4-4m-8 0 4-4"/>
+      <path d="M1066 209h16v24h-16zm4 7h8m-8 5h8m-8 5h5"/>
+    </g>
+
+    <rect x="846" y="104" width="112" height="112" rx="26" fill="url(#core)" stroke="#69F1CB" stroke-width="2"/>
+    <rect x="854" y="112" width="96" height="96" rx="19" fill="none" stroke="#69F1CB" stroke-opacity=".25"/>
+    <g fill="none" stroke="#69F1CB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m902 133 22 9v16c0 13-8 23-22 29-14-6-22-16-22-29v-16z"/>
+      <path d="m892 159 7 7 13-14"/>
+    </g>
+    <g fill="#69F1CB">
+      <circle cx="788" cy="99" r="3.5"/>
+      <circle cx="815" cy="220.5" r="3.5"/>
+      <circle cx="1016" cy="99" r="3.5"/>
+      <circle cx="989" cy="220.5" r="3.5"/>
+    </g>
+  </g>
+</svg>
