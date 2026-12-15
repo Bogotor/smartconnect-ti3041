@@ -1,100 +1,222 @@
-# SmartConnect · TI3041
+<h1 align="center">
+  <img src="docs/assets/smartconnect.svg" alt="SmartConnect · API de accesos residenciales · TI3041" />
+</h1>
 
-API académica de Programación Back End, INACAP La Serena. Integrantes: Claudio Tomás Romo Pizarro y Harold Concha. Docente: Javier Ahumada. Entrega: 15 de diciembre de 2026.
+<p align="center">
+  <strong>Python 3.12–3.13</strong> · Django 5.2 · Django REST Framework 3.16 · SQLite · JWT
+</p>
 
-Gestiona cuatro maestros, asignaciones, permisos contextuales, JWT, accesos por UID/móvil/QR e historial. El lector, la proximidad y la apertura son simulados: `permitido` es una decisión de software y no acredita apertura física.
+<p align="center">
+  <a href="#inicio-rápido">Inicio rápido</a> ·
+  <a href="#demostración">Demostración</a> ·
+  <a href="#referencia-de-la-api">API</a> ·
+  <a href="#pruebas-y-evidencias">Pruebas</a> ·
+  <a href="#contribuidores">Contribuidores</a>
+</p>
 
-- [Informe técnico PDF](docs/Informe_Tecnico_SmartConnect.pdf)
-- [Entrega, rúbrica y guion de defensa](docs/ENTREGA_FINAL.md)
-- [Contrato completo de la API](docs/API_FINAL.md)
-- [DER y supuestos](docs/DER.md)
-- [Colaboración y revisión pendiente](docs/COLABORACION.md)
-- [Guía Apidog](apidog/README.md)
-- Los documentos de Clase 3 y Clase 4 conservan evidencias históricas; el contrato vigente es API_FINAL.
+SmartConnect es una API académica de **Programación Back End TI3041** para gestionar personas, terrenos, viviendas y puntos de acceso. Permite asignar participantes a una vivienda, decidir si una persona está autorizada en un punto y consultar el historial según los permisos de cada cuenta.
 
-## Ejecutar en Mac
+| Gestión residencial | Decisión de acceso | Historial |
+| --- | --- | --- |
+| Cuatro CRUD y asignación transaccional de personas a viviendas. | Identidad por JWT y autorización explícita para cada punto. | Intentos permitidos y denegados, filtros combinables y páginas de 10 registros. |
 
-Requiere Python 3.12 o 3.13. La copia de trabajo está en `~/Developer/inacap/smartconnect-ti3041`.
+La **Clase 3** cubre CRUD, asignaciones y JWT. La **Clase 4** incorpora datos de demostración, decisiones de acceso e historial. La integración final agrega UID, ingreso móvil simulado e invitaciones QR de un solo uso. La API registra la decisión; el lector físico, la geolocalización, la app móvil y la apertura real quedan como trabajo futuro. [Entrega final y rúbrica](docs/ENTREGA_FINAL.md) · [Informe técnico](docs/Informe_Tecnico_SmartConnect.pdf). [Rúbrica de Clase 3](docs/RUBRICA.md) · [Contrato y pauta de Clase 4](docs/CLASE4.md)
+
+## Cómo funciona
+
+```mermaid
+flowchart TD
+    Login["Iniciar sesión y obtener un JWT"] --> Intento["Enviar el ID del punto de acceso"]
+    Intento --> Decision{"¿Punto activo y autorización activa?"}
+    Decision -->|Sí| Permitido["Permitido"]
+    Decision -->|No| Denegado["Denegado"]
+    Permitido --> Registro["Guardar intento con persona, fecha, motivo y terreno"]
+    Denegado --> Registro
+    Registro --> Historial["Consultar historial dentro del ámbito autorizado"]
+```
+
+La API obtiene la persona desde el JWT y consulta sus autorizaciones en cada solicitud. Un intento válido devuelve **HTTP 201** en ambos resultados. El campo `resultado` indica la decisión. El historial conserva el terreno del momento del intento, incluso si el punto se traslada después. [Flujo y decisiones de diseño](docs/DER.md)
+
+## Inicio rápido
+
+Necesitas **Python 3.12 o 3.13** y acceso al repositorio privado. Si ya tienes el proyecto descargado, abre una terminal en su carpeta.
 
 ```bash
-cd ~/Developer/inacap/smartconnect-ti3041
+git clone https://github.com/Bogotor/smartconnect-ti3041.git
+cd smartconnect-ti3041
+```
+
+En macOS o Linux, crea un entorno virtual, aplica las migraciones y carga los datos ficticios. Si instalaste Python 3.13, usa `python3.13` en la primera línea.
+
+```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python manage.py migrate
-python manage.py createcachetable
-python manage.py collectstatic --noinput
 python manage.py seed_demo --environment apidog/demo.environment.json
 python manage.py runserver 127.0.0.1:8000
 ```
 
-Visita http://127.0.0.1:8000/api/info/ para ver la información pública y http://127.0.0.1:8000/admin/ para gestionar el dominio. Las otras rutas requieren autenticación; abrirlas sin JWT puede devolver 401. No hay una aplicación móvil ni un portal visual desarrollado para esta entrega.
+| Destino | Dirección |
+| --- | --- |
+| API JSON protegida por JWT | [127.0.0.1:8000/api/](http://127.0.0.1:8000/api/) |
+| Django Admin | [127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/) |
 
-Para volver a ejecutar: activa `.venv` e inicia `runserver`. Control+C detiene el servidor. `db.sqlite3` conserva los datos; no se incluye en Git ni en el ZIP. La semilla es repetible, no borra evidencia ni restablece contraseñas existentes. Para probar desde cero sin borrar tu trabajo: exporta `SMARTCONNECT_DB="$PWD/demo_nueva.sqlite3"` antes de migrar, sembrar y ejecutar en todas las terminales.
+En una base vacía, la semilla carga **100 personas, 100 terrenos, 100 viviendas y 100 puntos de acceso**, además de ocho cuentas vinculadas a esas personas. Volver a cargarla conserva los datos y contraseñas existentes. Los intentos se generan al llamar a la API.
 
-## Cuentas ficticias
+<details>
+<summary>Ver cuentas de demostración y roles</summary>
 
-La contraseña inicial común de desarrollo es `SmartConnect-demo-2026!`. En AWS se genera una contraseña diferente, fuera del repositorio.
+Contraseña inicial de las cuentas ficticias para uso local: `SmartConnect-demo-2026!`.
 
-| Cuenta | Contexto |
-|---|---|
-| soporte | Superusuario para preparar y gestionar el dominio |
-| ana | Administra Norte y Sur; arrienda en Externo sin administrarlo |
-| bruno | Administra Externo |
-| carla | Propietaria administradora de N-1/N-2; autorizada al portón Norte |
-| diego | Conviviente y trabajador de Norte |
-| elena | Arrendataria N-1; autorizada al portón, sin permiso a su puerta privada |
-| fabian | Trabajador autorizado al portón, sin vivienda |
-| operador | Consulta maestros del ámbito Norte; no administra |
+| Cuenta | Escenario |
+| --- | --- |
+| `soporte` | Superusuario para gestionar los catálogos y consultar todo el historial. |
+| `ana` | Administra Demo Norte y Demo Sur. Arrienda en Demo Externo. |
+| `bruno` | Administra Demo Externo y tiene autorización para su portón. |
+| `carla` | Propietaria administradora de N-1 y N-2. También es propietaria en S-1. |
+| `diego` | Conviviente en N-2 y trabajador de Demo Norte. Sirve para probar asignaciones. |
+| `elena` | Arrendataria de N-1. Tiene autorizado el portón de Norte. |
+| `fabian` | Trabajador de Norte sin vivienda. Tiene autorizado el portón compartido. |
+| `operador` | Consulta maestros del ámbito Norte, sin autoridad de administración. |
 
-Una BD vacía contiene 100 personas, terrenos, viviendas y puntos. Una BD con avances anteriores puede conservar más registros. No se insertan intentos ficticios: las peticiones generan los eventos.
+</details>
 
-## API y permisos
+SQLite guarda los datos en `db.sqlite3`. Para aislar una nueva demostración, ejecuta `export SMARTCONNECT_DB="$PWD/demo_nueva.sqlite3"` antes de migrar y usa el mismo valor en las terminales de la demo. La semilla genera `apidog/demo.environment.json` con los IDs de esa base. [Configuración local](config/settings.py) · [Dependencias exactas](requirements.txt)
 
-JWT: `POST /api/token/` con username/password; `POST /api/token/refresh/` con refresh. Access dura 15 minutos y refresh un día. En rutas protegidas envía `Authorization: Bearer <access>`. El QR público no requiere JWT. El lector usa `Authorization: Device <id>.<secreto>` y está vinculado a una puerta; no acepta un JWT de residente como sustituto.
+## Demostración
 
-Cuatro CRUD: `/api/personas/`, `/api/terrenos/`, `/api/viviendas/`, `/api/accesos/`, con detalle `{id}/`. Asignación: `POST /api/viviendas/{id}/asignar-persona/`. Los permisos se comprueban contra relaciones actuales de terreno y vivienda en la base de datos. `is_staff` no concede autoridad de negocio. Solo soporte escribe personas; el administrador gestiona su infraestructura y autorizaciones; el propietario administrador asigna participantes de sus viviendas e invita dentro de su autoridad. No se permite escalar el rol ni duplicar la participación.
-
-Ingresos: `POST /api/accesos/uid/`, `/api/accesos/movil/`, `/api/accesos/invitacion/`. Invitaciones: `/api/invitaciones/`, imagen protegida `{id}/qr/`, acciones `{id}/ajustar-duracion/` y `{id}/revocar/`. Duración inicial de 30 minutos; administrador del terreno puede cambiarla entre 1 y 1440. Cambiar el valor predeterminado afecta solo las nuevas invitaciones. El ajuste individual conserva emisión/código y queda auditado. No reactiva invitaciones vencidas, utilizadas o revocadas.
-
-El canje permitido consume el QR y guarda el intento en una transacción; dos solicitudes concurrentes producen un solo éxito. Una puerta incorrecta no consume. Los rechazos públicos no revelan datos personales. El historial guarda una huella del código, nunca el QR completo ni JWT. El endpoint público limita 60 solicitudes por minuto por dirección observada; detrás del proxy de esta demostración el límite es conservador y compartido.
-
-Todas las colecciones tienen diez filas por página, `page`, `ordering` y desempate estable por ID. Historial `/api/intentos-acceso/` admite filtros por persona, acceso, terreno, medio, invitacion, resultado y fechas. Consulta los atributos de ordenamiento por recurso en API_FINAL.
-
-Los intentos válidos permitidos y denegados responden 201. Los errores de entrada usan 400; autenticación 401; autoridad 403; inexistentes 404; conflictos de negocio 409. Historial inmutable. Un UID desconocido produce un intento denegado con persona nula.
-
-## Pruebas reproducibles
-
-Con el servidor activo, en otra terminal:
+Con el servidor activo, abre otra terminal en la raíz del proyecto. El siguiente recorrido inicia sesión como Elena, envía un intento al **Portón Demo Norte** y otro a la **Puerta N-1**, y consulta los intentos denegados de su cuenta.
 
 ```bash
 source .venv/bin/activate
-python manage.py check
-python manage.py makemigrations --check --dry-run
-python manage.py test core --verbosity 2
-python scripts/check_seed.py
-python scripts/run_collection.py --environment apidog/demo.environment.json
-python scripts/check_concurrency_http.py --environment apidog/demo.environment.json
+API=http://127.0.0.1:8000/api
+
+TOKEN=$(curl -fsS "$API/token/" \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"elena","password":"SmartConnect-demo-2026!"}' |
+  python -c 'import json, sys; print(json.load(sys.stdin)["access"])')
+
+for variable in acceso_compartido acceso_privado; do
+  ACCESO=$(python -c 'import json, sys
+with open("apidog/demo.environment.json") as archivo:
+    print(next(item["value"] for item in json.load(archivo)["values"]
+               if item["key"] == sys.argv[1]))' "$variable")
+
+  curl -fsS "$API/intentos-acceso/" \
+    -H "Authorization: Bearer $TOKEN" \
+    -H 'Content-Type: application/json' \
+    -d "{\"acceso\":$ACCESO}" \
+    -w '\nHTTP %{http_code}\n'
+done
+
+curl -fsS "$API/intentos-acceso/?resultado=denegado&page=1" \
+  -H "Authorization: Bearer $TOKEN" | python -m json.tool
 ```
 
-La colección contiene 147 peticiones. `run_collection.py` comprueba HTTP y aserciones equivalentes; no ejecuta el motor JavaScript ni demuestra que se haya usado Apidog. Las evidencias reales locales están en `docs/final/`: 47 pruebas automatizadas, 147 peticiones dos veces y dos canjes HTTP concurrentes. En AWS se verificaron 147 peticiones dos veces, concurrencia, persistencia y once consultas de detalle desde Mac; evidencia en la misma carpeta. GitHub Actions repite la verificación con DEBUG=False.
+| Punto | HTTP | Resultado en una base recién sembrada |
+| --- | --- | --- |
+| Portón Demo Norte | 201 | `permitido` · `autorizacion_activa` |
+| Puerta N-1 | 201 | `denegado` · `sin_autorizacion_activa` |
 
-Para Apidog importa `apidog/SmartConnect.postman_collection.json` y el entorno generado para tu BD, selecciona el entorno y ejecuta en orden. El entorno contiene contraseña, secreto del lector y un QR vencido de prueba: se ignora en Git. No lo publiques.
+Para recorrer los CRUD, asignaciones, JWT e historial, importa la [colección de 147 peticiones](apidog/SmartConnect.postman_collection.json) y el entorno generado. [Guía de Apidog](apidog/README.md)
 
-## AWS y configuración
+## Referencia de la API
 
-URL base: https://smibs2jfk7.execute-api.us-east-1.amazonaws.com
+Las rutas de gestión reciben `Authorization: Bearer <access>`. El lector UID usa `Authorization: Device <id>.<secreto>` y el canje público QR no requiere JWT. El token de acceso dura 15 minutos y el de renovación, un día.
 
-Infraestructura autorizada de AWS Academy: EC2 t3.micro, disco persistente cifrado de 8 GiB, S3 privado para código y API Gateway HTTP con URL HTTPS. Gunicorn y Nginx sirven Django con DEBUG=False; secretos externos en `/etc/smartconnect.env`. El origen exige una cabecera privada que añade API Gateway. No hay SSH público. SQLite persiste en `/var/lib/smartconnect/db.sqlite3`. PostgreSQL es opcional mediante DATABASE_URL.
+| Método | Ruta | Operación |
+| --- | --- | --- |
+| `POST` | `/api/token/` | Recibe `username` y `password`. Devuelve `access` y `refresh`. |
+| `POST` | `/api/token/refresh/` | Recibe `refresh` y emite otro token de acceso. |
+| `GET` · `POST` | `/api/personas/` · `/api/terrenos/` · `/api/viviendas/` · `/api/accesos/` | Lista registros visibles o crea un registro según el rol. |
+| `GET` · `PUT` · `PATCH` · `DELETE` | `/api/{recurso}/{id}/` | Consulta, reemplaza, modifica o elimina un registro de los cuatro recursos. |
+| `POST` | `/api/viviendas/{id}/asignar-persona/` | Recibe `persona` y `tipo`. Registra quién hizo la asignación y cuándo. |
+| `GET` | `/api/viviendas/{id}/participantes/` | Lista los participantes para quien administra la vivienda. |
+| `POST` | `/api/intentos-acceso/` | Recibe solo `acceso` y guarda la decisión calculada en el servidor. |
+| `GET` | `/api/intentos-acceso/` | Lista el historial visible con filtros y paginación. |
+| `GET` | `/api/intentos-acceso/{id}/` | Consulta un intento dentro del ámbito autorizado. |
+| `POST` | `/api/accesos/uid/` · `/api/accesos/movil/` · `/api/accesos/invitacion/` | Decide y registra ingresos UID, móvil simulado o QR. |
+| `GET` · `POST` | `/api/invitaciones/` | Lista invitaciones propias/visibles o emite una dentro de su autoridad. |
+| `GET` · `POST` | `/api/invitaciones/{id}/qr/` · `{id}/ajustar-duracion/` · `{id}/revocar/` | Imagen SVG protegida; ajuste auditado; revocación. |
 
-El despliegue está en `deploy/aws_lab.py`; sin `--execute` solo muestra el plan. No vuelvas a crear recursos para reiniciar: conserva `deploy/state.json`, que no se versiona. Al detener el laboratorio cambia la IP pública de EC2 y debe actualizarse el origen de API Gateway. La disponibilidad depende del Learner Lab y su saldo. No hay dominio propio, SLA ni validación de hardware.
+Consulta los cuerpos, métodos y permisos completos en [API_FINAL.md](docs/API_FINAL.md). La duración inicial es 30 minutos, configurable entre 1 y 1440. Ajustar una invitación vigente conserva su emisión y código; no reactiva una vencida, usada o revocada. El canje y el intento se guardan juntos; dos canjes concurrentes permiten solo uno. Una puerta incorrecta no consume el código. El historial conserva una huella, sin QR completo ni JWT.
 
-`.env.example` describe variables; Django no carga ese archivo automáticamente. En producción son obligatorios DJANGO_SECRET_KEY, DJANGO_DEBUG=0, hosts y secretos de semilla externos. No publiques archivos de entorno generados, bases de datos ni claves.
+<details>
+<summary>Ver ejemplos de alta y reglas de asignación</summary>
 
-## Git y entrega
+Sustituye los IDs por los de tu base.
 
-Repositorio privado: https://github.com/Bogotor/smartconnect-ti3041
+| Recurso | Cuerpo JSON de ejemplo |
+| --- | --- |
+| Persona | `{"identificador":"FICTICIO-100","nombre":"Persona Demo","email":"demo@example.invalid"}` |
+| Terreno | `{"nombre":"Terreno Demo","direccion":"Calle ficticia 1","administrador":2}` |
+| Vivienda | `{"terreno":1,"codigo":"A-20","tipo":"casa"}` |
+| Punto de acceso | `{"terreno":1,"vivienda":null,"nombre":"Portón compartido","activo":true}` |
+| Asignación | `{"persona":5,"tipo":"arrendatario"}` |
 
-Revisión final: https://github.com/Bogotor/smartconnect-ti3041/pull/3. La copia de Developer usa `revision/evaluacion-final`; la rama remota es `feat/evaluacion-final`. La PR sigue abierta para la revisión de Harold antes de integrar en main.
+Los tipos de asignación son `propietario_administrador`, `propietario`, `arrendatario` y `conviviente`. Cada pareja persona–vivienda admite un solo tipo. La persona debe estar en el ámbito visible de quien asigna. Un punto compartido usa `"vivienda":null`. Cuando se indica una vivienda, debe corresponder al terreno del punto.
 
-Se utilizan ramas y pull requests reales. La incorporación inicial y la implementación final se realizaron con asistencia de Codex bajo autorización de Claudio; no se atribuyen commits o aprobaciones a Harold. Hvsh-bit fue invitado el 10 de diciembre de 2026; debe aceptar y realizar su revisión. El docente todavía no ha sido invitado por instrucción del usuario. Cada integrante debe entregar el hash revisado y preparar su defensa. Obtén el hash real con `git rev-parse HEAD`.
+</details>
+
+### Permisos
+
+| Rol | Gestión | Historial visible |
+| --- | --- | --- |
+| Soporte | Gestiona los cuatro recursos, las asignaciones y los roles. | Todos los intentos. |
+| Administrador de terreno | Edita nombre y dirección de su terreno y gestiona sus viviendas, puntos y asignaciones. Puede conceder el rol de propietario administrador en su ámbito. | Intentos propios y de los terrenos que administra. |
+| Propietario administrador | Gestiona participantes de sus viviendas y puede asignar roles de propietario, arrendatario o conviviente. | Intentos propios. |
+| Residente o trabajador | Consulta su ficha, los terrenos y viviendas vinculados y los puntos autorizados. | Intentos propios. |
+
+Las autorizaciones se preparan por semilla o en Django Admin. Son explícitas por persona y punto, incluso para soporte. La API vuelve a consultar los permisos de la cuenta en cada solicitud. [Reglas de visibilidad y escritura](docs/DER.md)
+
+### Historial y respuestas
+
+El historial admite los filtros combinables `persona`, `acceso`, `terreno`, `resultado`, `fecha_desde` y `fecha_hasta` dentro del ámbito del usuario. Las fechas aceptan ISO 8601 o `YYYY-MM-DD`. Una fecha final sin hora abarca todo ese día en `America/Santiago`.
+
+Todas las colecciones responden con `count`, `next`, `previous` y `results`, con diez filas por página y `ordering` con desempate estable por ID. El historial usa fecha e ID descendentes por defecto y es de solo lectura. También admite `medio` e `invitacion`, siempre después de limitar el ámbito del usuario.
+
+- **200 / 201 / 204** corresponden a consulta o actualización, creación y borrado, respectivamente.
+- **400 / 401** corresponden a datos inválidos o a un JWT ausente, inválido o vencido.
+- **403 / 404** distinguen una operación sin permiso de un ID inexistente.
+- **409** indica una asignación duplicada o un borrado bloqueado por relaciones existentes.
+
+## Pruebas y evidencias
+
+```bash
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test core
+python scripts/check_seed.py
+```
+
+`check_seed.py` comprueba el volumen y la segunda carga sobre una base de demostración ya preparada. Para probar la colección por HTTP, ejecuta `python scripts/run_collection.py` con el servidor activo. Cada recorrido conserva una vivienda de negocio, dos participaciones y los intentos del recorrido final como evidencia.
+
+| Evidencia | Cobertura |
+| --- | --- |
+| [Verificación de Clase 4](docs/VERIFICACION_CLASE4.md) | 32 pruebas automatizadas, dos recorridos de 108 peticiones HTTP y persistencia tras detener el servidor. |
+| [GitHub Actions](https://github.com/Bogotor/smartconnect-ti3041/actions/workflows/verificacion.yml) | Migraciones, pruebas, semilla, dos ejecuciones HTTP y verificación de persistencia. |
+| [Integración final](docs/ENTREGA_FINAL.md) | 47 pruebas automatizadas, 147 peticiones HTTP repetibles, UID/móvil/QR, concurrencia y AWS. |
+| [Guía de Apidog](apidog/README.md) | Importación y ejecución visual; evidencias identificadas según el ejecutor utilizado. |
+| [Material de la unidad](docs/fuentes/) | Enunciado del proyecto y guías de clase en PDF y texto. |
+
+## Estructura del proyecto
+
+| Ruta | Responsabilidad |
+| --- | --- |
+| [`config/`](config/) | Configuración Django, JWT y rutas de la API. |
+| [`core/`](core/) | Modelos, serialización, permisos, servicios, historial, migraciones y pruebas. |
+| [`apidog/`](apidog/) | Colección Postman 2.1, entorno de ejemplo y guía de importación. |
+| [`scripts/`](scripts/) | Ejecutor HTTP, generador de colección y comprobaciones de semilla y persistencia. |
+| [`docs/`](docs/) | Modelo de datos, rúbricas, guías de clase y evidencias. |
+
+## Contribuidores
+
+| Persona | Aporte |
+| --- | --- |
+| [Claudio Tomás Romo Pizarro · @Bogotor](https://github.com/Bogotor) | Responsable del proyecto académico e implementación original. |
+| [Harold · @Hvsh-bit](https://github.com/Hvsh-bit) | Rediseño del README, documentación de la API y guía de demostración. |
+
+La entrega final identifica a Claudio y Harold. El aporte de Harold al README consta en el commit `2b8fa78`; la revisión del código final en [PR #3](https://github.com/Bogotor/smartconnect-ti3041/pull/3) debe realizarla con su propia cuenta. [Procedencia y colaboración](docs/COLABORACION.md)
+
+La API pública usa [AWS HTTPS](https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/info/). Depende de que Learner Lab esté iniciado. Si cambia la IP, actualiza el origen con `python3 deploy/refresh_origin.py --execute`, sin crear otra instancia. Los secretos y el entorno remoto son privados; no se incluyen en Git ni en el ZIP. El docente aún no está invitado por instrucción del usuario.
