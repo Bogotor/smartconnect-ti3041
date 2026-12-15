@@ -1,0 +1,57 @@
+{
+  "fecha_verificacion_utc": "2026-12-15T18:48:45.816601+00:00",
+  "url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com",
+  "ip": "32.197.182.149",
+  "origin": "ec2-32-197-182-149.compute-1.amazonaws.com",
+  "http_info": 200,
+  "info": {
+    "autor": [
+      "Claudio Tomás Romo Pizarro",
+      "Harold Concha"
+    ],
+    "asignatura": "Programación Back End",
+    "proyecto": "SmartConnect",
+    "descripcion": "Control de accesos simulado por UID, móvil e invitaciones QR.",
+    "version": "1.0"
+  },
+  "pruebas_automatizadas": 47,
+  "http_local": {
+    "peticiones": 147,
+    "repeticiones": 2
+  },
+  "http_aws": {
+    "peticiones": 147,
+    "repeticiones": 2
+  },
+  "apidog": {
+    "version": "2.8.56",
+    "fecha_hora_local": "2026-12-15 15:43:00",
+    "peticiones": 147,
+    "aserciones": 231,
+    "fallos": 0,
+    "duracion_segundos": 30.31,
+    "proyecto": "https://app.apidog.com/project/1430640",
+    "escenario_id": 2027084
+  },
+  "persistencia_tras_reinicio": {
+    "ssm_command_id": "126dc2c4-9804-4df8-89ee-0ac54867d6c2",
+    "status": "Success",
+    "viviendas_neg": 6,
+    "intentos": 226,
+    "integridad_sqlite": "ok",
+    "fk": "sin errores",
+    "get_registros_tras_reinicio": 6
+  },
+  "harold": {
+    "commit": "2b8fa78a22f77e8c6538bd16c1003f2d02a7e177",
+    "aporte": "README y SVG; PR #4 integrada en main",
+    "revision_pr3": "pendiente"
+  },
+  "commit_tecnico": "3698c8ef08c2a2a2503ec5dd9bb9197fbbff2f06",
+  "ci_tecnico": {
+    "conclusion": "success",
+    "url": "https://github.com/Bogotor/smartconnect-ti3041/actions/runs/49619984276"
+  },
+  "exportacion_original_sha256": "f90d78346bdec96429b54a1216f4eb3eade985d265294649fedc58373f7a66fb",
+  "recuperacion_lab": "Actualizador refresh_origin.py preparado y comprobado sin mutación en ~/sc-final/deploy de CloudShell; coincide origen actual con state.json."
+}

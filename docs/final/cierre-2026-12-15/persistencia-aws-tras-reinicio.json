@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-12-15",
+  "fuente": "Salida SSM observada en CloudShell mediante interfaz AWS; transcripción de los campos de salida, sin credenciales.",
+  "comando_ssm": "126dc2c4-9804-4df8-89ee-0ac54867d6c2",
+  "operaciones": [
+    "systemctl restart smartconnect",
+    "scripts/check_persistence.py desde proceso nuevo con entorno privado"
+  ],
+  "estado": "Success",
+  "salida": [
+    "Persistencia desde proceso nuevo: 6 viviendas NEG, cada una con Carla administradora y Diego arrendatario.",
+    "La modificación rechazada del terreno externo no cambió su dirección.",
+    "Semilla: trabajador Fabián existe sin vivienda; Carla tiene viviendas en dos terrenos.",
+    "Clase 4: 226 intentos HTTP persistidos, incluidos residente permitido/denegado y trabajador sin vivienda.",
+    "SQLite: integridad y claves foráneas correctas."
+  ]
+}

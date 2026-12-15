@@ -1,0 +1,58 @@
+{
+  "base_url": "http://127.0.0.1:8015",
+  "invitacion_id": 4,
+  "resultados": [
+    {
+      "intento_id": 39,
+      "resultado": "denegado",
+      "motivo": "invitacion_utilizada"
+    },
+    {
+      "intento_id": 38,
+      "resultado": "permitido",
+      "motivo": "invitacion_vigente",
+      "persona": {
+        "nombre": "Invitado concurrente HTTP",
+        "tipo": "invitado"
+      },
+      "acceso": {
+        "id": 1,
+        "nombre": "Portón Demo Norte"
+      },
+      "invitacion_estado": "utilizada"
+    }
+  ],
+  "historial": {
+    "count": 2,
+    "next": null,
+    "previous": null,
+    "results": [
+      {
+        "id": 39,
+        "persona": null,
+        "acceso": 1,
+        "terreno": 1,
+        "fecha": "2026-12-10T09:21:05.896163-03:00",
+        "resultado": "denegado",
+        "motivo": "invitacion_utilizada",
+        "medio": "qr",
+        "invitacion": 4,
+        "solicitante": 4,
+        "nombre_invitado": "Invitado concurrente HTTP"
+      },
+      {
+        "id": 38,
+        "persona": null,
+        "acceso": 1,
+        "terreno": 1,
+        "fecha": "2026-12-10T09:21:05.892908-03:00",
+        "resultado": "permitido",
+        "motivo": "invitacion_vigente",
+        "medio": "qr",
+        "invitacion": 4,
+        "solicitante": 4,
+        "nombre_invitado": "Invitado concurrente HTTP"
+      }
+    ]
+  }
+}

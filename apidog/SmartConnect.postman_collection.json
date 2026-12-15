@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "SmartConnect TI3041 — Clases 3 y 4: CRUD, JWT, accesos e historial",
+    "name": "SmartConnect TI3041 — Evaluación final: UID, móvil, QR y API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Datos ficticios. Ejecutar en orden. Conserva una vivienda con dos participantes e intentos de acceso reales por ejecución; los CRUD temporales se eliminan. No se ha ejecutado en la interfaz de Apidog."
+    "description": "Datos ficticios. Ejecutar en orden. Conserva una vivienda con dos participantes e intentos de acceso reales por ejecución; los CRUD temporales se eliminan. URL estructurada para conservar filtros y paginación al importar en Apidog; aserciones explícitas por petición."
   },
   "variable": [
     {
@@ -21,7 +21,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -50,6 +60,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"support_access\", data.access);",
               "pm.environment.set(\"support_refresh\", data.refresh);"
             ]
@@ -58,6 +69,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {
           "support_access": "access",
           "support_refresh": "refresh"
@@ -75,7 +87,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/personas/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -91,6 +113,7 @@
       ],
       "x-smartconnect": {
         "expected": 401,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -109,7 +132,17 @@
             "value": "Bearer {{invalid_token}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -125,6 +158,7 @@
       ],
       "x-smartconnect": {
         "expected": 401,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -139,7 +173,18 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/refresh/",
+        "url": {
+          "raw": "{{base_url}}/api/token/refresh/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token",
+            "refresh"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -159,6 +204,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"support_access\", data.access);"
             ]
           }
@@ -166,6 +212,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {
           "support_access": "access"
         },
@@ -186,7 +233,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -206,6 +263,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"personas_id\", data.id);"
             ]
           }
@@ -213,6 +271,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {
           "personas_id": "id"
         },
@@ -233,7 +292,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -244,13 +313,15 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
-              "pm.test(\"Volumen de semillas\", () => pm.expect(data.length).to.be.at.least(100));"
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Volumen de semillas\", () => pm.expect(Array.isArray(data) ? data.length : data.count).to.be.at.least(100));"
             ]
           }
         }
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -274,7 +345,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -290,6 +372,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -308,7 +391,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -333,6 +427,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -351,7 +446,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -362,6 +468,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.nombre).to.eql(\"Editado\"));"
             ]
           }
@@ -369,6 +476,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -393,7 +501,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -418,6 +537,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -436,7 +556,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -447,6 +578,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.nombre).to.eql(\"Parcial\"));"
             ]
           }
@@ -454,6 +586,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -478,7 +611,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 204. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -494,6 +638,7 @@
       ],
       "x-smartconnect": {
         "expected": 204,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -512,7 +657,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/personas/{{personas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/personas/{{personas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas",
+            "{{personas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -528,6 +684,7 @@
       ],
       "x-smartconnect": {
         "expected": 404,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -546,7 +703,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -566,6 +733,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"terrenos_id\", data.id);"
             ]
           }
@@ -573,6 +741,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {
           "terrenos_id": "id"
         },
@@ -593,7 +762,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -604,13 +783,15 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
-              "pm.test(\"Volumen de semillas\", () => pm.expect(data.length).to.be.at.least(100));"
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Volumen de semillas\", () => pm.expect(Array.isArray(data) ? data.length : data.count).to.be.at.least(100));"
             ]
           }
         }
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -634,7 +815,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -650,6 +842,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -668,7 +861,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -693,6 +897,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -711,7 +916,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -722,6 +938,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.nombre).to.eql(\"Editado\"));"
             ]
           }
@@ -729,6 +946,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -753,7 +971,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -778,6 +1007,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -796,7 +1026,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -807,6 +1048,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.nombre).to.eql(\"Parcial\"));"
             ]
           }
@@ -814,6 +1056,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -838,7 +1081,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 204. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -854,6 +1108,7 @@
       ],
       "x-smartconnect": {
         "expected": 204,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -872,7 +1127,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terrenos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terrenos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -888,6 +1154,7 @@
       ],
       "x-smartconnect": {
         "expected": 404,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -906,7 +1173,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -926,6 +1203,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"viviendas_id\", data.id);"
             ]
           }
@@ -933,6 +1211,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {
           "viviendas_id": "id"
         },
@@ -953,7 +1232,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -964,13 +1253,15 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
-              "pm.test(\"Volumen de semillas\", () => pm.expect(data.length).to.be.at.least(100));"
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Volumen de semillas\", () => pm.expect(Array.isArray(data) ? data.length : data.count).to.be.at.least(100));"
             ]
           }
         }
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -994,7 +1285,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1010,6 +1312,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1028,7 +1331,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1053,6 +1367,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1071,7 +1386,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1082,6 +1408,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.tipo).to.eql(\"departamento\"));"
             ]
           }
@@ -1089,6 +1416,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -1113,7 +1441,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1138,6 +1477,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1156,7 +1496,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1167,6 +1518,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.tipo).to.eql(\"casa\"));"
             ]
           }
@@ -1174,6 +1526,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -1198,7 +1551,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 204. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1214,6 +1578,7 @@
       ],
       "x-smartconnect": {
         "expected": 204,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1232,7 +1597,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{viviendas_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{viviendas_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1248,6 +1624,7 @@
       ],
       "x-smartconnect": {
         "expected": 404,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1266,7 +1643,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1286,6 +1673,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"accesos_id\", data.id);"
             ]
           }
@@ -1293,6 +1681,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {
           "accesos_id": "id"
         },
@@ -1313,7 +1702,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1324,13 +1723,15 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
-              "pm.test(\"Volumen de semillas\", () => pm.expect(data.length).to.be.at.least(100));"
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Volumen de semillas\", () => pm.expect(Array.isArray(data) ? data.length : data.count).to.be.at.least(100));"
             ]
           }
         }
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -1354,7 +1755,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1370,6 +1782,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1388,7 +1801,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1413,6 +1837,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1431,7 +1856,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1442,6 +1878,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.nombre).to.eql(\"Editado\"));"
             ]
           }
@@ -1449,6 +1886,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -1473,7 +1911,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1498,6 +1947,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1516,7 +1966,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1527,6 +1988,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.nombre).to.eql(\"Parcial\"));"
             ]
           }
@@ -1534,6 +1996,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -1558,7 +2021,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 204. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1574,6 +2048,7 @@
       ],
       "x-smartconnect": {
         "expected": 204,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1592,7 +2067,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/{{accesos_id}}/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/{{accesos_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "{{accesos_id}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1608,6 +2094,7 @@
       ],
       "x-smartconnect": {
         "expected": 404,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1626,7 +2113,18 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terreno_norte}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_norte}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_norte}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 409. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1642,6 +2140,7 @@
       ],
       "x-smartconnect": {
         "expected": 409,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1660,7 +2159,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/accesos/",
+        "url": {
+          "raw": "{{base_url}}/api/accesos/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1685,6 +2194,7 @@
       ],
       "x-smartconnect": {
         "expected": 400,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1703,7 +2213,17 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1723,6 +2243,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"business_house\", data.id);"
             ]
           }
@@ -1730,6 +2251,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {
           "business_house": "id"
         },
@@ -1750,7 +2272,19 @@
             "value": "Bearer {{support_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1775,6 +2309,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1789,7 +2324,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1809,6 +2354,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"owner_access\", data.access);",
               "pm.environment.set(\"owner_refresh\", data.refresh);"
             ]
@@ -1817,6 +2363,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {
           "owner_access": "access",
           "owner_refresh": "refresh"
@@ -1838,7 +2385,17 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1849,13 +2406,15 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
-              "pm.test(\"Listado filtrado\", () => pm.expect(data.some(x => x.id === Number(pm.environment.get(\"vivienda_externa\")))).to.eql(false));"
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Listado filtrado\", () => pm.expect(rows.some(x => x.id === Number(pm.environment.get(\"vivienda_externa\")))).to.eql(false));"
             ]
           }
         }
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -1879,7 +2438,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1904,6 +2475,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -1922,7 +2494,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/participantes/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/participantes/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "participantes"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -1933,14 +2517,16 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"before_reject\", JSON.stringify(data));",
-              "pm.test(\"Asignación persistida\", () => pm.expect(data.some(x => x.persona === Number(pm.environment.get(\"persona_diego\")))).to.eql(true));"
+              "pm.test(\"Asignación persistida\", () => pm.expect(rows.some(x => x.persona === Number(pm.environment.get(\"persona_diego\")))).to.eql(true));"
             ]
           }
         }
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {
           "before_reject": "$"
         },
@@ -1966,7 +2552,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 409. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -1991,6 +2589,7 @@
       ],
       "x-smartconnect": {
         "expected": 409,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -2009,7 +2608,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2034,6 +2645,7 @@
       ],
       "x-smartconnect": {
         "expected": 403,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -2052,7 +2664,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{vivienda_externa}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{vivienda_externa}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{vivienda_externa}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2077,6 +2701,7 @@
       ],
       "x-smartconnect": {
         "expected": 403,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -2095,7 +2720,19 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{business_house}}/participantes/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{business_house}}/participantes/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{business_house}}",
+            "participantes"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2106,6 +2743,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Estado conservado\", () => pm.expect(data).to.eql(JSON.parse(pm.environment.get(\"before_reject\"))));"
             ]
           }
@@ -2113,6 +2751,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -2132,7 +2771,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2152,6 +2801,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"resident_access\", data.access);",
               "pm.environment.set(\"resident_refresh\", data.refresh);"
             ]
@@ -2160,6 +2810,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {
           "resident_access": "access",
           "resident_refresh": "refresh"
@@ -2181,7 +2832,19 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/{{vivienda_n1}}/asignar-persona/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/{{vivienda_n1}}/asignar-persona/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas",
+            "{{vivienda_n1}}",
+            "asignar-persona"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2206,6 +2869,7 @@
       ],
       "x-smartconnect": {
         "expected": 403,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -2220,7 +2884,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2240,6 +2914,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"manager_access\", data.access);",
               "pm.environment.set(\"manager_refresh\", data.refresh);"
             ]
@@ -2248,6 +2923,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {
           "manager_access": "access",
           "manager_refresh": "refresh"
@@ -2269,7 +2945,18 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terreno_norte}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_norte}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_norte}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2294,6 +2981,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -2312,7 +3000,18 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/terrenos/{{terreno_externo}}/",
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_externo}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_externo}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2337,6 +3036,7 @@
       ],
       "x-smartconnect": {
         "expected": 403,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -2351,7 +3051,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2367,6 +3077,7 @@
       ],
       "x-smartconnect": {
         "expected": 401,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -2381,7 +3092,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2406,6 +3127,7 @@
       ],
       "x-smartconnect": {
         "expected": 401,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -2424,7 +3146,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2444,6 +3176,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"intento_residente\", data.id);",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));",
               "pm.test(\"Identidad y recurso desde servidor\", () => pm.expect(data.persona).to.eql(Number(pm.environment.get(\"persona_elena\"))));"
@@ -2453,6 +3186,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {
           "intento_residente": "id"
         },
@@ -2484,7 +3218,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2504,6 +3248,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"intento_denegado\", data.id);",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"denegado\"));"
             ]
@@ -2512,6 +3257,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {
           "intento_denegado": "id"
         },
@@ -2538,7 +3284,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2558,6 +3314,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.motivo).to.eql(\"acceso_deshabilitado\"));"
             ]
           }
@@ -2565,6 +3322,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -2585,7 +3343,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2605,6 +3373,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"worker_access\", data.access);",
               "pm.environment.set(\"worker_refresh\", data.refresh);"
             ]
@@ -2613,6 +3382,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {
           "worker_access": "access",
           "worker_refresh": "refresh"
@@ -2634,7 +3404,17 @@
             "value": "Bearer {{worker_access}}"
           }
         ],
-        "url": "{{base_url}}/api/viviendas/",
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2645,13 +3425,15 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
-              "pm.test(\"Cantidad del listado\", () => pm.expect(data.length).to.eql(0));"
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Cantidad del listado\", () => pm.expect(Array.isArray(data) ? data.length : data.count).to.eql(0));"
             ]
           }
         }
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -2675,7 +3457,17 @@
             "value": "Bearer {{worker_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2695,6 +3487,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"intento_trabajador\", data.id);",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));",
               "pm.test(\"Identidad y recurso desde servidor\", () => pm.expect(data.persona).to.eql(Number(pm.environment.get(\"persona_fabian\"))));"
@@ -2704,6 +3497,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {
           "intento_trabajador": "id"
         },
@@ -2735,7 +3529,17 @@
             "value": "Bearer {{worker_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2746,6 +3550,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.persona === Number(pm.environment.get(\"persona_fabian\")))).to.eql(true));"
             ]
           }
@@ -2753,6 +3558,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -2777,7 +3583,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_trabajador}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_trabajador}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_trabajador}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2793,6 +3610,7 @@
       ],
       "x-smartconnect": {
         "expected": 403,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -2811,7 +3629,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_residente}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_residente}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_residente}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2822,6 +3651,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -2829,6 +3659,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -2853,7 +3684,18 @@
             "value": "Bearer {{owner_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_trabajador}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_trabajador}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_trabajador}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -2869,6 +3711,7 @@
       ],
       "x-smartconnect": {
         "expected": 403,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -2883,7 +3726,17 @@
             "value": "application/json"
           }
         ],
-        "url": "{{base_url}}/api/token/",
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2903,6 +3756,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"external_manager_access\", data.access);",
               "pm.environment.set(\"external_manager_refresh\", data.refresh);"
             ]
@@ -2911,6 +3765,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {
           "external_manager_access": "access",
           "external_manager_refresh": "refresh"
@@ -2932,7 +3787,17 @@
             "value": "Bearer {{external_manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -2952,6 +3817,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"intento_externo\", data.id);",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
@@ -2960,6 +3826,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {
           "intento_externo": "id"
         },
@@ -2986,7 +3853,18 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_externo}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_externo}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_externo}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -3002,6 +3880,7 @@
       ],
       "x-smartconnect": {
         "expected": 403,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -3020,7 +3899,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3040,6 +3929,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3047,6 +3937,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3071,7 +3962,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3091,6 +3992,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3098,6 +4000,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3122,7 +4025,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3142,6 +4055,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3149,6 +4063,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3173,7 +4088,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3193,6 +4118,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3200,6 +4126,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3224,7 +4151,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3244,6 +4181,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3251,6 +4189,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3275,7 +4214,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3295,6 +4244,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3302,6 +4252,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3326,7 +4277,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3346,6 +4307,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3353,6 +4315,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3377,7 +4340,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3397,6 +4370,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3404,6 +4378,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3428,7 +4403,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3448,6 +4433,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3455,6 +4441,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3479,7 +4466,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3499,6 +4496,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3506,6 +4504,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3530,7 +4529,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3550,6 +4559,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3557,6 +4567,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3581,7 +4592,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3601,6 +4622,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3608,6 +4630,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3632,7 +4655,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3652,6 +4685,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3659,6 +4693,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3683,7 +4718,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3703,6 +4748,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3710,6 +4756,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3734,7 +4781,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3754,6 +4811,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3761,6 +4819,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3785,7 +4844,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3805,6 +4874,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3812,6 +4882,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3836,7 +4907,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3856,6 +4937,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3863,6 +4945,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3887,7 +4970,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3907,6 +5000,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3914,6 +5008,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3938,7 +5033,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -3958,6 +5063,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -3965,6 +5071,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -3989,7 +5096,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4009,6 +5126,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -4016,6 +5134,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -4040,7 +5159,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4060,6 +5189,7 @@
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
             ]
           }
@@ -4067,6 +5197,7 @@
       ],
       "x-smartconnect": {
         "expected": 201,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -4091,7 +5222,22 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_norte}}",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_norte}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "terreno",
+              "value": "{{terreno_norte}}"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4102,6 +5248,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"history_page_one\", JSON.stringify(data));",
               "pm.test(\"Paginación\", () => { pm.expect(data.count).to.be.at.least(20); pm.expect(data.results.length).to.eql(10); pm.expect(data.next).to.be.a(\"string\"); });",
               "pm.test(\"Orden por fecha e ID descendentes\", () => pm.expect(data.results.every((x,i,a) => i === 0 || Date.parse(a[i-1].fecha) > Date.parse(x.fecha) || (Date.parse(a[i-1].fecha) === Date.parse(x.fecha) && (a[i-1].fecha > x.fecha || (a[i-1].fecha === x.fecha && a[i-1].id > x.id))))).to.eql(true));",
@@ -4112,6 +5259,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {
           "history_page_one": "$"
         },
@@ -4141,7 +5289,26 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_norte}}&page=2",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_norte}}&page=2",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "terreno",
+              "value": "{{terreno_norte}}"
+            },
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4152,6 +5319,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Paginación\", () => { pm.expect(data.count).to.be.at.least(20); pm.expect(data.results.length).to.eql(10); pm.expect(data.next).to.be.a(\"string\"); });",
               "pm.test(\"Orden por fecha e ID descendentes\", () => pm.expect(data.results.every((x,i,a) => i === 0 || Date.parse(a[i-1].fecha) > Date.parse(x.fecha) || (Date.parse(a[i-1].fecha) === Date.parse(x.fecha) && (a[i-1].fecha > x.fecha || (a[i-1].fecha === x.fecha && a[i-1].id > x.id))))).to.eql(true));",
               "pm.test(\"Páginas sin repetidos\", () => { const prev = JSON.parse(pm.environment.get(\"history_page_one\")); pm.expect(data.results.every(x => !prev.results.some(p => p.id === x.id))).to.eql(true); });",
@@ -4162,6 +5330,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -4193,7 +5362,26 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?resultado=denegado&terreno={{terreno_norte}}",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?resultado=denegado&terreno={{terreno_norte}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "resultado",
+              "value": "denegado"
+            },
+            {
+              "key": "terreno",
+              "value": "{{terreno_norte}}"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4204,6 +5392,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.resultado === \"denegado\")).to.eql(true));"
             ]
           }
@@ -4211,6 +5400,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -4235,7 +5425,38 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?persona={{persona_elena}}&acceso={{acceso_compartido}}&resultado=permitido&fecha_desde=2000-01-01&fecha_hasta=2100-01-01",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?persona={{persona_elena}}&acceso={{acceso_compartido}}&resultado=permitido&fecha_desde=2000-01-01&fecha_hasta=2100-01-01",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "persona",
+              "value": "{{persona_elena}}"
+            },
+            {
+              "key": "acceso",
+              "value": "{{acceso_compartido}}"
+            },
+            {
+              "key": "resultado",
+              "value": "permitido"
+            },
+            {
+              "key": "fecha_desde",
+              "value": "2000-01-01"
+            },
+            {
+              "key": "fecha_hasta",
+              "value": "2100-01-01"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4246,6 +5467,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.persona === Number(pm.environment.get(\"persona_elena\")))).to.eql(true));",
               "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.acceso === Number(pm.environment.get(\"acceso_compartido\")))).to.eql(true));",
               "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.resultado === \"permitido\")).to.eql(true));"
@@ -4255,6 +5477,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -4289,7 +5512,22 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?persona={{persona_fabian}}",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?persona={{persona_fabian}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "persona",
+              "value": "{{persona_fabian}}"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4300,6 +5538,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.count).to.eql(0));"
             ]
           }
@@ -4307,6 +5546,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -4331,7 +5571,22 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_externo}}",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?terreno={{terreno_externo}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "terreno",
+              "value": "{{terreno_externo}}"
+            }
+          ]
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4342,6 +5597,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.count).to.eql(0));"
             ]
           }
@@ -4349,6 +5605,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -4373,7 +5630,26 @@
             "value": "Bearer {{manager_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/?fecha_desde=2026-12-04&fecha_hasta=2026-12-03",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/?fecha_desde=2026-12-04&fecha_hasta=2026-12-03",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": [
+            {
+              "key": "fecha_desde",
+              "value": "2026-12-04"
+            },
+            {
+              "key": "fecha_hasta",
+              "value": "2026-12-03"
+            }
+          ]
+        },
         "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4389,6 +5665,7 @@
       ],
       "x-smartconnect": {
         "expected": 400,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -4407,7 +5684,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4418,6 +5705,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.environment.set(\"history_before_reject\", JSON.stringify(data));",
               "pm.test(\"Ámbito y filtros del historial\", () => pm.expect(data.results.every(x => x.persona === Number(pm.environment.get(\"persona_elena\")))).to.eql(true));"
             ]
@@ -4426,6 +5714,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {
           "history_before_reject": "$"
         },
@@ -4452,7 +5741,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4477,6 +5776,7 @@
       ],
       "x-smartconnect": {
         "expected": 400,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -4495,7 +5795,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4520,6 +5830,7 @@
       ],
       "x-smartconnect": {
         "expected": 404,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -4538,7 +5849,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4563,6 +5884,7 @@
       ],
       "x-smartconnect": {
         "expected": 400,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -4581,7 +5903,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_denegado}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
         "body": {
           "mode": "raw",
@@ -4606,6 +5939,7 @@
       ],
       "x-smartconnect": {
         "expected": 403,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -4624,7 +5958,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_denegado}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4640,6 +5985,7 @@
       ],
       "x-smartconnect": {
         "expected": 403,
+        "json": true,
         "capture": {},
         "checks": []
       }
@@ -4658,7 +6004,17 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4669,6 +6025,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Estado conservado\", () => pm.expect(data).to.eql(JSON.parse(pm.environment.get(\"history_before_reject\"))));"
             ]
           }
@@ -4676,6 +6033,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -4699,7 +6057,18 @@
             "value": "Bearer {{resident_access}}"
           }
         ],
-        "url": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{intento_denegado}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{intento_denegado}}"
+          ],
+          "query": []
+        },
         "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
       },
       "event": [
@@ -4710,6 +6079,7 @@
             "exec": [
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
               "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"denegado\"));"
             ]
           }
@@ -4717,6 +6087,7 @@
       ],
       "x-smartconnect": {
         "expected": 200,
+        "json": true,
         "capture": {},
         "checks": [
           {
@@ -4725,6 +6096,2224 @@
             "value": "denegado"
           }
         ]
+      }
+    },
+    {
+      "name": "109 · Información pública",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/info/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "info"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.proyecto).to.eql(\"SmartConnect\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "proyecto",
+            "value": "SmartConnect"
+          }
+        ]
+      }
+    },
+    {
+      "name": "110 · personas: segunda página",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{support_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/personas/?page=2&ordering=id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "ordering",
+              "value": "id"
+            }
+          ]
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "111 · personas: orden descendente",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{support_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/personas/?ordering=-id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": [
+            {
+              "key": "ordering",
+              "value": "-id"
+            }
+          ]
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "112 · terrenos: segunda página",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{support_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/?page=2&ordering=id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "ordering",
+              "value": "id"
+            }
+          ]
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "113 · terrenos: orden descendente",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{support_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/?ordering=-id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos"
+          ],
+          "query": [
+            {
+              "key": "ordering",
+              "value": "-id"
+            }
+          ]
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "114 · viviendas: segunda página",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{support_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/?page=2&ordering=id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "ordering",
+              "value": "id"
+            }
+          ]
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "115 · viviendas: orden descendente",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{support_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/viviendas/?ordering=-id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "viviendas"
+          ],
+          "query": [
+            {
+              "key": "ordering",
+              "value": "-id"
+            }
+          ]
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "116 · accesos: segunda página",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{support_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/?page=2&ordering=id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "ordering",
+              "value": "id"
+            }
+          ]
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "117 · accesos: orden descendente",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{support_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/?ordering=-id",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos"
+          ],
+          "query": [
+            {
+              "key": "ordering",
+              "value": "-id"
+            }
+          ]
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "118 · UID autorizado con lector",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Device {{lector_credencial}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/uid/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "uid"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\", \"uid\": \"{{uid_autorizado}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "119 · UID bloqueado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Device {{lector_credencial}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/uid/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "uid"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\", \"uid\": \"{{uid_bloqueado}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"denegado\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "denegado"
+          }
+        ]
+      }
+    },
+    {
+      "name": "120 · UID desconocido sin persona",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Device {{lector_credencial}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/uid/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "uid"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\", \"uid\": \"UID-DESCONOCIDO\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.persona).to.eql(null));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "persona",
+            "value": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "121 · JWT residente no suplanta lector",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/uid/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "uid"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 401. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\", \"uid\": \"{{uid_autorizado}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 401,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "122 · Móvil permitido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/movil/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "movil"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.medio).to.eql(\"movil\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          },
+          {
+            "type": "field",
+            "field": "medio",
+            "value": "movil"
+          }
+        ]
+      }
+    },
+    {
+      "name": "123 · Móvil denegado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/movil/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "movil"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"acceso\": \"{{acceso_privado}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"denegado\"));",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.medio).to.eql(\"movil\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "denegado"
+          },
+          {
+            "type": "field",
+            "field": "medio",
+            "value": "movil"
+          }
+        ]
+      }
+    },
+    {
+      "name": "124 · Preparar duración de 30 minutos",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_norte}}/duracion-invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_norte}}",
+            "duracion-invitaciones"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"duracion_minutos\": 30}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "125 · Crear invitación de 30 minutos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre_invitado\": \"Amiga demo {{run_id}}\", \"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.environment.set(\"qr1_id\", data.id);",
+              "pm.environment.set(\"qr1_codigo\", data.codigo_qr);",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.duracion_minutos).to.eql(30));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {
+          "qr1_id": "id",
+          "qr1_codigo": "codigo_qr"
+        },
+        "checks": [
+          {
+            "type": "field",
+            "field": "duracion_minutos",
+            "value": 30
+          }
+        ]
+      }
+    },
+    {
+      "name": "126 · Obtener imagen QR protegida",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/qr/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "qr"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": false,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "127 · Imagen QR ajena rechazada",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/qr/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "qr"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 403,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "128 · Cambiar duración predeterminada",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_norte}}/duracion-invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_norte}}",
+            "duracion-invitaciones"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"duracion_minutos\": 60}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "129 · Nueva invitación aplica 60 minutos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre_invitado\": \"Otra amiga demo {{run_id}}\", \"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.environment.set(\"qr2_id\", data.id);",
+              "pm.environment.set(\"qr2_codigo\", data.codigo_qr);",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.duracion_minutos).to.eql(60));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {
+          "qr2_id": "id",
+          "qr2_codigo": "codigo_qr"
+        },
+        "checks": [
+          {
+            "type": "field",
+            "field": "duracion_minutos",
+            "value": 60
+          }
+        ]
+      }
+    },
+    {
+      "name": "130 · Invitación anterior conserva 30 minutos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.duracion_minutos).to.eql(30));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "duracion_minutos",
+            "value": 30
+          }
+        ]
+      }
+    },
+    {
+      "name": "131 · Solicitante no impone duración",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "ajustar-duracion"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"duracion_minutos\": 90}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 403,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "132 · Administrador ajusta a 90 minutos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "ajustar-duracion"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"duracion_minutos\": 90}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Código original conservado\", () => pm.expect(data.codigo_qr).to.eql(pm.environment.get(\"qr1_codigo\")));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "string_variable_field",
+            "field": "codigo_qr",
+            "variable": "qr1_codigo"
+          }
+        ]
+      }
+    },
+    {
+      "name": "133 · Duración inválida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "ajustar-duracion"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"duracion_minutos\": 0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 400,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "134 · QR puerta incorrecta no consume",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"codigo_qr\": \"{{qr1_codigo}}\", \"acceso\": \"{{acceso_privado}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.motivo).to.eql(\"acceso_incorrecto\"));",
+              "pm.test(\"Sin datos sensibles\", () => pm.expect(data).not.to.have.property(\"persona\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "motivo",
+            "value": "acceso_incorrecto"
+          },
+          {
+            "type": "absent",
+            "field": "persona"
+          }
+        ]
+      }
+    },
+    {
+      "name": "135 · QR permitido público",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"codigo_qr\": \"{{qr1_codigo}}\", \"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.environment.set(\"qr_intento\", data.intento_id);",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.resultado).to.eql(\"permitido\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {
+          "qr_intento": "intento_id"
+        },
+        "checks": [
+          {
+            "type": "field",
+            "field": "resultado",
+            "value": "permitido"
+          }
+        ]
+      }
+    },
+    {
+      "name": "136 · Segundo canje QR denegado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"codigo_qr\": \"{{qr1_codigo}}\", \"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.motivo).to.eql(\"invitacion_utilizada\"));",
+              "pm.test(\"Sin datos sensibles\", () => pm.expect(data).not.to.have.property(\"persona\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "motivo",
+            "value": "invitacion_utilizada"
+          },
+          {
+            "type": "absent",
+            "field": "persona"
+          }
+        ]
+      }
+    },
+    {
+      "name": "137 · No se reactiva QR utilizado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr1_id}}/ajustar-duracion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr1_id}}",
+            "ajustar-duracion"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 409. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"duracion_minutos\": 100}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 409,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "138 · Revocar invitación propia",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/{{qr2_id}}/revocar/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones",
+            "{{qr2_id}}",
+            "revocar"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "139 · QR revocado denegado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"codigo_qr\": \"{{qr2_codigo}}\", \"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.motivo).to.eql(\"invitacion_revocada\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "motivo",
+            "value": "invitacion_revocada"
+          }
+        ]
+      }
+    },
+    {
+      "name": "140 · QR vencido denegado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"codigo_qr\": \"{{qr_vencido}}\", \"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.motivo).to.eql(\"invitacion_vencida\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "motivo",
+            "value": "invitacion_vencida"
+          }
+        ]
+      }
+    },
+    {
+      "name": "141 · QR desconocido denegado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/accesos/invitacion/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "accesos",
+            "invitacion"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 201. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"codigo_qr\": \"desconocido\", \"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.motivo).to.eql(\"codigo_desconocido\"));",
+              "pm.test(\"Sin datos sensibles\", () => pm.expect(data).not.to.have.property(\"persona\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 201,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "motivo",
+            "value": "codigo_desconocido"
+          },
+          {
+            "type": "absent",
+            "field": "persona"
+          }
+        ]
+      }
+    },
+    {
+      "name": "142 · Residente no invita",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "invitaciones"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 403. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre_invitado\": \"Amigo sin autoridad\", \"acceso\": \"{{acceso_compartido}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 403,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "143 · Historial de QR persistido para solicitante",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/intentos-acceso/{{qr_intento}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "intentos-acceso",
+            "{{qr_intento}}"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "const rows = Array.isArray(data) ? data : data.results;",
+              "pm.test(\"Valor persistido\", () => pm.expect(data.medio).to.eql(\"qr\"));"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": [
+          {
+            "type": "field",
+            "field": "medio",
+            "value": "qr"
+          }
+        ]
+      }
+    },
+    {
+      "name": "144 · Auditoría de duración",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/cambios-duracion/?ordering=-fecha",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "cambios-duracion"
+          ],
+          "query": [
+            {
+              "key": "ordering",
+              "value": "-fecha"
+            }
+          ]
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "145 · Restaurar duración predeterminada 30",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{manager_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/terrenos/{{terreno_norte}}/duracion-invitaciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "terrenos",
+            "{{terreno_norte}}",
+            "duracion-invitaciones"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 200. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"duracion_minutos\": 30}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 200,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "146 · Nombres menores de tres caracteres",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{support_access}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/personas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "personas"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 400. Ejecutar en orden con entorno generado por seed_demo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identificador\": \"INVALID-{{run_id}}\", \"nombre\": \"AB\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 400,
+        "json": true,
+        "capture": {},
+        "checks": []
+      }
+    },
+    {
+      "name": "147 · Ruta inexistente JSON",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/ruta-inexistente-final/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "ruta-inexistente-final"
+          ],
+          "query": []
+        },
+        "description": "Estado esperado: 404. Ejecutar en orden con entorno generado por seed_demo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ],
+      "x-smartconnect": {
+        "expected": 404,
+        "json": true,
+        "capture": {},
+        "checks": []
       }
     }
   ]

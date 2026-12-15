@@ -1,37 +1,26 @@
-# Modalidad individual y entrega académica
+# Colaboración y procedencia
 
-## Procedencia del proyecto
+El proyecto comenzó individualmente bajo Bogotor. Claudio incorporó a Harold Concha el 10/12/2026. La implementación y sus pruebas se prepararon con asistencia de Codex y commits bajo la identidad Git de Claudio; no se atribuyen esas tareas retroactivamente a Harold. La asistencia no sustituye la comprensión y defensa de los integrantes.
 
-El usuario confirmó que trabaja solo. La cuenta responsable es `Bogotor`; no hay un segundo integrante ni se presenta una revisión de pareja.
+## Aportes verificables
 
-La implementación inicial se preparó con asistencia de Codex y se incorpora a GitHub mediante autorización del titular de `Bogotor`. Los commits de incorporación se realizan ahora; no reconstruyen ni simulan un historial de trabajo anterior. La identidad Git configurada es Claudio, con correo noreply de Bogotor.
+| Persona | Evidencia real |
+|---|---|
+| Claudio Tomás Romo Pizarro / Bogotor | Responsable del proyecto, decisiones y autorizaciones; integración de API, QA, documentación y despliegue con asistencia de Codex. |
+| Harold Concha / Hvsh-bit | Invitación de escritura aceptada. Commit 2b8fa78a22f77e8c6538bd16c1003f2d02a7e177, del 14/12: renovación del README y docs/assets/smartconnect.svg. PR #4 integrada en main mediante 8b0895c. |
 
-Las pruebas automáticas y la revisión técnica del código no sustituyen la explicación personal ni la defensa académica. No se registran aprobaciones de otras personas ni una defensa que no haya ocurrido.
+El 15/12 se integró main en la rama final, conservando el rediseño de Harold y actualizando sus referencias de Clase 4 al alcance final (UID/QR, ocho cuentas, paginación y 147 casos). Merge real 034f529. No se inventaron commits ni revisiones.
 
-## Flujo de trabajo individual
+## Revisión que deben realizar
 
-1. Crear una rama por tarea, por ejemplo `feat/filtro-viviendas` o `docs/defensa`.
-2. Hacer un cambio real, ejecutar las pruebas y crear un commit con descripción concreta.
-3. Subir la rama y abrir un pull request hacia `main` para mantener el cambio y sus comprobaciones revisables.
-4. Revisar los resultados de GitHub Actions y el código antes de integrar. Una integración propia no se presenta como revisión de un compañero.
-5. Preparar una explicación personal de las decisiones y de las operaciones demostradas, reconociendo la asistencia utilizada.
+Repositorio privado: https://github.com/Bogotor/smartconnect-ti3041
 
-## Evidencias y acceso pendientes
+PR final: https://github.com/Bogotor/smartconnect-ti3041/pull/3
 
-- Ejecutar dentro de Apidog y guardar informe/capturas reales; los registros HTTP incluidos no se presentan como capturas de Apidog.
-- Preparar la defensa individual y registrar observaciones del docente.
-- El usuario indicó expresamente que todavía no se agregue al docente al repositorio privado. No se enviaron invitaciones. El acceso se resolverá cuando lo indique y proporcione la cuenta correspondiente.
+Rama remota: feat/evaluacion-final. Copia Developer: revision/evaluacion-final.
 
-Repositorio: https://github.com/Bogotor/smartconnect-ti3041 (privado).
-Pull request de incorporación: https://github.com/Bogotor/smartconnect-ti3041/pull/1.
-La versión revisada y los resultados se identifican mediante sus enlaces reales de GitHub.
+La PR final queda abierta para que Harold revise el diff, ejecute el proyecto y deje su comentario o aprobación con su cuenta. Su contribución al README y la aceptación de la invitación no equivalen a aprobar la API final. Al cierre no constaba una revisión de Harold en la PR #3.
 
-Para obtener el hash exacto de la versión local después de actualizarla:
+Cada integrante debe entregar la URL y el hash exacto revisado (`git rev-parse HEAD`) y explicar su trabajo. La defensa y entrega al docente son actos pendientes de los estudiantes. El docente todavía no se invita por instrucción de Claudio.
 
-```bash
-git switch main
-git pull --ff-only
-git rev-parse HEAD
-```
-
-El hash de un commit no puede escribirse dentro de ese mismo commit sin cambiarlo. El hash de entrega se comunica mediante su enlace permanente de GitHub.
+La ejecución de Apidog del 15/12 sí se realizó: 147 solicitudes y 231 aserciones correctas contra AWS. Su informe HTML y exportación reales están en docs/final/cierre-2026-12-15; no son capturas ni aprobaciones humanas fabricadas.

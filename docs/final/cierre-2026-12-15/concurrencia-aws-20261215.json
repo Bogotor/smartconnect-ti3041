@@ -1,0 +1,58 @@
+{
+  "base_url": "https://smibs2jfk7.execute-api.us-east-1.amazonaws.com",
+  "invitacion_id": 13,
+  "resultados": [
+    {
+      "intento_id": 188,
+      "resultado": "permitido",
+      "motivo": "invitacion_vigente",
+      "persona": {
+        "nombre": "Invitado concurrente HTTP",
+        "tipo": "invitado"
+      },
+      "acceso": {
+        "id": 1,
+        "nombre": "Portón Demo Norte"
+      },
+      "invitacion_estado": "utilizada"
+    },
+    {
+      "intento_id": 189,
+      "resultado": "denegado",
+      "motivo": "invitacion_utilizada"
+    }
+  ],
+  "historial": {
+    "count": 2,
+    "next": null,
+    "previous": null,
+    "results": [
+      {
+        "id": 189,
+        "persona": null,
+        "acceso": 1,
+        "terreno": 1,
+        "fecha": "2026-12-15T15:38:24.622164-03:00",
+        "resultado": "denegado",
+        "motivo": "invitacion_utilizada",
+        "medio": "qr",
+        "invitacion": 13,
+        "solicitante": 4,
+        "nombre_invitado": "Invitado concurrente HTTP"
+      },
+      {
+        "id": 188,
+        "persona": null,
+        "acceso": 1,
+        "terreno": 1,
+        "fecha": "2026-12-15T15:38:24.611936-03:00",
+        "resultado": "permitido",
+        "motivo": "invitacion_vigente",
+        "medio": "qr",
+        "invitacion": 13,
+        "solicitante": 4,
+        "nombre_invitado": "Invitado concurrente HTTP"
+      }
+    ]
+  }
+}

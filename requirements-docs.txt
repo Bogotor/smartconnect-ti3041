@@ -1,0 +1,2 @@
+# Opcional: regenerar el informe; no necesario para ejecutar la API.
+reportlab==4.4.9

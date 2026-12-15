@@ -9,9 +9,11 @@ from .policies import visibles, administra_terreno, administra_vivienda
 from .serializers import (PersonaSerializer, TerrenoSerializer, ViviendaSerializer,
                           PuntoAccesoSerializer, AsignacionInput, ParticipacionSerializer)
 from .services import asignar
+from .api_support import ordenar
 
 
 class ScopedViewSet(ModelViewSet):
+    ordering_fields = ['id']
     def get_queryset(self):
         return visibles(self.request.user, self.queryset.model).order_by('pk')
 
@@ -50,6 +52,7 @@ class ScopedViewSet(ModelViewSet):
 class PersonaViewSet(ScopedViewSet):
     queryset = Persona.objects.all()
     serializer_class = PersonaSerializer
+    ordering_fields = ['id', 'nombre', 'identificador']
 
     def check_write(self, instance=None, data=None, deleting=False):
         if not self.request.user.is_superuser:
@@ -59,6 +62,17 @@ class PersonaViewSet(ScopedViewSet):
 class TerrenoViewSet(ScopedViewSet):
     queryset = Terreno.objects.all()
     serializer_class = TerrenoSerializer
+    ordering_fields = ['id', 'nombre', 'administrador']
+
+    @action(detail=True, methods=['patch'], url_path='duracion-invitaciones')
+    def duracion_invitaciones(self, request, pk=None):
+        from .final_api import DuracionInput
+        from .invitation_services import duracion_predeterminada
+        terreno = self.get_object()
+        body = DuracionInput(data=request.data); body.is_valid(raise_exception=True)
+        terreno = duracion_predeterminada(request.user, terreno, body.validated_data['duracion_minutos'])
+        return Response(self.get_serializer(terreno).data)
+
 
     def check_write(self, instance=None, data=None, deleting=False):
         user = self.request.user
@@ -86,6 +100,7 @@ class InfraestructuraViewSet(ScopedViewSet):
 class ViviendaViewSet(InfraestructuraViewSet):
     queryset = Vivienda.objects.select_related('terreno').all()
     serializer_class = ViviendaSerializer
+    ordering_fields = ['id', 'codigo', 'terreno', 'tipo']
 
     @action(detail=True, methods=['post'], url_path='asignar-persona')
     def asignar_persona(self, request, pk=None):
@@ -100,9 +115,12 @@ class ViviendaViewSet(InfraestructuraViewSet):
         vivienda = self.get_object()
         if not administra_vivienda(request.user, vivienda):
             raise PermissionDenied('Solo quien administra puede consultar los participantes.')
-        return Response(ParticipacionSerializer(vivienda.participaciones.order_by('pk'), many=True).data)
+        qs = ordenar(request, vivienda.participaciones.all(), ['id', 'tipo', 'persona', 'creada'])
+        page = self.paginate_queryset(qs)
+        return self.get_paginated_response(ParticipacionSerializer(page, many=True).data)
 
 
 class PuntoAccesoViewSet(InfraestructuraViewSet):
     queryset = PuntoAcceso.objects.select_related('terreno', 'vivienda').all()
     serializer_class = PuntoAccesoSerializer
+    ordering_fields = ['id', 'nombre', 'terreno', 'activo']

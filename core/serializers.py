@@ -1,20 +1,24 @@
 from rest_framework import serializers
+from .api_support import StrictInput
 from .models import Persona, Terreno, Vivienda, PuntoAcceso, Participacion
 
 
-class PersonaSerializer(serializers.ModelSerializer):
+class PersonaSerializer(StrictInput, serializers.ModelSerializer):
+    nombre = serializers.CharField(min_length=3, max_length=120)
     class Meta:
         model = Persona
         fields = ['id', 'identificador', 'nombre', 'email']
 
 
-class TerrenoSerializer(serializers.ModelSerializer):
+class TerrenoSerializer(StrictInput, serializers.ModelSerializer):
+    nombre = serializers.CharField(min_length=3, max_length=100)
     class Meta:
         model = Terreno
-        fields = ['id', 'nombre', 'direccion', 'administrador']
+        fields = ['id', 'nombre', 'direccion', 'administrador', 'duracion_invitacion_minutos']
+        read_only_fields = ['duracion_invitacion_minutos']
 
 
-class ViviendaSerializer(serializers.ModelSerializer):
+class ViviendaSerializer(StrictInput, serializers.ModelSerializer):
     class Meta:
         model = Vivienda
         fields = ['id', 'terreno', 'codigo', 'tipo']
@@ -26,7 +30,8 @@ class ViviendaSerializer(serializers.ModelSerializer):
         return attrs
 
 
-class PuntoAccesoSerializer(serializers.ModelSerializer):
+class PuntoAccesoSerializer(StrictInput, serializers.ModelSerializer):
+    nombre = serializers.CharField(min_length=3, max_length=100)
     class Meta:
         model = PuntoAcceso
         fields = ['id', 'terreno', 'vivienda', 'nombre', 'activo']
@@ -39,12 +44,12 @@ class PuntoAccesoSerializer(serializers.ModelSerializer):
         return attrs
 
 
-class AsignacionInput(serializers.Serializer):
+class AsignacionInput(StrictInput, serializers.Serializer):
     persona = serializers.PrimaryKeyRelatedField(queryset=Persona.objects.all())
     tipo = serializers.ChoiceField(choices=Participacion.Tipo.choices)
 
 
-class ParticipacionSerializer(serializers.ModelSerializer):
+class ParticipacionSerializer(StrictInput, serializers.ModelSerializer):
     class Meta:
         model = Participacion
         fields = ['id', 'persona', 'vivienda', 'tipo', 'asignada_por', 'creada']

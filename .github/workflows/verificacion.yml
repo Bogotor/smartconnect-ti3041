@@ -9,6 +9,11 @@ permissions:
 jobs:
   pruebas:
     runs-on: ubuntu-latest
+    env:
+      DJANGO_DEBUG: '0'
+      DJANGO_SECRET_KEY: 'ci-only-smartconnect-not-for-deployment-2026'
+      SMARTCONNECT_DEMO_PASSWORD: 'SmartConnect-demo-2026!'
+      SMARTCONNECT_READER_SECRET: 'Local-reader-demo-2026-not-production'
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v7.1.0
@@ -22,8 +27,11 @@ jobs:
           python manage.py check
           python manage.py makemigrations --check --dry-run
           python manage.py migrate --noinput
+          python manage.py createcachetable
       - name: Ejecutar pruebas automatizadas
-        run: python manage.py test core --verbosity 2
+        run: |
+          python manage.py collectstatic --noinput
+          python manage.py test core --verbosity 2
       - name: Preparar datos ficticios
         run: |
           python manage.py seed_demo --environment apidog/demo.environment.json
@@ -47,6 +55,7 @@ jobs:
           PY
           python scripts/run_collection.py
           python scripts/run_collection.py
+          python scripts/check_concurrency_http.py
           kill "$server_pid"
           wait "$server_pid" || true
           trap - EXIT

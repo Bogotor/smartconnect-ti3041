@@ -20,7 +20,7 @@ SmartConnect es una API académica de **Programación Back End TI3041** para ges
 | --- | --- | --- |
 | Cuatro CRUD y asignación transaccional de personas a viviendas. | Identidad por JWT y autorización explícita para cada punto. | Intentos permitidos y denegados, filtros combinables y páginas de 10 registros. |
 
-La **Clase 3** cubre CRUD, asignaciones y JWT. La **Clase 4** incorpora datos de demostración, decisiones de acceso e historial. El alcance actual llega hasta la decisión registrada por la API. RFID, proximidad, app móvil y apertura física quedan como trabajo futuro. [Rúbrica de Clase 3](docs/RUBRICA.md) · [Contrato y pauta de Clase 4](docs/CLASE4.md)
+La **Clase 3** cubre CRUD, asignaciones y JWT. La **Clase 4** incorpora datos de demostración, decisiones de acceso e historial. La integración final agrega UID, ingreso móvil simulado e invitaciones QR de un solo uso. La API registra la decisión; el lector físico, la geolocalización, la app móvil y la apertura real quedan como trabajo futuro. [Entrega final y rúbrica](docs/ENTREGA_FINAL.md) · [Informe técnico](docs/Informe_Tecnico_SmartConnect.pdf). [Rúbrica de Clase 3](docs/RUBRICA.md) · [Contrato y pauta de Clase 4](docs/CLASE4.md)
 
 ## Cómo funciona
 
@@ -35,7 +35,7 @@ flowchart TD
     Registro --> Historial["Consultar historial dentro del ámbito autorizado"]
 ```
 
-La API obtiene la persona desde el JWT y consulta sus autorizaciones en cada solicitud. Un intento válido devuelve **HTTP 201** en ambos resultados. El campo `resultado` indica la decisión. El historial conserva el terreno del momento del intento, incluso si el punto se traslada después. [Flujo y decisiones de diseño](docs/DER.md)
+En el ingreso móvil, la API obtiene la persona desde el JWT y consulta sus autorizaciones en cada solicitud. El lector UID usa una credencial Device y el canje QR identifica la invitación. Un intento válido devuelve **HTTP 201** en ambos resultados. El campo `resultado` indica la decisión. El historial conserva el terreno del momento del intento, incluso si el punto se traslada después. [Flujo y decisiones de diseño](docs/DER.md)
 
 ## Inicio rápido
 
@@ -62,7 +62,7 @@ python manage.py runserver 127.0.0.1:8000
 | API JSON protegida por JWT | [127.0.0.1:8000/api/](http://127.0.0.1:8000/api/) |
 | Django Admin | [127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/) |
 
-En una base vacía, la semilla carga **100 personas, 100 terrenos, 100 viviendas y 100 puntos de acceso**, además de siete cuentas vinculadas a esas personas. Volver a cargarla conserva los datos y contraseñas existentes. Los intentos se generan al llamar a la API.
+En una base vacía, la semilla carga **100 personas, 100 terrenos, 100 viviendas y 100 puntos de acceso**, además de ocho cuentas vinculadas a esas personas. Volver a cargarla conserva los datos y contraseñas existentes. Los intentos se generan al llamar a la API.
 
 <details>
 <summary>Ver cuentas de demostración y roles</summary>
@@ -78,6 +78,7 @@ Contraseña inicial de las cuentas ficticias para uso local: `SmartConnect-demo-
 | `diego` | Conviviente en N-2 y trabajador de Demo Norte. Sirve para probar asignaciones. |
 | `elena` | Arrendataria de N-1. Tiene autorizado el portón de Norte. |
 | `fabian` | Trabajador de Norte sin vivienda. Tiene autorizado el portón compartido. |
+| `operador` | Consulta maestros del ámbito Norte, sin autoridad de administración. |
 
 </details>
 
@@ -118,11 +119,11 @@ curl -fsS "$API/intentos-acceso/?resultado=denegado&page=1" \
 | Portón Demo Norte | 201 | `permitido` · `autorizacion_activa` |
 | Puerta N-1 | 201 | `denegado` · `sin_autorizacion_activa` |
 
-Para recorrer los CRUD, asignaciones, JWT e historial, importa la [colección de 108 peticiones](apidog/SmartConnect.postman_collection.json) y el entorno generado. [Guía de Apidog](apidog/README.md)
+Para recorrer los CRUD, asignaciones, JWT e historial, importa la [colección de 147 peticiones](apidog/SmartConnect.postman_collection.json) y el entorno generado. [Guía de Apidog](apidog/README.md)
 
 ## Referencia de la API
 
-Todas las rutas de negocio reciben `Authorization: Bearer <access>`. El token de acceso dura 15 minutos y el de renovación, un día.
+Las rutas de gestión reciben `Authorization: Bearer <access>`. El lector UID usa `Authorization: Device <id>.<secreto>` y el canje público QR no requiere JWT. El token de acceso dura 15 minutos y el de renovación, un día.
 
 | Método | Ruta | Operación |
 | --- | --- | --- |
@@ -135,6 +136,11 @@ Todas las rutas de negocio reciben `Authorization: Bearer <access>`. El token de
 | `POST` | `/api/intentos-acceso/` | Recibe solo `acceso` y guarda la decisión calculada en el servidor. |
 | `GET` | `/api/intentos-acceso/` | Lista el historial visible con filtros y paginación. |
 | `GET` | `/api/intentos-acceso/{id}/` | Consulta un intento dentro del ámbito autorizado. |
+| `POST` | `/api/accesos/uid/` · `/api/accesos/movil/` · `/api/accesos/invitacion/` | Decide y registra ingresos UID, móvil simulado o QR. |
+| `GET` · `POST` | `/api/invitaciones/` | Lista invitaciones propias/visibles o emite una dentro de su autoridad. |
+| `GET` · `POST` | `/api/invitaciones/{id}/qr/` · `{id}/ajustar-duracion/` · `{id}/revocar/` | Imagen SVG protegida; ajuste auditado; revocación. |
+
+Consulta los cuerpos, métodos y permisos completos en [API_FINAL.md](docs/API_FINAL.md). La duración inicial es 30 minutos, configurable entre 1 y 1440. Ajustar una invitación vigente conserva su emisión y código; no reactiva una vencida, usada o revocada. El canje y el intento se guardan juntos; dos canjes concurrentes permiten solo uno. Una puerta incorrecta no consume el código. El historial conserva una huella, sin QR completo ni JWT.
 
 <details>
 <summary>Ver ejemplos de alta y reglas de asignación</summary>
@@ -168,7 +174,7 @@ Las autorizaciones se preparan por semilla o en Django Admin. Son explícitas po
 
 El historial admite los filtros combinables `persona`, `acceso`, `terreno`, `resultado`, `fecha_desde` y `fecha_hasta` dentro del ámbito del usuario. Las fechas aceptan ISO 8601 o `YYYY-MM-DD`. Una fecha final sin hora abarca todo ese día en `America/Santiago`.
 
-Cada página responde con `count`, `next`, `previous` y `results`, con los registros ordenados por fecha e ID descendentes. El historial se puede consultar desde Django Admin y es de solo lectura una vez registrado. Los cuatro listados de catálogos devuelven arrays sin paginación.
+Todas las colecciones responden con `count`, `next`, `previous` y `results`, con diez filas por página y `ordering` con desempate estable por ID. El historial usa fecha e ID descendentes por defecto y es de solo lectura. También admite `medio` e `invitacion`, siempre después de limitar el ámbito del usuario.
 
 - **200 / 201 / 204** corresponden a consulta o actualización, creación y borrado, respectivamente.
 - **400 / 401** corresponden a datos inválidos o a un JWT ausente, inválido o vencido.
@@ -184,13 +190,15 @@ python manage.py test core
 python scripts/check_seed.py
 ```
 
-`check_seed.py` comprueba el volumen y la segunda carga sobre una base de demostración ya preparada. Para probar la colección por HTTP, ejecuta `python scripts/run_collection.py` con el servidor activo. Cada recorrido conserva una vivienda de negocio, dos participaciones y 26 intentos como evidencia.
+`check_seed.py` comprueba el volumen y la segunda carga sobre una base de demostración ya preparada. Para probar la colección por HTTP, ejecuta `python scripts/run_collection.py` con el servidor activo. Cada recorrido conserva una vivienda de negocio, dos participaciones y los intentos del recorrido final como evidencia.
 
 | Evidencia | Cobertura |
 | --- | --- |
 | [Verificación de Clase 4](docs/VERIFICACION_CLASE4.md) | 32 pruebas automatizadas, dos recorridos de 108 peticiones HTTP y persistencia tras detener el servidor. |
 | [GitHub Actions](https://github.com/Bogotor/smartconnect-ti3041/actions/workflows/verificacion.yml) | Migraciones, pruebas, semilla, dos ejecuciones HTTP y verificación de persistencia. |
-| [Guía de Apidog](apidog/README.md) | Importación y ejecución visual. La evidencia HTTP publicada procede del ejecutor Python. |
+| [Integración final](docs/ENTREGA_FINAL.md) | 47 pruebas automatizadas, 147 peticiones HTTP repetibles, UID/móvil/QR, concurrencia y AWS. |
+| [Cierre QA del 15/12](docs/final/cierre-2026-12-15/README.md) | Apidog real: 147 solicitudes y 231 aserciones sin fallos; exportación, HTTP local/AWS y persistencia tras reinicio. |
+| [Guion de defensa](docs/GUIA_DEFENSA.md) | Recorrido breve para presentar la rúbrica entre ambos integrantes. |
 | [Material de la unidad](docs/fuentes/) | Enunciado del proyecto y guías de clase en PDF y texto. |
 
 ## Estructura del proyecto
@@ -210,4 +218,6 @@ python scripts/check_seed.py
 | [Claudio Tomás Romo Pizarro · @Bogotor](https://github.com/Bogotor) | Responsable del proyecto académico e implementación original. |
 | [Harold · @Hvsh-bit](https://github.com/Hvsh-bit) | Rediseño del README, documentación de la API y guía de demostración. |
 
-La entrega y la defensa académicas se realizan de forma individual. [Modalidad de entrega y flujo de contribución](docs/COLABORACION.md)
+La entrega final identifica a Claudio y Harold. El aporte de Harold al README consta en el commit `2b8fa78`; la revisión del código final en [PR #3](https://github.com/Bogotor/smartconnect-ti3041/pull/3) debe realizarla con su propia cuenta. [Procedencia y colaboración](docs/COLABORACION.md)
+
+La API pública usa [AWS HTTPS](https://smibs2jfk7.execute-api.us-east-1.amazonaws.com/api/info/). Depende de que Learner Lab esté iniciado. Si cambia la IP, actualiza el origen con `python3 deploy/refresh_origin.py --execute`, sin crear otra instancia. Los secretos y el entorno remoto son privados; no se incluyen en Git ni en el ZIP. El docente aún no está invitado por instrucción del usuario.
